@@ -87,6 +87,18 @@
     
       <div data-md-color-scheme="default" data-md-component="outdated" hidden>
         
+          <aside class="md-banner md-banner--warning">
+            <div class="md-banner__inner md-grid md-typeset">
+              
+  You are viewing documentation for an older Kitsuform release.
+  <a href="https://hector-ae21.github.io/kitsuform-docs/">
+    <strong>Open the current documentation.</strong>
+  </a>
+
+            </div>
+            <script>var el=document.querySelector("[data-md-component=outdated]"),base=new URL("../.."),outdated=__md_get("__outdated",sessionStorage,base);!0===outdated&&el&&(el.hidden=!1)</script>
+          </aside>
+        
       </div>
     
     
@@ -2208,17 +2220,19 @@ subgroups.</p>
 </tbody>
 </table>
 <p>Set the token in <code>KITSUFORM_TOKEN</code>, or else <code>GITLAB_TOKEN</code>.</p>
-<p>=== "macOS and Linux"</p>
-<div class="highlight"><pre><span></span><code>```bash
-read -rs KITSUFORM_TOKEN
-export KITSUFORM_TOKEN
-```
-</code></pre></div>
-<p>=== "PowerShell"</p>
-<div class="highlight"><pre><span></span><code>```powershell
-$env:KITSUFORM_TOKEN = Read-Host -MaskInput
-```
-</code></pre></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">macOS and Linux</label><label for="__tabbed_1_2">PowerShell</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">read</span><span class="w"> </span>-rs<span class="w"> </span>KITSUFORM_TOKEN
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">export</span><span class="w"> </span>KITSUFORM_TOKEN
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nv">$env:KITSUFORM_TOKEN</span> <span class="p">=</span> <span class="nb">Read-Host</span> <span class="n">-MaskInput</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
 <p>Check what the token is:</p>
 <div class="highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="go">kitsuform inspect instance</span>
 </span></code></pre></div>
