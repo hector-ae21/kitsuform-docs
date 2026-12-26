@@ -221,6 +221,30 @@
   border-color: var(--site-accent);
 }
 
+.md-typeset .site-card--linked :is(h2, h3) {
+  border-bottom: 1px solid var(--site-line);
+  margin-bottom: 0.7rem;
+  padding-bottom: 0.6rem;
+}
+
+.site-card--linked > p:last-child {
+  margin-top: auto;
+  padding-top: 0.6rem;
+}
+
+.site-step {
+  border-top: 3px solid var(--site-accent);
+}
+
+.site-section-intro {
+  color: var(--site-muted);
+  max-width: 52rem;
+}
+
+.site-grid--journey {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .site-step-number,
 .site-eyebrow {
   color: var(--site-accent);

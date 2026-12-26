@@ -32,3 +32,12 @@ test('reports a small header control and a page without its alternates', async (
   assert.match(failures, /\/es\/: header control a is 20x20px/u);
   assert.match(failures, /\/: no es alternate/u);
 });
+
+test('reports a page error, a failed request and a third-party request', async (context) => {
+  const body = '<script>new URL("..")</script><link rel="stylesheet" href="missing.css"><img src="http://localhost:1/x.png" alt="x">';
+  const site = fixture(context, { 'index.html': page(`<main><h1>x</h1>${body}</main>${footer}`) });
+  const failures = (await auditLayout(site)).failures.join('\n');
+  assert.match(failures, /page error Failed to construct 'URL'/u);
+  assert.match(failures, /404 from .*missing\.css/u);
+  assert.match(failures, /third-party request to http:\/\/localhost:1\/x\.png/u);
+});

@@ -54,14 +54,22 @@ export function sitePages(directory) {
 }
 
 /**
- * Serves a directory on a free local port.
+ * Serves a directory on a free local port. Given a version, it also serves the
+ * directory under that version and lists it in `versions.json`, as published.
  *
  * @param {string} directory
+ * @param {string} [version]
  * @returns {Promise<{origin: string, close: () => Promise<void>}>}
  */
-export async function serveSite(directory) {
+export async function serveSite(directory, version) {
   const server = createServer((request, response) => {
-    const path = decodeURIComponent(new URL(request.url ?? '/', 'http://localhost').pathname);
+    let path = decodeURIComponent(new URL(request.url ?? '/', 'http://localhost').pathname);
+    if (version && path === '/versions.json') {
+      response.writeHead(200, { 'Content-Type': TYPES['.json'] });
+      response.end(JSON.stringify([{ version, title: version, aliases: ['latest'] }]));
+      return;
+    }
+    if (version) path = path.replace(`/${version}/`, '/');
     let file = join(directory, normalize(path).replace(/^(\.\.[/\\])+/u, ''));
     if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html');
     if (!file.startsWith(join(directory)) || !existsSync(file) || !statSync(file).isFile()) {
