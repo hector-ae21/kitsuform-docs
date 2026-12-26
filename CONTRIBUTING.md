@@ -22,7 +22,7 @@ npm run verify
 ```
 
 It checks Markdown and spelling, runs the tests, loads every example policy with
-the pinned package, checks version references, pinned actions, example pipelines
+the pinned package, compares the diagrams with their sources, checks version references, pinned actions, example pipelines
 and credential patterns, builds the site strictly, and checks layout, HTML,
 links, external resources and WCAG 2.2 AA accessibility. The browser checks need
 `npx playwright install chromium`.

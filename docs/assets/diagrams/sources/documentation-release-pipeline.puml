@@ -1,0 +1,21 @@
+@startuml documentation-release-pipeline
+!include _theme.iuml
+top to bottom direction
+
+rectangle "Pull request" as PR
+component "Documentation CI\nnpm run verify" as CI
+component "Build of the\nversion branch" as Build
+rectangle "Immutable\npublication tag" as Tag
+rectangle "Edition 1.x and the\nalias latest" as Edition
+cloud "GitHub Pages" as Pages
+component "Check of the\npublished site" as Check
+rectangle "GitHub Release" as Release
+
+PR --> CI
+CI --> Build : merged
+Build --> Tag
+Tag --> Edition
+Edition -right-> Pages
+Pages --> Check
+Check --> Release
+@enduml

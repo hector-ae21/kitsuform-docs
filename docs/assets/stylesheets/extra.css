@@ -715,3 +715,35 @@
     justify-content: center;
   }
 }
+
+.kitsu-diagram {
+  background: #120a24;
+  border: 0.05rem solid #43307a;
+  border-radius: 0.75rem;
+  margin: 1.5rem 0 0.7rem;
+  overflow: auto;
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+}
+
+.kitsu-diagram p {
+  margin: 0;
+}
+
+.kitsu-diagram img {
+  display: block;
+  margin: 0 auto;
+  max-width: none;
+}
+
+.kitsu-diagram + p {
+  display: flex;
+  font-size: 0.68rem;
+  justify-content: flex-end;
+  margin-top: 0;
+}
+
+@media screen and (min-width: 76.25em) {
+  .kitsu-diagram img {
+    max-width: 100%;
+  }
+}

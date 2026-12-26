@@ -11,10 +11,12 @@
   "scripts": {
     "build": "node scripts/mkdocs.mjs build --strict",
     "serve": "node scripts/mkdocs.mjs serve",
+    "render:diagrams": "node scripts/render-diagrams.mjs",
     "lint:markdown": "markdownlint-cli2 \"**/*.md\" \"#node_modules\" \"#.venv\" \"#site\"",
-    "lint:spelling": "cspell --no-progress --show-suggestions \"**/*.{md,yml,yaml,json,toml,mjs,js,css,html}\"",
+    "lint:spelling": "cspell --no-progress --show-suggestions \"**/*.{md,yml,yaml,json,toml,mjs,js,css,html,puml,iuml}\"",
     "test": "node --test test/*.test.mjs",
     "validate:examples": "node scripts/validate-examples.mjs",
+    "validate:diagrams": "node scripts/render-diagrams.mjs --check",
     "validate:pins": "node scripts/validate-pins.mjs",
     "validate:workflows": "node scripts/validate-workflows.mjs",
     "validate:secrets": "node scripts/scan-secrets.mjs",
@@ -23,7 +25,7 @@
     "validate:links": "node scripts/validate-links.mjs",
     "validate:privacy": "node scripts/validate-privacy.mjs",
     "validate:a11y": "node scripts/validate-a11y.mjs",
-    "verify": "npm run lint:markdown && npm run lint:spelling && npm test && npm run validate:examples && npm run validate:pins && npm run validate:workflows && npm run validate:secrets && npm run build && npm run validate:ux && npm run validate:html && npm run validate:links && npm run validate:privacy && npm run validate:a11y"
+    "verify": "npm run lint:markdown && npm run lint:spelling && npm test && npm run validate:examples && npm run validate:diagrams && npm run validate:pins && npm run validate:workflows && npm run validate:secrets && npm run build && npm run validate:ux && npm run validate:html && npm run validate:links && npm run validate:privacy && npm run validate:a11y"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

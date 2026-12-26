@@ -16,7 +16,7 @@ independently of the package.
 
 ## Local development
 
-Prerequisites: Python 3.13 and Node.js 24.
+Prerequisites: Python 3.13, Node.js 24, and Docker to render the diagrams.
 
 ```console
 python -m venv .venv
@@ -27,6 +27,8 @@ npm run serve
 ```
 
 On Windows PowerShell, replace `.venv/bin/` with `.venv/Scripts/`.
+
+After a change in `docs/assets/diagrams/sources`, run `npm run render:diagrams`.
 
 Run every check with:
 

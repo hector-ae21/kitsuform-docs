@@ -143,6 +143,68 @@ nav:
       - Variables, webhooks and keys: examples/secrets.md
       - Shared presets: examples/shared-presets.md
       - Approvals and environments: examples/approvals.md
+  - Architecture:
+      - Architecture overview: architecture/index.md
+      - Requirements:
+          - Requirements overview: architecture/requirements/index.md
+          - Vision and context:
+              - Vision: architecture/requirements/vision.md
+              - Stakeholders: architecture/requirements/stakeholders.md
+              - Glossary: architecture/requirements/glossary.md
+              - Operator context: architecture/requirements/operator-context.md
+              - System context: architecture/requirements/system-context.md
+          - Actors and use cases: architecture/requirements/actors-and-use-cases.md
+          - Use-case specifications:
+              - Use-case catalog: architecture/requirements/use-cases/index.md
+              - UC-01 validateConfiguration(): architecture/requirements/use-cases/validate-configuration.md
+              - UC-02 inspectConfiguration(): architecture/requirements/use-cases/inspect-configuration.md
+              - UC-03 inspectInstance(): architecture/requirements/use-cases/inspect-instance.md
+              - UC-04 initConfiguration(): architecture/requirements/use-cases/init-configuration.md
+              - UC-05 auditProjects(): architecture/requirements/use-cases/audit-projects.md
+              - UC-06 planChanges(): architecture/requirements/use-cases/plan-changes.md
+              - UC-07 savePlan(): architecture/requirements/use-cases/save-plan.md
+              - UC-08 applyPlan(): architecture/requirements/use-cases/apply-plan.md
+              - UC-09 applySavedPlan(): architecture/requirements/use-cases/apply-saved-plan.md
+          - Supplementary specification: architecture/requirements/supplementary-specification.md
+      - Software structure:
+          - Container view: architecture/software/container-view.md
+          - Runtime components: architecture/software/runtime-components.md
+          - Domain model: architecture/software/domain-model.md
+          - Deployment view: architecture/software/deployment-view.md
+          - Use-case realizations: architecture/software/use-case-realizations.md
+      - Behavior:
+          - Configuration loading: architecture/behavior/configuration-loading.md
+          - Policy resolution: architecture/behavior/policy-resolution.md
+          - Project and group selection: architecture/behavior/target-selection.md
+          - Plan and apply: architecture/behavior/plan-and-apply.md
+          - Secrets handling: architecture/behavior/secrets.md
+          - Instance detection: architecture/behavior/instance-detection.md
+          - State models: architecture/behavior/state-models.md
+      - Trust and delivery:
+          - Trust and data flow: architecture/trust/trust-and-data-flow.md
+          - Running in CI: architecture/delivery/running-in-ci.md
+          - Release pipeline: architecture/delivery/release-pipeline.md
+      - Decisions and verification:
+          - Decision records:
+              - Decisions overview: architecture/decisions/index.md
+              - "ADR-001: Omission means unmanaged": architecture/decisions/adr-001-omission-means-unmanaged.md
+              - "ADR-002: No local state": architecture/decisions/adr-002-no-local-state.md
+              - "ADR-003: Block what cannot be applied or proven": architecture/decisions/adr-003-block-what-cannot-be-proven.md
+              - "ADR-004: The policy never chooses the host": architecture/decisions/adr-004-the-policy-never-chooses-the-host.md
+              - "ADR-005: Bind a saved plan and compare it with a fresh one": architecture/decisions/adr-005-bind-a-saved-plan.md
+              - "ADR-006: Read again before a write and read back after it": architecture/decisions/adr-006-read-again-and-read-back.md
+              - "ADR-007: Name secrets by their environment variable": architecture/decisions/adr-007-name-secrets-by-variable.md
+              - "ADR-008: One adapter for each family": architecture/decisions/adr-008-one-adapter-per-family.md
+              - "ADR-009: GraphQL only to change a branch rule in place": architecture/decisions/adr-009-graphql-for-branch-rules.md
+              - "ADR-010: Removals go last, and losses need their own yes": architecture/decisions/adr-010-removals-last-and-authorized.md
+              - "ADR-011: No rollback": architecture/decisions/adr-011-no-rollback.md
+              - "ADR-012: One shape for the loader, the schema and the documentation": architecture/decisions/adr-012-one-shape-for-the-policy.md
+              - "ADR-013: Prove the scope before sending the value": architecture/decisions/adr-013-prove-the-scope-first.md
+              - "ADR-014: Replace a tag rule under a temporary lock": architecture/decisions/adr-014-replace-tag-rules-under-a-lock.md
+              - "ADR-015: Compare each version with the recorded contract": architecture/decisions/adr-015-compare-the-contract.md
+              - "ADR-016: No special case for a company or a language": architecture/decisions/adr-016-no-special-cases.md
+          - Traceability matrix: architecture/verification/traceability-matrix.md
+          - Risks and limits: architecture/verification/risks-and-limits.md
   - Security:
       - Security overview: security/index.md
       - Threat model: security/threat-model.md
