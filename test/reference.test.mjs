@@ -6,9 +6,11 @@ import test from 'node:test';
 
 const require = createRequire(import.meta.url);
 const application = dirname(require.resolve('@hector21/kitsuform/package.json'));
-const reference = readdirSync('docs/reference')
-  .map((name) => readFileSync(resolve('docs/reference', name), 'utf8'))
-  .join('\n');
+const LANGUAGES = ['en', 'es'];
+const references = LANGUAGES.map((language) => {
+  const directory = resolve('docs', language, 'reference');
+  return [language, readdirSync(directory).map((name) => readFileSync(resolve(directory, name), 'utf8')).join('\n')];
+});
 
 function propertyNames(schema, names = new Set()) {
   if (typeof schema !== 'object' || schema === null) return names;
@@ -21,10 +23,12 @@ function propertyNames(schema, names = new Set()) {
 
 test('the reference names every key of the policy schema of the package', () => {
   const schema = JSON.parse(readFileSync(resolve(application, 'schema/config.schema.json'), 'utf8'));
-  const missing = [...propertyNames(schema)].filter(
-    (name) => !new RegExp(`(?:\`|\\.|\\b)${name}\\b`, 'u').test(reference),
-  );
-  assert.deepEqual(missing, []);
+  for (const [language, reference] of references) {
+    const missing = [...propertyNames(schema)].filter(
+      (name) => !new RegExp(`(?:\`|\\.|\\b)${name}\\b`, 'u').test(reference),
+    );
+    assert.deepEqual(missing, [], language);
+  }
 });
 
 test('the reference lists every code the package reports', () => {
@@ -38,6 +42,8 @@ test('the reference lists every code the package reports', () => {
     [...sources.matchAll(new RegExp(`'((?:${families})\\.[a-z-]+)'`, 'gu'))].map((match) => match[1]),
   );
   assert.ok(codes.size > 20);
-  const listed = readFileSync('docs/reference/codes.md', 'utf8');
-  assert.deepEqual([...codes].filter((code) => !listed.includes(`\`${code}\``)), []);
+  for (const language of LANGUAGES) {
+    const listed = readFileSync(resolve('docs', language, 'reference/codes.md'), 'utf8');
+    assert.deepEqual([...codes].filter((code) => !listed.includes(`\`${code}\``)), [], language);
+  }
 });

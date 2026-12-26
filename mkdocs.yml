@@ -21,8 +21,8 @@ theme:
     - content.code.annotate
     - content.code.copy
     - content.tabs.link
+    - navigation.footer
     - navigation.indexes
-    - navigation.instant
     - navigation.sections
     - navigation.tabs
     - navigation.tabs.sticky
@@ -50,8 +50,119 @@ theme:
 
 plugins:
   - privacy
-  - search:
-      lang: en
+  - search
+  - i18n:
+      docs_structure: folder
+      languages:
+        - locale: en
+          default: true
+          name: English
+          build: true
+        - locale: es
+          name: Español
+          build: true
+          site_description: Gobernanza declarativa de grupos y proyectos de GitLab con plan y apply
+          nav_translations:
+            "Home": "Inicio"
+            "Get started": "Primeros pasos"
+            "Get started overview": "Introducción"
+            "Install Kitsuform": "Instalar Kitsuform"
+            "Create a token": "Crear un token"
+            "Write the first policy": "Escribir la primera política"
+            "Run the first plan": "Ejecutar el primer plan"
+            "Apply the first change": "Aplicar el primer cambio"
+            "Guides": "Guías"
+            "Guides overview": "Introducción a las guías"
+            "Review a plan": "Revisar un plan"
+            "Adopt an existing group": "Adoptar un grupo existente"
+            "Groups and members": "Grupos y miembros"
+            "Secrets": "Secretos"
+            "Approvals and environments": "Aprobaciones y entornos"
+            "Run in GitLab CI/CD": "Ejecutar en GitLab CI/CD"
+            "Correct drift on a schedule": "Corregir desviaciones con una programación"
+            "Private certificate authority": "Autoridad certificadora privada"
+            "Troubleshooting": "Resolución de problemas"
+            "Reference": "Referencia"
+            "Reference overview": "Introducción a la referencia"
+            "Commands": "Comandos"
+            "Exit codes": "Códigos de salida"
+            "Policy file": "Fichero de política"
+            "Project settings": "Ajustes de proyecto"
+            "Group settings": "Ajustes de grupo"
+            "Protected branches and tags": "Ramas y etiquetas protegidas"
+            "Labels": "Etiquetas de incidencias"
+            "Members and sharing": "Miembros y grupos compartidos"
+            "CI/CD variables": "Variables de CI/CD"
+            "Webhooks": "Webhooks"
+            "Deploy keys": "Claves de despliegue"
+            "Push rules": "Reglas de push"
+            "Approvals": "Aprobaciones"
+            "Protected environments": "Entornos protegidos"
+            "How changes are applied": "Cómo se aplican los cambios"
+            "JSON output and schemas": "Salida JSON y esquemas"
+            "Blocked and error codes": "Códigos de bloqueo y error"
+            "Examples": "Ejemplos"
+            "Example catalog": "Catálogo de ejemplos"
+            "Minimal policy": "Política mínima"
+            "Project baseline": "Base de proyectos"
+            "Branches, tags and labels": "Ramas, etiquetas y labels"
+            "Group and members": "Grupo y miembros"
+            "Variables, webhooks and keys": "Variables, webhooks y claves"
+            "Shared presets": "Ajustes compartidos"
+            "Architecture": "Arquitectura"
+            "Architecture overview": "Introducción a la arquitectura"
+            "Requirements": "Requisitos"
+            "Requirements overview": "Introducción a los requisitos"
+            "Vision and context": "Visión y contexto"
+            "Vision": "Visión"
+            "Stakeholders": "Partes interesadas"
+            "Glossary": "Glosario"
+            "Operator context": "Contexto del operador"
+            "System context": "Contexto del sistema"
+            "Actors and use cases": "Actores y casos de uso"
+            "Use-case specifications": "Especificaciones de casos de uso"
+            "Use-case catalog": "Catálogo de casos de uso"
+            "UC-01 validateConfiguration()": "UC-01 validateConfiguration()"
+            "UC-02 inspectConfiguration()": "UC-02 inspectConfiguration()"
+            "UC-03 inspectInstance()": "UC-03 inspectInstance()"
+            "UC-04 initConfiguration()": "UC-04 initConfiguration()"
+            "UC-05 auditProjects()": "UC-05 auditProjects()"
+            "UC-06 planChanges()": "UC-06 planChanges()"
+            "UC-07 savePlan()": "UC-07 savePlan()"
+            "UC-08 applyPlan()": "UC-08 applyPlan()"
+            "UC-09 applySavedPlan()": "UC-09 applySavedPlan()"
+            "Supplementary specification": "Especificación complementaria"
+            "Software structure": "Estructura del software"
+            "Container view": "Vista de contenedores"
+            "Runtime components": "Componentes en ejecución"
+            "Domain model": "Modelo de dominio"
+            "Deployment view": "Vista de despliegue"
+            "Use-case realizations": "Realizaciones de casos de uso"
+            "Behavior": "Comportamiento"
+            "Configuration loading": "Carga de la configuración"
+            "Policy resolution": "Resolución de la política"
+            "Project and group selection": "Selección de proyectos y grupos"
+            "Plan and apply": "Plan y apply"
+            "Secrets handling": "Tratamiento de secretos"
+            "Instance detection": "Detección de la instancia"
+            "State models": "Modelos de estados"
+            "Trust and delivery": "Confianza y entrega"
+            "Trust and data flow": "Confianza y flujo de datos"
+            "Running in CI": "Ejecución en CI"
+            "Release pipeline": "Pipeline de publicación"
+            "Decisions and verification": "Decisiones y verificación"
+            "Decision records": "Registro de decisiones"
+            "Decisions overview": "Introducción a las decisiones"
+            "Traceability matrix": "Matriz de trazabilidad"
+            "Risks and limits": "Riesgos y límites"
+            "Security": "Seguridad"
+            "Security overview": "Resumen de seguridad"
+            "Threat model": "Modelo de amenazas"
+            "Tokens": "Tokens"
+            "Releases": "Versiones"
+            "Releases overview": "Introducción a las versiones"
+            "Upgrade from 0.x to 1.0": "Actualizar de 0.x a 1.0"
+            "Compatibility": "Compatibilidad"
 
 markdown_extensions:
   - abbr
@@ -77,20 +188,36 @@ markdown_extensions:
       alternate_style: true
 
 extra_css:
-  - assets/stylesheets/extra.css
+  - assets/stylesheets/tokens.css
+  - assets/stylesheets/layout.css
+  - assets/stylesheets/components.css
+  - assets/stylesheets/home.css
 
 extra_javascript:
   - assets/javascripts/navigation.js
 
 extra:
   documentation_root: https://hector-ae21.github.io/kitsuform-docs/
-  social:
-    - icon: fontawesome/brands/github
-      link: https://github.com/hector-ae21/kitsuform
-      name: Kitsuform on GitHub
-    - icon: fontawesome/brands/npm
-      link: https://www.npmjs.com/package/@hector21/kitsuform
-      name: Kitsuform on npm
+  author:
+    name: Hector Arrechea
+    url: https://github.com/hector-ae21
+    avatar: assets/brand/author.jpg
+  funding:
+    url: https://ko-fi.com/hectorae21
+  product:
+    source: https://github.com/hector-ae21/kitsuform
+    npm: https://www.npmjs.com/package/@hector21/kitsuform
+    security: https://github.com/hector-ae21/kitsuform/security/advisories/new
+    first_plan: getting-started/first-plan/
+    reference:
+      - { text: commands, url: reference/commands/ }
+      - { text: policy_file, url: reference/policy-file/ }
+      - { text: exit_codes, url: reference/exit-codes/ }
+      - { text: architecture, url: architecture/ }
+    sister:
+      name: Octoform
+      platform: GitHub
+      url: https://hector-ae21.github.io/octoform-docs/
   version:
     provider: mike
     default: latest

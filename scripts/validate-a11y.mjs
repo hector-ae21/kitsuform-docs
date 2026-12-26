@@ -2,7 +2,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import AxeBuilder from '@axe-core/playwright';
 import { chromium } from 'playwright';
-import { serveSite, sitePages } from './site.mjs';
+import { inParallel, serveSite, sitePages } from './site.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const VIEWPORTS = { desktop: { width: 1440, height: 1200 }, mobile: { width: 390, height: 844 } };
@@ -22,24 +22,24 @@ export async function auditAccessibility(site) {
   try {
     for (const [size, viewport] of Object.entries(VIEWPORTS)) {
       for (const colorScheme of ['light', 'dark']) {
-        const context = await browser.newContext({ viewport, colorScheme, reducedMotion: 'reduce' });
-        const page = await context.newPage();
-        for (const path of sitePages(site)) {
-          await page.goto(`${server.origin}${path}`, { waitUntil: 'networkidle' });
-          const result = await new AxeBuilder({ page })
-            .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-            .analyze();
-          scans += 1;
-          for (const { id, help, nodes } of result.violations) {
-            for (const node of nodes) {
-              violations.push(
+        const found = await inParallel(sitePages(site), async () => {
+          const context = await browser.newContext({ viewport, colorScheme, reducedMotion: 'reduce' });
+          const page = await context.newPage();
+          return {
+            visit: async (path) => {
+              await page.goto(`${server.origin}${path}`, { waitUntil: 'networkidle' });
+              const result = await new AxeBuilder({ page })
+                .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+                .analyze();
+              return result.violations.flatMap(({ id, help, nodes }) => nodes.map((node) =>
                 `${size} ${colorScheme} ${path}: ${id} ${help}\n` +
-                  `  target: ${node.target.join(' ')}\n  ${node.failureSummary ?? node.html}`,
-              );
-            }
-          }
-        }
-        await context.close();
+                  `  target: ${node.target.join(' ')}\n  ${node.failureSummary ?? node.html}`));
+            },
+            close: () => context.close(),
+          };
+        });
+        scans += found.length;
+        violations.push(...found.flat());
       }
     }
   } finally {

@@ -3,9 +3,15 @@ import { existsSync } from 'node:fs';
 import { dirname, extname, resolve } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { inParallel } from './site.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const publishedBase = new URL('https://hector-ae21.github.io/kitsuform-docs/');
+
+/** Hosts whose links cannot be checked by a request, each with the only status accepted and why. */
+const NOT_CHECKABLE = new Map([
+  ['ko-fi.com', { status: 403, reason: 'its bot protection answers every automated request with 403' }],
+]);
 
 /**
  * Finds broken internal links, anchors and external links of a built site.
@@ -57,10 +63,10 @@ export async function findBrokenLinks(site, request = fetch) {
     }
   }
 
-  for (const link of external) {
-    const failure = await checkExternalLink(link, request);
-    if (failure) failures.push(failure);
-  }
+  const checked = await inParallel([...external], async () => ({
+    visit: (link) => checkExternalLink(link, request),
+  }));
+  failures.push(...checked.filter(Boolean));
   return { pages: pages.size, external: external.size, failures };
 }
 
@@ -76,7 +82,7 @@ async function checkExternalLink(url, request) {
       if (response.status === 403 || response.status === 405) {
         response = await send(request, target, 'GET');
       }
-      if (response.status < 400) return '';
+      if (response.status < 400 || response.status === NOT_CHECKABLE.get(parsed.hostname)?.status) return '';
       failure = `${url} returned HTTP ${response.status}`;
       if (response.status !== 429 && response.status < 500) return failure;
     } catch (error) {

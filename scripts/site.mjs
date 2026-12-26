@@ -1,5 +1,6 @@
 import { createReadStream, existsSync, readdirSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
+import { availableParallelism } from 'node:os';
 import { extname, join, normalize, relative, sep } from 'node:path';
 
 const TYPES = {
@@ -10,6 +11,33 @@ const TYPES = {
   '.png': 'image/png',
   '.svg': 'image/svg+xml',
 };
+
+/** How many items are worked on at once: one per processor, within what a browser and a remote host accept. */
+export const CONCURRENCY = Math.min(Math.max(availableParallelism(), 2), 8);
+
+/**
+ * Works through a list with a fixed number of workers and returns the results in the order of the list.
+ *
+ * @template Item, Result
+ * @param {Item[]} items
+ * @param {() => Promise<{visit: (item: Item) => Promise<Result>, close?: () => Promise<void>}>} open
+ *   Creates one worker.
+ * @returns {Promise<Result[]>}
+ */
+export async function inParallel(items, open) {
+  const results = new Array(items.length);
+  let next = 0;
+  await Promise.all(Array.from({ length: Math.min(CONCURRENCY, items.length) }, async () => {
+    const worker = await open();
+    while (next < items.length) {
+      const index = next;
+      next += 1;
+      results[index] = await worker.visit(items[index]);
+    }
+    await worker.close?.();
+  }));
+  return results;
+}
 
 /**
  * Lists the pages of a built site as URL paths, without the error page.

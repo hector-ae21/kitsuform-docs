@@ -71,7 +71,7 @@ async function sources(directory) {
 
 async function main() {
   const actions = validateActions(await sources(resolve(root, '.github/workflows')));
-  const pipelines = validatePipelines(await sources(resolve(root, 'docs/examples/files/ci')));
+  const pipelines = validatePipelines(await sources(resolve(root, 'docs/en/examples/files/ci')));
   console.log(`Validated ${actions.checked} pinned actions and ${pipelines.checked} example jobs.`);
 }
 
