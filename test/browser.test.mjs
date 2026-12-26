@@ -33,6 +33,15 @@ test('reports a small header control and a page without its alternates', async (
   assert.match(failures, /\/: no es alternate/u);
 });
 
+test('reports header parts that overlap or leave a phone screen', async (context) => {
+  const box = (name, left) => `<span class="${name}" style="position:absolute;top:0;left:${left}px;width:40px;height:40px">x</span>`;
+  const header = `<header class="md-header__inner">${box('site-tile', 0)}${box('site-wordmark', 20)}${box('md-version__current', 340)}</header>`;
+  const site = fixture(context, { 'index.html': page(`${header}<main><h1>x</h1></main>${footer}`) });
+  const failures = (await auditLayout(site)).failures.join('\n');
+  assert.match(failures, /at 320px header site-tile overlaps site-wordmark/u);
+  assert.match(failures, /at 360px header md-version__current is outside the screen/u);
+});
+
 test('reports a page error, a failed request and a third-party request', async (context) => {
   const body = '<script>new URL("..")</script><link rel="stylesheet" href="missing.css"><img src="http://localhost:1/x.png" alt="x">';
   const site = fixture(context, { 'index.html': page(`<main><h1>x</h1>${body}</main>${footer}`) });

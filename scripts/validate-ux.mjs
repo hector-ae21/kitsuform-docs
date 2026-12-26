@@ -13,6 +13,15 @@ const HEADER_CONTROLS = [
   '.md-header__inner .site-head__search > label',
   '.md-header__inner .site-tools :is(a[href], label, summary)',
 ].join(',');
+const PHONE_WIDTHS = [320, 360, 412, 390];
+const HEADER_PARTS = [
+  '.md-header__inner > label',
+  '.md-header__inner .site-tile',
+  '.md-header__inner .site-wordmark',
+  '.md-header__inner .md-version__current',
+  '.md-header__inner .site-head__search > label',
+  '.md-header__inner .site-tools :is(a[href], label, summary)',
+].join(',');
 
 /**
  * Finds the header controls that are too small to be touched.
@@ -74,6 +83,46 @@ function watchPage(page, origin, path, failures) {
 }
 
 /**
+ * Checks, at each phone width, that nothing scrolls sideways and that every part
+ * of the header is inside the screen without covering another. The viewport is
+ * left at the last width.
+ *
+ * @param {import('playwright').Page} phone
+ * @param {string} path Path of the page within the site.
+ * @returns {Promise<string[]>}
+ */
+async function phoneWidthFailures(phone, path) {
+  const failures = [];
+  for (const width of PHONE_WIDTHS) {
+    await phone.setViewportSize({ width, height: 844 });
+    const found = await phone.evaluate((selector) => {
+      const { clientWidth, scrollWidth } = document.documentElement;
+      const problems = scrollWidth > clientWidth ? [`scrolls ${scrollWidth - clientWidth}px sideways`] : [];
+      const parts = [...document.querySelectorAll(selector)]
+        .filter((part) => part.checkVisibility({ visibilityProperty: true }))
+        .map((part) => ({
+          name: part.classList[part.classList.length - 1] ?? part.tagName.toLowerCase(),
+          box: part.getBoundingClientRect(),
+        }));
+      for (const [index, { name, box }] of parts.entries()) {
+        if (box.left < -0.5 || box.right > clientWidth + 0.5) problems.push(`header ${name} is outside the screen`);
+        for (const other of parts.slice(index + 1)) {
+          if (
+            Math.min(box.right, other.box.right) - Math.max(box.left, other.box.left) > 0.5
+            && Math.min(box.bottom, other.box.bottom) - Math.max(box.top, other.box.top) > 0.5
+          ) {
+            problems.push(`header ${name} overlaps ${other.name}`);
+          }
+        }
+      }
+      return problems;
+    }, HEADER_PARTS);
+    failures.push(...found.map((problem) => `${path}: at ${width}px ${problem}`));
+  }
+  return failures;
+}
+
+/**
  * Checks one page on a phone.
  *
  * @param {import('playwright').Page} phone
@@ -86,10 +135,7 @@ async function phonePageFailures(phone, origin, path, translated) {
   const failures = [];
   const unwatch = watchPage(phone, origin, path, failures);
   await phone.goto(`${origin}/${VERSION}${path}`, { waitUntil: 'networkidle' });
-  const overflow = await phone.evaluate(
-    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-  );
-  if (overflow > 0) failures.push(`${path}: scrolls ${overflow}px sideways on a phone`);
+  failures.push(...await phoneWidthFailures(phone, path));
   if (!(await phone.locator(`.md-footer a[href="${octoform}"]`).count())) {
     failures.push(`${path}: the footer does not point to Octoform`);
   }
@@ -114,8 +160,10 @@ async function phonePageFailures(phone, origin, path, translated) {
 
 /**
  * Checks the layout contract of a built site: no page has errors, failed requests
- * or requests to other origins, or scrolls sideways on a phone, header controls are large enough to touch, every footer points to
- * Octoform and no home page has a sidebar. A site with a Spanish edition also
+ * or requests to other origins, or scrolls sideways on a phone, the header fits
+ * every phone width without its parts overlapping, header controls are large
+ * enough to touch, every footer points to Octoform and no home page has a
+ * sidebar. A site with a Spanish edition also
  * names both languages on every page and searches only the language of the page.
  *
  * @param {string} site Built site directory.
