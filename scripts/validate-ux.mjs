@@ -123,6 +123,82 @@ async function phoneWidthFailures(phone, path) {
 }
 
 /**
+ * Finds the lists of the navigation tree whose entries do not start their text at
+ * the same left edge.
+ *
+ * @param {import('playwright').Page} page
+ * @returns {Promise<string[]>} The entries of each uneven list with their edges.
+ */
+function unevenSiblings(page) {
+  return page.evaluate(() => [...document.querySelectorAll('.md-nav--primary .md-nav__list')]
+    .map((list) => [...list.querySelectorAll(':scope > li')].flatMap((item) => {
+      const text = [...item.querySelectorAll(':scope > .md-nav__link .md-ellipsis, :scope > .md-nav__link.md-ellipsis')]
+        .find((label) => label.getBoundingClientRect().width > 0);
+      return text ? [{ name: text.textContent.trim(), left: text.getBoundingClientRect().left }] : [];
+    }))
+    .filter((entries) => entries.some(({ left }) => Math.abs(left - entries[0].left) > 0.5))
+    .map((entries) => entries.map(({ name, left }) => `${name} ${Math.round(left)}px`).join(', ')));
+}
+
+/**
+ * Checks the two ways through the documentation on a desktop page that has a
+ * navigation tree: the tree shows every top-level section with only the current
+ * one open, the current page in view and sibling entries aligned, and the docs menu opens inside the
+ * screen, lists those sections and closes with Escape.
+ *
+ * @param {import('playwright').Page} desktop
+ * @param {string} origin Origin that serves the site.
+ * @param {string} path Path of an inner page within the site.
+ * @returns {Promise<string[]>}
+ */
+async function navigationFailures(desktop, origin, path) {
+  await desktop.goto(`${origin}${path}`, { waitUntil: 'networkidle' });
+  const tree = await desktop.evaluate(() => {
+    const items = [...document.querySelectorAll('.md-nav--primary > .md-nav__list > li:not(.site-nav__home)')];
+    const current = [...document.querySelectorAll('.md-sidebar--primary a.md-nav__link--active')]
+      .find((link) => link.clientHeight);
+    const frame = document.querySelector('.md-sidebar--primary .md-sidebar__scrollwrap')?.getBoundingClientRect();
+    const box = current?.getBoundingClientRect();
+    return {
+      sections: items.map((item) => {
+        const row = item.querySelector(':scope > .md-nav__link');
+        return {
+          name: row?.querySelector('.md-ellipsis')?.textContent.trim() ?? '',
+          shown: Boolean(row?.checkVisibility({ visibilityProperty: true })),
+          open: Boolean(item.querySelector(':scope > .md-nav__toggle:not(#__toc):checked')),
+          current: item.classList.contains('md-nav__item--active') && item.classList.contains('md-nav__item--nested'),
+        };
+      }),
+      inView: Boolean(box && frame && box.top >= frame.top - 0.5 && box.bottom <= frame.bottom + 0.5),
+    };
+  });
+  if (!tree.sections.length) return [];
+  const failures = [];
+  for (const { name, shown, open, current } of tree.sections) {
+    if (!shown) failures.push(`${path}: the tree hides the section ${name}`);
+    if (open !== current) failures.push(`${path}: the section ${name} is ${open ? 'open' : 'closed'}`);
+  }
+  if (!tree.inView) failures.push(`${path}: the current page is not visible in the sidebar`);
+  failures.push(...(await unevenSiblings(desktop)).map((list) => `${path}: uneven entries: ${list}`));
+  const summary = desktop.locator('.site-menu > summary');
+  if (!(await summary.isVisible())) return [...failures, `${path}: no docs menu`];
+  await summary.click();
+  const listed = await desktop.locator('.site-menu__title').allInnerTexts();
+  for (const { name } of tree.sections) {
+    if (!listed.some((title) => title.trim() === name)) failures.push(`${path}: the docs menu does not list ${name}`);
+  }
+  const inside = await desktop.locator('.site-menu__panel').evaluate((panel) => {
+    const box = panel.getBoundingClientRect();
+    return box.width > 0 && box.left >= 0 && box.top >= 0 && box.right <= innerWidth && box.bottom <= innerHeight;
+  });
+  if (!inside) failures.push(`${path}: the docs menu leaves the screen`);
+  await desktop.keyboard.press('Escape');
+  const closed = await summary.evaluate((element) => !element.parentElement.open && document.activeElement === element);
+  if (!closed) failures.push(`${path}: Escape does not close the docs menu and return to it`);
+  return failures;
+}
+
+/**
  * Checks one page on a phone.
  *
  * @param {import('playwright').Page} phone
@@ -136,6 +212,7 @@ async function phonePageFailures(phone, origin, path, translated) {
   const unwatch = watchPage(phone, origin, path, failures);
   await phone.goto(`${origin}/${VERSION}${path}`, { waitUntil: 'networkidle' });
   failures.push(...await phoneWidthFailures(phone, path));
+  if (await phone.locator('.md-tabs').count()) failures.push(`${path}: renders navigation tabs`);
   if (!(await phone.locator(`.md-footer a[href="${octoform}"]`).count())) {
     failures.push(`${path}: the footer does not point to Octoform`);
   }
@@ -162,9 +239,11 @@ async function phonePageFailures(phone, origin, path, translated) {
  * Checks the layout contract of a built site: no page has errors, failed requests
  * or requests to other origins, or scrolls sideways on a phone, the header fits
  * every phone width without its parts overlapping, header controls are large
- * enough to touch, every footer points to Octoform and no home page has a
- * sidebar. A site with a Spanish edition also
- * names both languages on every page and searches only the language of the page.
+ * enough to touch, every footer points to Octoform, no page renders navigation
+ * tabs and no home page has a sidebar. On the deepest page of each language the
+ * navigation tree and the docs menu are checked. A site with a Spanish edition
+ * also names both languages on every page and searches only the language of the
+ * page.
  *
  * @param {string} site Built site directory.
  * @returns {Promise<{pages: number, failures: string[]}>}
@@ -185,6 +264,18 @@ export async function auditLayout(site) {
       };
     });
     failures.push(...found.flat());
+    const reader = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+    for (const home of homes) {
+      const [deepest] = pages
+        .filter((path) => path !== home && path.startsWith('/es/') === (home === '/es/'))
+        .sort((one, other) => other.split('/').length - one.split('/').length);
+      if (!deepest) continue;
+      failures.push(...await navigationFailures(reader, server.origin, deepest));
+      const drawer = await browser.newPage({ viewport: { width: 390, height: 844 } });
+      await drawer.goto(`${server.origin}${deepest}`, { waitUntil: 'networkidle' });
+      failures.push(...(await unevenSiblings(drawer)).map((list) => `${deepest}: uneven drawer entries: ${list}`));
+      await drawer.close();
+    }
     const desktop = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     for (const home of homes) {
       await desktop.goto(`${server.origin}${home}`, { waitUntil: 'networkidle' });

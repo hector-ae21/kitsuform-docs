@@ -50,3 +50,17 @@ test('reports a page error, a failed request and a third-party request', async (
   assert.match(failures, /404 from .*missing\.css/u);
   assert.match(failures, /third-party request to http:\/\/localhost:1\/x\.png/u);
 });
+
+test('reports navigation tabs, a tree with a closed current section and a missing docs menu', async (context) => {
+  const tree = '<div class="md-sidebar--primary"><nav class="md-nav--primary"><ul class="md-nav__list">'
+    + '<li class="md-nav__item--active md-nav__item--nested"><input class="md-nav__toggle" type="checkbox" aria-label="Guides">'
+    + '<span class="md-nav__link"><span class="md-ellipsis">Guides</span></span></li></ul></nav></div>';
+  const site = fixture(context, {
+    'index.html': page(`<main><h1>x</h1></main>${footer}`),
+    'a/index.html': page(`<nav class="md-tabs">x</nav>${tree}<main><h1>x</h1></main>${footer}`),
+  });
+  const failures = (await auditLayout(site)).failures.join('\n');
+  assert.match(failures, /\/a\/: renders navigation tabs/u);
+  assert.match(failures, /\/a\/: the section Guides is closed/u);
+  assert.match(failures, /\/a\/: no docs menu/u);
+});
