@@ -21,6 +21,7 @@ approve, and reads back what it wrote.</p>
 
 [Get started](getting-started/index.md){ .md-button .md-button--primary }
 [Browse examples](examples/index.md){ .md-button }
+[Explore the architecture](architecture/index.md){ .md-button }
 
 </div>
 

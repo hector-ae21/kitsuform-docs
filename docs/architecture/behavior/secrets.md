@@ -1,0 +1,78 @@
+---
+title: Secrets
+description: How a secret goes from the environment to GitLab, how it is compared without being shown and where it never appears.
+---
+
+# Secrets
+
+Two families need secrets: CI/CD variables and the tokens of webhooks. The policy
+gives the name of an environment variable, with `value_from` or `token_from`. It
+cannot name the two variables that hold the token of Kitsuform.
+
+<div class="kitsu-diagram" role="region" aria-label="Scrollable UML state diagram of a secret" tabindex="0" markdown>
+
+![State diagram of a secret that is named in the policy, read from the environment, compared when GitLab returns it, and sent only when it differs, is new or is rotated](../../assets/diagrams/secret-lifecycle.svg)
+
+</div>
+
+[Open the PlantUML source](../../assets/diagrams/sources/secret-lifecycle.puml)
+
+## Comparing
+
+| What GitLab returns | What Kitsuform does |
+| --- | --- |
+| The value of a variable | Compares the digests of both values, and shows only that they differ |
+| Nothing, because the variable is hidden | Says nothing about the value, and writes it when `--rotate-secrets` is given |
+| Whether a webhook has a token | Writes the token when it has none, or when `--rotate-secrets` is given |
+
+Writing another value over an existing one is `destructive`, because GitLab does not
+keep the former one.
+
+## Without the values
+
+| Option | An environment variable that is absent |
+| --- | --- |
+| None | The difference is blocked with `missing.value` |
+| `--allow-missing-values`, only for `plan` | The value is not compared, and the plan says how many were not |
+
+The second form lets a merge request be planned by a job that has no secret. Such a
+plan cannot be saved.
+
+## Scoped variables of a group
+
+GitLab can accept a variable of a group and drop its environment scope, which would
+give the value to every environment. So the value is not in the first request:
+
+<div class="kitsu-diagram" role="region" aria-label="Scrollable UML sequence diagram of the creation of a scoped group variable" tabindex="0" markdown>
+
+![Sequence diagram that creates the variable with a random placeholder, checks the scope that GitLab gave, and only then writes the value](../../assets/diagrams/scoped-variable.svg)
+
+</div>
+
+[Open the PlantUML source](../../assets/diagrams/sources/scoped-variable.puml)
+
+On Community Edition the variable is created with its value at once. A run that is
+killed in the middle leaves a placeholder, not the secret. The
+[limits](../verification/risks-and-limits.md#limits) say when the next plan notices
+it.
+
+## Where a secret does not appear
+
+| Place | How it is kept out |
+| --- | --- |
+| Text and JSON output, and standard error | The token and every value read are replaced with `[redacted]` in free text |
+| Saved plan | A plan whose texts hold one is not written |
+| Errors about variables, webhooks and deploy keys | What GitLab answered is not quoted |
+| URL of a webhook | Shown without what does not look like an ordinary word |
+| Result of the library | The same concealment as the output |
+
+A value of less than 8 characters gives the warning `secret.too-short`. One of less
+than 4 is not replaced, because it would also be found in ordinary text.
+
+## Evidence
+
+- [`src/config/secrets.ts`](https://github.com/hector-ae21/kitsuform/blob/v1.x/src/config/secrets.ts), [`src/resources/variables/adapter.ts`](https://github.com/hector-ae21/kitsuform/blob/v1.x/src/resources/variables/adapter.ts), [`src/resources/variables/scoped-create.ts`](https://github.com/hector-ae21/kitsuform/blob/v1.x/src/resources/variables/scoped-create.ts), [`src/resources/webhooks/adapter.ts`](https://github.com/hector-ae21/kitsuform/blob/v1.x/src/resources/webhooks/adapter.ts), [`src/report/conceal.ts`](https://github.com/hector-ae21/kitsuform/blob/v1.x/src/report/conceal.ts)
+- [`secrets.test.ts`](https://github.com/hector-ae21/kitsuform/blob/v1.x/test/secrets.test.ts): "no command shows a secret when GitLab accepts everything"
+- [`secrets.test.ts`](https://github.com/hector-ae21/kitsuform/blob/v1.x/test/secrets.test.ts): "a saved plan and a failed library call hold no secret"
+- [`families.test.ts`](https://github.com/hector-ae21/kitsuform/blob/v1.x/test/families.test.ts): "a hidden value is written when it is created or rotated"
+- [`scoped-variable.test.ts`](https://github.com/hector-ae21/kitsuform/blob/v1.x/test/scoped-variable.test.ts): "the value goes to a scoped group variable only once GitLab shows the scope"

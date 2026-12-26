@@ -1,0 +1,28 @@
+@startuml deployment-view
+!include _theme.iuml
+top to bottom direction
+
+cloud "npm registry" as Registry {
+  component "@hector21/kitsuform" as Package
+}
+node "Workstation" as Workstation {
+  component "Kitsuform\nNode.js 24 or newer" as Local
+  file "Policy and saved plan" as LocalFiles
+}
+node "CI/CD runner                                             " as Runner {
+  component "Kitsuform in a job\nNode.js 24 image" as Hosted
+  file "Checked-out policy\nand plan artifact" as Artifact
+}
+node "                                                  GitLab instance" as Instance {
+  component "REST and GraphQL" as API
+  database "Groups, projects\nand their settings" as State
+}
+
+LocalFiles -right-> Local
+Artifact -right-> Hosted
+Package --> Local : npm install
+Package --> Hosted : npm install
+Local --> API : HTTPS, token
+Hosted --> API : HTTPS, token
+API -right-> State
+@enduml
