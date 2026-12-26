@@ -1,0 +1,717 @@
+:root {
+  --md-primary-fg-color: #1b1035;
+  --md-primary-fg-color--light: #352164;
+  --md-primary-fg-color--dark: #120a24;
+  --md-primary-bg-color: #fff;
+  --md-accent-fg-color: #a81e5b;
+  --md-code-hl-comment-color: #5c5668;
+  --md-typeset-a-color: #6a26bd;
+  --kitsu-magenta: #c92a68;
+  --kitsu-violet: #8b3fe0;
+  --kitsu-ink: #1b1035;
+  --kitsu-panel: #f8f5fd;
+  --kitsu-border: #ddd0f0;
+  --kitsu-shadow: 0 1.2rem 3rem rgb(27 16 53 / 12%);
+}
+
+[data-md-color-scheme="default"] {
+  --md-accent-fg-color: #a81e5b;
+  --md-code-hl-comment-color: #5c5668;
+  --md-typeset-a-color: #6a26bd;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-default-bg-color: #120a24;
+  --md-default-bg-color--light: #180f2f;
+  --md-default-bg-color--lighter: #241742;
+  --md-default-bg-color--lightest: #30205a;
+  --md-default-fg-color: #f5f0ff;
+  --md-default-fg-color--light: #ded3f3;
+  --md-default-fg-color--lighter: #c1b3de;
+  --md-default-fg-color--lightest: #9c8cbe;
+  --md-code-bg-color: #1d1236;
+  --md-code-fg-color: #e9e0fa;
+  --md-primary-fg-color: #4b2a86;
+  --md-primary-fg-color--light: #6b3cb8;
+  --md-primary-fg-color--dark: #1b1035;
+  --md-accent-fg-color: #ff9a3d;
+  --md-code-hl-comment-color: #c4b8dc;
+  --md-typeset-a-color: #c9a3ff;
+  --kitsu-magenta: #ff7aa8;
+  --kitsu-violet: #ff9a3d;
+  --kitsu-ink: #f5f0ff;
+  --kitsu-panel: #1c1135;
+  --kitsu-border: #43307a;
+  --kitsu-shadow: 0 1.2rem 3rem rgb(0 0 0 / 32%);
+}
+
+.md-header {
+  background: linear-gradient(110deg, #120a24, #2a1752);
+  border-bottom: 0.1rem solid;
+  border-image: linear-gradient(90deg, #8b3fe0, #f0457f, #ff9a3d) 1;
+  box-shadow: 0 0.3rem 1.2rem rgb(18 10 36 / 22%);
+}
+
+.md-tabs {
+  background: #1b1035;
+  border-bottom: 0.05rem solid rgb(240 69 127 / 22%);
+}
+
+.md-tabs__list {
+  align-items: center;
+  gap: 0;
+}
+
+.md-tabs__item {
+  height: auto;
+  padding-inline: 0;
+}
+
+.md-tabs__link {
+  border: 0.05rem solid transparent;
+  border-radius: 0;
+  margin-top: 0;
+  opacity: 1;
+  padding: 0.42rem 0.78rem;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.md-tabs__item:first-child .md-tabs__link {
+  border-radius: 0.42rem 0 0 0.42rem;
+}
+
+.md-tabs__item:last-child .md-tabs__link {
+  border-radius: 0 0.42rem 0.42rem 0;
+}
+
+.md-tabs__item--active .md-tabs__link,
+.md-tabs__link:hover,
+.md-tabs__link:focus-visible {
+  color: #fff;
+}
+
+.md-tabs__item--active .md-tabs__link {
+  background: rgb(240 69 127 / 16%);
+  border-color: rgb(240 69 127 / 45%);
+  color: #ffc7da;
+}
+
+.md-grid {
+  max-width: 92rem;
+}
+
+.md-main__inner {
+  margin-top: 1.25rem;
+}
+
+.md-main__inner:has(.kitsu-hero) {
+  margin-top: 0.7rem;
+}
+
+/* The scroll padding keeps a link that receives keyboard focus away from the
+   clipped edge of a long sidebar. */
+.md-sidebar__scrollwrap {
+  scroll-padding-block: 2.4rem;
+  scrollbar-color: var(--kitsu-border) transparent;
+}
+
+.md-sidebar--primary .md-sidebar__inner,
+.md-sidebar--secondary .md-sidebar__inner {
+  background: color-mix(in srgb, var(--kitsu-panel) 72%, transparent);
+  border: 0.05rem solid var(--kitsu-border);
+  border-radius: 0.7rem;
+  padding: 0.7rem;
+}
+
+.md-sidebar--primary .md-sidebar__inner {
+  padding: 0 0 0 0.7rem;
+}
+
+/* Material pins the title of a navigation list while its links scroll. It needs
+   an opaque background of its own, otherwise the links pass visibly underneath
+   it. The mix reproduces the translucent panel over the page, so the heading is
+   opaque without reading as a different surface. */
+.md-sidebar--primary .md-nav__title,
+.md-sidebar--secondary .md-nav__title {
+  background: color-mix(in srgb, var(--kitsu-panel) 72%, var(--md-default-bg-color));
+  box-shadow: none !important;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.md-sidebar--primary .md-nav__title::after,
+.md-sidebar--primary .md-nav__title::before {
+  box-shadow: none !important;
+  display: none;
+}
+
+.md-sidebar--primary .md-nav--lifted > .md-nav__list > .md-nav__item--active >
+  .md-nav__link.md-nav__container {
+  background: color-mix(in srgb, var(--kitsu-panel) 72%, var(--md-default-bg-color));
+  box-shadow: none !important;
+}
+
+/* Material also pins the heading of the current section. In a long section the
+   links then scroll half hidden underneath it, where they are hard to press and
+   a focused one can be covered. The heading scrolls with its links instead. */
+.md-sidebar--primary .md-nav--lifted > .md-nav__list > .md-nav__item--active >
+  .md-nav__link {
+  position: static;
+}
+
+.md-sidebar--primary .md-nav__link.md-nav__container > a.md-nav__link {
+  padding-left: 0.38rem;
+}
+
+.md-sidebar--primary .md-nav__link.md-nav__container {
+  padding-left: 0;
+}
+
+.md-sidebar .md-nav__link {
+  align-items: center;
+  border-radius: 0.38rem;
+  font-weight: 500;
+  margin-top: 0.18rem;
+  min-height: 1.6rem;
+  padding: 0.38rem 0.48rem;
+  text-decoration: none;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.md-sidebar .md-nav__link:hover,
+.md-sidebar .md-nav__link:focus-visible {
+  background: rgb(139 63 224 / 10%);
+}
+
+.md-sidebar .md-nav__link--active {
+  background: rgb(139 63 224 / 10%);
+  box-shadow: inset 0.13rem 0 var(--kitsu-magenta) !important;
+  color: var(--md-typeset-a-color);
+  font-weight: 500;
+}
+
+.md-sidebar--primary .md-nav[data-md-level="1"] > .md-nav__list > .md-nav__item--nested > .md-nav__link,
+.md-sidebar--primary .md-nav[data-md-level="2"] > .md-nav__list > .md-nav__item--nested > .md-nav__link {
+  color: var(--kitsu-ink);
+  font-weight: 750;
+  margin-top: 0.75rem;
+}
+
+.md-sidebar--primary .md-nav[data-md-level="2"] > .md-nav__list {
+  margin-left: 0.55rem;
+}
+
+.md-sidebar--primary .md-nav[data-md-level="3"] > .md-nav__list {
+  margin-left: 0.85rem;
+}
+
+.md-sidebar--primary .md-nav[data-md-level="2"] .md-nav__link {
+  padding-left: 0.65rem;
+}
+
+.md-sidebar--primary .md-nav[data-md-level="3"] .md-nav__link {
+  padding-left: 0.9rem;
+}
+
+.md-sidebar--secondary .md-nav__list {
+  border-left: 0.05rem solid var(--kitsu-border);
+  margin-left: 0.25rem;
+  padding-left: 0.45rem;
+}
+
+.md-sidebar--secondary .md-nav__link--active {
+  box-shadow: inset 0.14rem 0 var(--kitsu-violet);
+}
+
+.md-sidebar--secondary.kitsu-sidebar--sparse {
+  display: none;
+}
+
+.md-content__inner {
+  padding-bottom: 4rem;
+}
+
+.md-typeset {
+  font-size: 0.82rem;
+  line-height: 1.72;
+}
+
+.md-typeset h1 {
+  color: var(--kitsu-ink);
+  font-size: clamp(2rem, 4vw, 3.15rem);
+  font-weight: 780;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+}
+
+.md-typeset h2 {
+  border-top: 0.05rem solid var(--kitsu-border);
+  font-size: clamp(1.45rem, 2.4vw, 2rem);
+  font-weight: 720;
+  letter-spacing: -0.025em;
+  margin-top: 3.4rem;
+  padding-top: 1.25rem;
+}
+
+.md-typeset h3 {
+  font-weight: 700;
+}
+
+.md-typeset a:not(.md-button) {
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.15em;
+}
+
+.md-typeset code {
+  border-radius: 0.28rem;
+}
+
+.md-typeset .highlight {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  margin-inline: 0;
+  max-width: 100%;
+  overflow: visible;
+}
+
+.md-typeset .highlight > .filename {
+  background: transparent;
+  border-bottom: 0.1rem solid var(--kitsu-magenta);
+  box-shadow: none;
+  color: var(--kitsu-ink);
+  display: block;
+  font-weight: 750;
+  margin-bottom: 0.45rem;
+  padding: 0 0.08rem 0.22rem;
+  width: fit-content;
+}
+
+.md-typeset .highlight pre {
+  background: color-mix(in srgb, var(--md-code-bg-color) 94%, var(--kitsu-panel));
+  border: 0.05rem solid color-mix(in srgb, var(--kitsu-border) 72%, transparent);
+  border-radius: 0.65rem;
+  box-shadow: 0 0.7rem 1.8rem rgb(27 16 53 / 14%);
+  margin: 0;
+  overflow: auto;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .highlight pre {
+  box-shadow: 0 0.8rem 2rem rgb(0 0 0 / 28%);
+}
+
+.md-typeset .md-clipboard {
+  color: var(--kitsu-ink);
+  opacity: 0.72;
+}
+
+.md-typeset .md-clipboard:hover,
+.md-typeset .md-clipboard:focus-visible {
+  color: var(--md-typeset-a-color);
+  opacity: 1;
+}
+
+.md-typeset .admonition,
+.md-typeset details {
+  border-radius: 0.55rem;
+  box-shadow: 0 0.4rem 1.1rem rgb(27 16 53 / 8%);
+}
+
+.md-typeset table:not([class]) {
+  border: 0.05rem solid var(--kitsu-border);
+  border-radius: 0.45rem;
+}
+
+/* Material widens code blocks and tables past the text with negative margins.
+   Here both are bordered boxes, so they keep the edges of the text. */
+.md-typeset .md-typeset__scrollwrap,
+.md-typeset .admonition .md-typeset__scrollwrap,
+.md-typeset details .md-typeset__scrollwrap {
+  margin-inline: 0;
+}
+
+.md-typeset__table {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 0;
+  scrollbar-color: var(--kitsu-border) transparent;
+  vertical-align: top;
+  width: auto;
+}
+
+.md-typeset__table table:not([class]) {
+  max-width: none;
+  width: auto;
+}
+
+.md-typeset table:not([class]) th {
+  background: var(--kitsu-panel);
+}
+
+.md-typeset .go,
+.md-typeset .nv {
+  color: #686868;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .go,
+[data-md-color-scheme="slate"] .md-typeset .nv {
+  color: #c4b8dc;
+}
+
+.md-copyright {
+  color: #a8a8b0;
+}
+
+[data-md-color-scheme="slate"] .md-copyright {
+  color: #c4b8dc;
+}
+
+.kitsu-hero {
+  align-items: center;
+  background:
+    radial-gradient(circle at 88% 12%, rgb(255 154 61 / 20%), transparent 30%),
+    radial-gradient(circle at 14% 90%, rgb(139 63 224 / 14%), transparent 34%),
+    linear-gradient(135deg, var(--kitsu-panel), var(--md-default-bg-color));
+  border: 0.05rem solid var(--kitsu-border);
+  border-radius: 1.25rem;
+  box-shadow: var(--kitsu-shadow);
+  display: grid;
+  gap: clamp(2rem, 6vw, 5rem);
+  grid-template-columns: minmax(0, 1.2fr) minmax(16rem, 0.8fr);
+  margin: 0.45rem auto 3rem;
+  max-width: 78rem;
+  overflow: hidden;
+  padding: clamp(2rem, 4.5vw, 4rem);
+  position: relative;
+}
+
+.kitsu-hero-copy,
+.kitsu-hero-visual {
+  position: relative;
+  z-index: 1;
+}
+
+.kitsu-eyebrow {
+  color: var(--md-typeset-a-color);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+}
+
+.kitsu-hero h1 {
+  font-size: clamp(2.4rem, 4.4vw, 4.1rem);
+  margin: 0 0 1.15rem;
+  max-width: 14ch;
+}
+
+.kitsu-lead {
+  color: var(--md-default-fg-color--light);
+  font-size: clamp(1.05rem, 1.8vw, 1.28rem);
+  line-height: 1.62;
+  max-width: 42rem;
+}
+
+.kitsu-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.kitsu-actions .md-button {
+  border-radius: 999px;
+  padding-inline: 1.25rem;
+}
+
+.kitsu-actions .md-button:not(.md-button--primary) {
+  border-color: var(--kitsu-magenta);
+  color: var(--md-typeset-a-color);
+}
+
+.kitsu-hero-visual {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  min-height: 20rem;
+}
+
+.kitsu-hero-logo {
+  filter: drop-shadow(0 1.8rem 1.4rem rgb(27 16 53 / 30%));
+  margin: 0;
+  max-height: 30rem;
+  width: min(100%, 31rem);
+}
+
+.kitsu-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 1.5rem 0 2.5rem;
+}
+
+.kitsu-grid > *,
+.kitsu-split > * {
+  min-width: 0;
+}
+
+.kitsu-card {
+  background: var(--kitsu-panel);
+  border: 0.05rem solid var(--kitsu-border);
+  border-radius: 0.75rem;
+  box-shadow: 0 0.65rem 1.8rem rgb(27 16 53 / 8%);
+  padding: 1.45rem;
+}
+
+.kitsu-card--linked {
+  display: flex;
+  flex-direction: column;
+}
+
+.kitsu-card h2,
+.kitsu-card h3 {
+  border-top: 0;
+  margin: 0 0 0.85rem;
+  padding-top: 0;
+}
+
+.kitsu-card h2::after,
+.kitsu-card h3::after {
+  background: var(--kitsu-border);
+  content: "";
+  display: block;
+  height: 0.05rem;
+  margin-top: 0.72rem;
+  width: 100%;
+}
+
+.kitsu-card--linked > p:last-child {
+  margin-top: auto;
+  padding-top: 0.85rem;
+}
+
+.kitsu-card p:last-child {
+  margin-bottom: 0;
+}
+
+.kitsu-step {
+  border-top: 0.18rem solid var(--kitsu-magenta);
+}
+
+.kitsu-step-number {
+  color: var(--md-typeset-a-color);
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  margin-bottom: 0.9rem;
+  text-transform: uppercase;
+}
+
+.kitsu-split {
+  align-items: start;
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 1.5rem 0 2.5rem;
+}
+
+.kitsu-callout {
+  background: linear-gradient(135deg, rgb(139 63 224 / 12%), rgb(240 69 127 / 10%));
+  border: 0.05rem solid var(--kitsu-border);
+  border-left: 0.25rem solid var(--kitsu-magenta);
+  border-radius: 0.65rem;
+  margin: 2rem 0;
+  padding: 1rem 1.25rem;
+}
+
+.kitsu-example {
+  margin-bottom: 1.5rem;
+}
+
+.kitsu-example > p:last-child {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0.55rem 0 0;
+}
+
+.kitsu-example-download {
+  align-items: center;
+  background: rgb(139 63 224 / 8%);
+  border: 0.05rem solid rgb(139 63 224 / 32%);
+  border-radius: 999px;
+  color: var(--md-typeset-a-color) !important;
+  display: inline-flex;
+  font-size: 0.68rem;
+  font-weight: 700;
+  gap: 0.35rem;
+  min-height: 1.8rem;
+  justify-content: center;
+  padding: 0.25rem 0.68rem;
+  text-decoration: none !important;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.kitsu-example-download:hover,
+.kitsu-example-download:focus-visible {
+  background: rgb(139 63 224 / 16%);
+  border-color: var(--kitsu-magenta);
+  color: var(--md-accent-fg-color) !important;
+}
+
+.kitsu-example-download svg {
+  fill: currentcolor;
+  height: 0.9rem;
+  width: 0.9rem;
+}
+
+.md-footer__inner {
+  display: none;
+}
+
+@media screen and (max-width: 76.2344em) {
+  .md-grid {
+    max-width: 100%;
+  }
+}
+
+@media screen and (min-width: 76.25em) {
+  .md-main__inner:has(.kitsu-hero) .md-sidebar--primary {
+    display: none;
+  }
+
+  .md-sidebar--primary:has(
+      .md-nav--lifted > .md-nav__list > .md-nav__item--active:not(.md-nav__item--nested)
+    ),
+  .md-sidebar--primary.kitsu-sidebar--sparse {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 60em) {
+  .md-main__inner {
+    margin-top: 0.9rem;
+  }
+
+  .md-content__inner {
+    padding-bottom: 2.75rem;
+  }
+
+  .kitsu-hero {
+    gap: 1.5rem;
+    grid-template-columns: 1fr;
+  }
+
+  .kitsu-hero-copy {
+    text-align: center;
+  }
+
+  .kitsu-hero h1,
+  .kitsu-lead {
+    margin-inline: auto;
+  }
+
+  .kitsu-actions {
+    justify-content: center;
+  }
+
+  .kitsu-hero-visual {
+    min-height: auto;
+  }
+
+  .kitsu-hero-logo {
+    max-width: 23rem;
+  }
+}
+
+@media screen and (max-width: 44.9844em) {
+  .kitsu-grid,
+  .kitsu-split {
+    grid-template-columns: 1fr;
+  }
+
+  .kitsu-hero {
+    border-radius: 0.75rem;
+    padding: 1.6rem;
+  }
+
+  .kitsu-hero h1 {
+    font-size: clamp(2.15rem, 10vw, 3.1rem);
+  }
+
+  .kitsu-actions .md-button {
+    text-align: center;
+    width: 100%;
+  }
+
+}
+
+@media screen and (max-width: 22em) {
+  .md-typeset h1 {
+    font-size: 2rem;
+  }
+
+  .kitsu-hero {
+    padding: 1.15rem;
+  }
+
+  .kitsu-hero h1 {
+    font-size: 2.05rem;
+  }
+
+  .kitsu-card {
+    padding: 1.1rem;
+  }
+
+}
+
+.kitsu-footer-note {
+  margin-bottom: 0.2rem;
+}
+
+.md-copyright a {
+  text-decoration: underline;
+}
+
+.kitsu-actions > p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.kitsu-hero-visual > p {
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  width: 100%;
+}
+
+.kitsu-hero h1 {
+  max-width: 18ch;
+}
+
+.kitsu-hero h1 .headerlink {
+  display: none;
+}
+
+.md-typeset table:not([class]) code {
+  white-space: nowrap;
+  word-break: keep-all;
+}
+
+@media screen and (max-width: 60em) {
+  .kitsu-hero h1 {
+    max-width: none;
+  }
+
+  .kitsu-actions > p {
+    justify-content: center;
+  }
+}
