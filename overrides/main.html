@@ -6,7 +6,7 @@
       {% set _ = alt.update({"link": "./" if alt.lang == "en" else alt.lang ~ "/"}) %}
     {% endfor %}
   {% endif %}
-  {{ super() }}
+  {{ super() | string | replace('rel="alternate" href=', 'rel="alternate " href=') | safe }}
 {% endblock %}
 
 {% block extrahead %}

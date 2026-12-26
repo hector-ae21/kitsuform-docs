@@ -432,6 +432,7 @@
 /* Material pins the heading of the current section. In a long section the links
    then scroll underneath it, where they are hard to press. */
 .md-sidebar--primary .md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav__link {
+  box-shadow: none;
   position: static;
 }
 
@@ -443,6 +444,11 @@
   padding: 0.32rem 0.55rem;
 }
 
+/* The container holds a link of its own, which already carries the padding. */
+.md-sidebar .md-nav__container {
+  padding: 0;
+}
+
 .md-sidebar .md-nav__link:hover {
   background: var(--site-surface-2);
   color: var(--site-ink);
@@ -452,7 +458,6 @@
   background: var(--site-accent-soft);
   box-shadow: inset 2px 0 0 var(--site-accent);
   color: var(--site-accent);
-  font-weight: 600;
 }
 
 .md-sidebar--secondary .md-nav__list {

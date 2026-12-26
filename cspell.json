@@ -98,6 +98,8 @@
     "extrahead",
     "Grotesk",
     "wordmark",
-    "iconbtn"
+    "iconbtn",
+    "pageerror",
+    "requestfailed"
   ]
 }
