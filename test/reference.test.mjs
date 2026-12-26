@@ -33,7 +33,7 @@ test('the reference lists every code the package reports', () => {
     .filter((path) => path.endsWith('.js'))
     .map((path) => readFileSync(resolve(dist, path), 'utf8'))
     .join('\n');
-  const families = 'auth|blocked|bridge|config|conflict|destructive|gitlab|incomplete|init|missing|plan|run|unavailable|unknown|usage|verify';
+  const families = 'audit|environment|instance|secret|auth|blocked|bridge|config|conflict|destructive|gitlab|incomplete|init|missing|plan|run|unavailable|unknown|usage|verify';
   const codes = new Set(
     [...sources.matchAll(new RegExp(`'((?:${families})\\.[a-z-]+)'`, 'gu'))].map((match) => match[1]),
   );

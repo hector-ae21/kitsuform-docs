@@ -1,7 +1,7 @@
 const COMPLETE_VERSION = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/u;
 
-/** The documentation edition of every Kitsuform `0.x`. */
-export const EDITION = '0.x';
+/** The documentation edition of every Kitsuform `1.x`. */
+export const EDITION = '1.x';
 
 /**
  * Parses a complete stable semantic version.
@@ -42,7 +42,7 @@ export function parseTagReferences(output) {
  */
 export function resolveDocumentationRelease({ applicationVersion, allTags, commitTags }) {
   const application = parseCompleteVersion(applicationVersion, 'Kitsuform version');
-  if (application.major !== 0) throw new Error(`The edition ${EDITION} only documents Kitsuform 0.x`);
+  if (application.major !== 1) throw new Error(`The edition ${EDITION} only documents Kitsuform 1.x`);
   const tagged = (tags) => tags
     .filter((tag) => tag.startsWith('v') && COMPLETE_VERSION.test(tag.slice(1)))
     .map((tag) => parseCompleteVersion(tag.slice(1)));
@@ -52,13 +52,16 @@ export function resolveDocumentationRelease({ applicationVersion, allTags, commi
 
   let current = onCommit[0];
   if (current) {
-    if (current.minor !== application.minor) {
+    if (current.major !== application.major || current.minor !== application.minor) {
       throw new Error(`Tag v${current.version} does not match Kitsuform ${application.version}`);
     }
   } else {
-    const patches = existing.filter(({ minor }) => minor === application.minor).map(({ patch }) => patch);
+    const { major, minor } = application;
+    const patches = existing
+      .filter((tag) => tag.major === major && tag.minor === minor)
+      .map(({ patch }) => patch);
     const patch = patches.length === 0 ? 0 : Math.max(...patches) + 1;
-    current = { major: 0, minor: application.minor, patch, version: `0.${application.minor}.${patch}` };
+    current = { major, minor, patch, version: `${major}.${minor}.${patch}` };
   }
   return {
     applicationVersion: application.version,

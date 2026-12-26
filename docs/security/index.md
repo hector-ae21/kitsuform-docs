@@ -20,4 +20,4 @@ Read the [threat model](threat-model.md) and [tokens](tokens.md).
 Do not open a public issue. Use GitHub's
 [private vulnerability reporting](https://github.com/hector-ae21/kitsuform/security/advisories/new).
 
-Kitsuform is in `0.x`: only the latest version gets fixes.
+The latest `1.x` version gets fixes, from the branch `v1.x`; `0.x` gets none.

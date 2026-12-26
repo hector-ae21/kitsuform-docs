@@ -14,7 +14,7 @@ test('verifies completely only before merge', () => {
 });
 
 test('publishes from the edition branch, also the first time', () => {
-  assert.match(publish, /^      - v0\.x$/mu);
+  assert.match(publish, /^      - v1\.x$/mu);
   assert.match(publish, /ls-remote --exit-code --heads origin gh-pages/u);
   assert.match(publish, /scripts\/validate-deployment\.mjs/u);
   assert.match(publish, /scripts\/verify-pages\.mjs/u);

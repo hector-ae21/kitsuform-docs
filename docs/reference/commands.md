@@ -35,7 +35,7 @@ an error.
 | `--format text\|json` | all but `init` | Output format. Default `text`. |
 | `--out <file>` | `plan` | Save the plan to a file. Since 0.2.0. |
 | `--out <file>` | `init` | Write the policy to a file that does not exist yet. |
-| `--expires-in <minutes>` | `plan` | With `--out`: how long it is valid, 1 to 10080. Default 60. Since 0.2.0. |
+| `--expires-in <minutes>` | `plan` | With `--out`: how many minutes it is valid, 1 to 10080. Default 60. Since 0.2.0. |
 | `--plan <file>` | `apply` | Apply a saved plan. Not with `--group`, `--project`, `--type` or `--rotate-secrets`. |
 | `--rotate-secrets` | `plan`, `apply` | Also write hidden variables and webhook tokens, which cannot be compared. Since 0.4.0. |
 | `--allow-missing-values` | `plan` | Do not compare values whose environment variable is absent. Not with `--out`. Since 0.4.0. |
@@ -44,6 +44,9 @@ an error.
 
 The token is read from `KITSUFORM_TOKEN`, or else `GITLAB_TOKEN`. A warning is
 written to standard error when it expires within 14 days.
+
+For an instance with its own certificate authority, set `NODE_EXTRA_CA_CERTS` to
+the path of its PEM file.
 
 The address comes from `--host`, `KITSUFORM_HOST`, `CI_SERVER_URL` or
 `https://gitlab.com`, in that order.
@@ -91,7 +94,8 @@ writes and what it leaves out.
   the token of a webhook.
 - **Blocked**: a difference that cannot be applied. See [codes](codes.md). Since
   0.5.0, `conflict.rule-type`, `conflict.not-member` and `unknown.branch` come from
-  approvals and environments.
+  approvals and environments. A user GitLab does not know is `unknown.user`, and a
+  group the token cannot see is `unknown.group`.
 - **Not read**: a project that could not be read.
 - **Skipped**: a project that is archived, marked for deletion or has
   `manage: false`.

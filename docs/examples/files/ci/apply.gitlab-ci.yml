@@ -6,5 +6,5 @@ kitsuform-apply:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE == "push"
       when: manual
   script:
-    - npm install --global --ignore-scripts @hector21/kitsuform@0.5.0
+    - npm install --global --ignore-scripts @hector21/kitsuform@1.0.0
     - kitsuform apply --yes

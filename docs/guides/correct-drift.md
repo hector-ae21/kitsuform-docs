@@ -8,7 +8,7 @@ description: Run apply from a pipeline schedule so groups stay as the policy say
 *Available since 0.2.0.*
 
 A pipeline schedule on the default branch keeps the groups as the policy says,
-whoever changes them. It was run in real pipelines on a local GitLab 19.7.
+whoever changes them. It was run in real pipelines on a local GitLab 19.7, with Kitsuform 0.4.0.
 
 1. Add the job below to `.gitlab-ci.yml`.
 2. Declare `KITSUFORM_TOKEN` with `api` scope as a protected, masked variable,

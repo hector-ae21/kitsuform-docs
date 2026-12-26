@@ -5,7 +5,7 @@ description: Every code Kitsuform reports for blocked differences, outcomes and 
 
 # Blocked and error codes
 
-Codes are stable identifiers. Use them in scripts instead of messages.
+A code keeps its meaning. Use codes in scripts instead of messages.
 
 ## Blocked differences
 
@@ -41,14 +41,29 @@ A failed write may also carry a `gitlab.` code.
 
 | Code | Meaning |
 | --- | --- |
-| `declined` | It was not confirmed. |
+| `blocked.declined` | The changes were not confirmed. |
 | `destructive.not-allowed` | The group has destructive changes, so none of it was applied. |
 | `conflict.changed` | GitLab changed since the plan was shown. Plan again. |
 | `blocked.prerequisite` | Something it waits for was not made. |
-| `unavailable.graphql` | A protected branch rule cannot be changed without GraphQL. |
+| `unavailable.graphql` | The change needs the GraphQL API, which the instance does not offer for it. |
 | `verify.mismatch` | GitLab does not hold the value that was written. |
 | `verify.unreadable` | The write could not be read back. |
-| `bridge.leftover` | The temporary protected tag rule could not be removed. |
+| `bridge.leftover` | The rule was changed, but its temporary rule could not be removed. |
+
+## Warnings
+
+A warning does not change the exit code. It goes to standard error, starting with
+`Warning [code]:`, and in the JSON document to `warnings`.
+
+| Code | Meaning |
+| --- | --- |
+| `auth.expiring` | The token expires within 14 days. |
+| `instance.unsupported-version` | GitLab is older than the oldest supported version. |
+| `missing.not-compared` | Values were not compared: their environment variables are absent. |
+| `secret.too-short` | A value is too short to be hidden safely. |
+| `environment.inherited-members` | A group in a protected environment also lets in the members it inherits. |
+| `audit.no-rules` | A group audited declares no rule. |
+| `plan.not-saved` | The plan was not saved: something could not be read. |
 
 ## Failures of a run or a group
 

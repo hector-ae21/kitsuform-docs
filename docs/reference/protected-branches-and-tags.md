@@ -42,6 +42,10 @@ all.
 | `deploy_keys` | list of texts | Titles of the deploy keys that may push. |
 | `state` | `present`, `absent` | `absent` removes it. Default `present`. |
 
+Deploy keys on a branch rule that does not exist yet are blocked on Community
+Edition, or an unknown edition, before 18.11. See
+[compatibility](../releases/compatibility.md).
+
 ## Tags
 
 `create` says who may create a tag that matches the name. With one level, a rule

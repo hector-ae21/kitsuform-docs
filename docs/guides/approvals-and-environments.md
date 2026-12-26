@@ -42,7 +42,8 @@ kitsuform plan
 A family that GitLab refuses or does not have is blocked
 (`unavailable.setting`), one entry per family and project, and the run ends with
 exit code 4. The other families go on. The reason tells a missing tier from a role
-that may be too low when the instance says its plan.
+that may be too low when the instance says its plan. An instance that says it has
+no license (plan `free`, from GitLab 19.6) blocks them before writing.
 
 ## Read what loosens
 

@@ -15,7 +15,7 @@ token with the `Owner` role.
 | `description` | `description` | text, at most 500 characters | Description of the group. |
 | `visibility` | `visibility` | `private`, `internal`, `public` | Who can see the group. |
 | `request_access` | `request_access_enabled` | `true`, `false` | Users can request access. |
-| `project_creation` | `project_creation_level` | `noone`, `owner`, `maintainer`, `developer`, `administrator` | Who can create projects. |
+| `project_creation` | `project_creation_level` | `no one`, `owner`, `maintainer`, `developer`, `administrator` | Who can create projects. |
 | `subgroup_creation` | `subgroup_creation_level` | `owner`, `maintainer` | Who can create subgroups. |
 | `two_factor.required` | `require_two_factor_authentication` | `true`, `false` | Members must use two-factor. |
 | `two_factor.grace_period` | `two_factor_grace_period` | 0 to 100000 | Hours before two-factor is enforced. |
