@@ -1,0 +1,38 @@
+---
+title: Versiones
+description: Qué aporta cada versión de Kitsuform y el aviso de seguridad de 0.4.0 y 0.5.0.
+application_line: "1.x"
+validated_application_version: "1.0.1"
+---
+
+# Versiones
+
+Esta documentación cubre todas las `1.x` de Kitsuform, validada con `1.0.1`.
+
+!!! danger "Seguridad: variables de grupo con ámbito creadas por 0.4.0 y 0.5.0"
+
+    En GitLab Enterprise Edition sin licencia Premium, lo que incluye el nivel
+    Free, esas versiones creaban una variable de CI/CD de grupo que tenía un
+    ámbito de entorno, y GitLab la guardaba para todos los entornos (`*`). La
+    ejecución la informaba como fallida, y la variable se quedaba.
+    [Comprueba tus grupos](upgrading.md#check-the-scoped-variables-of-your-groups).
+
+## 1.x { #1x }
+
+| Versión | Fecha | Qué aporta |
+| --- | --- | --- |
+| `1.0.1` | 2026-12-26 | Los códigos `run.unsupported-node` y `run.stale-build` quedan [documentados](../reference/codes.md), `plan.schema.json` se adjunta a la release de GitHub y, con `--format json`, una ejecución que no puede arrancar tiene ahora `warnings`. |
+| `1.0.0` | 2026-12-26 | La primera versión estable. [Lo que se mantiene en `1.x`](compatibility.md#what-stays-the-same-in-1x), GitLab 18.0 o posterior, la corrección de seguridad anterior, `warnings` en la salida JSON y [cambios incompatibles](upgrading.md). |
+
+## 0.x { #0x }
+
+`0.x` ya no recibe correcciones: [actualiza a 1.0](upgrading.md). Al principio solo
+leía GitLab. `apply`, los planes guardados, las ramas y etiquetas protegidas y las
+labels llegaron en `0.2.0`; los grupos, miembros, grupos compartidos e `init` en
+`0.3.0`; las variables, webhooks, claves de despliegue y el componente de CI/CD en
+`0.4.0`; y las familias de GitLab Premium en `0.5.0`. Todo está en `1.x`. Las
+páginas de `0.x` están en el selector de versiones.
+
+El [registro de cambios](https://github.com/hector-ae21/kitsuform/blob/v1.0.1/CHANGELOG.md) recoge todos los cambios.
+
+Ejecuta `kitsuform --version` para ver cuál tienes.

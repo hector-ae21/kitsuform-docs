@@ -1,6 +1,50 @@
 {
   "version": "0.2",
   "language": "en,en-GB",
+  "import": [
+    "@cspell/dict-es-es/cspell-ext.json"
+  ],
+  "overrides": [
+    {
+      "filename": [
+        "docs/es/**",
+        "mkdocs.yml",
+        "overrides/partials/strings.html",
+        "cspell.json"
+      ],
+      "language": "es,en,en-GB",
+      "words": [
+        "adivinable",
+        "aplícalo",
+        "applysavedplan",
+        "cachés",
+        "cicd",
+        "cifrarlo",
+        "declárala",
+        "decláralos",
+        "desprotege",
+        "desprotegerlo",
+        "edítala",
+        "elimínala",
+        "escríbela",
+        "github",
+        "gitlab",
+        "impórtalo",
+        "initconfiguration",
+        "kitsuform",
+        "Mantenibilidad",
+        "planchanges",
+        "Poscondición",
+        "protégelo",
+        "quítala",
+        "quítalo",
+        "redirecciones",
+        "redirección",
+        "resolutor",
+        "trátalos"
+      ]
+    }
+  ],
   "useGitignore": true,
   "ignorePaths": [
     ".venv/**",
@@ -50,6 +94,10 @@
     "venv",
     "WCAG",
     "reauthentication",
-    "cafile"
+    "cafile",
+    "extrahead",
+    "Grotesk",
+    "wordmark",
+    "iconbtn"
   ]
 }

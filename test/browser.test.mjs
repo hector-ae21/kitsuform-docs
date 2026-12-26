@@ -21,3 +21,14 @@ test('reports a violation, an overflow and a missing footer link', async (contex
   const failures = (await auditLayout(site)).failures.join('\n');
   assert.match(failures, /sideways[\s\S]*Octoform[\s\S]*does not load/u);
 });
+
+test('reports a small header control and a page without its alternates', async (context) => {
+  const header = '<header class="md-header__inner"><a href="#" style="display:block;width:20px;height:20px">x</a></header>';
+  const site = fixture(context, {
+    'index.html': page(`<main><h1>x</h1></main>${footer}`),
+    'es/index.html': page(`${header}<main><h1>x</h1></main>${footer}`),
+  });
+  const failures = (await auditLayout(site)).failures.join('\n');
+  assert.match(failures, /\/es\/: header control a is 20x20px/u);
+  assert.match(failures, /\/: no es alternate/u);
+});

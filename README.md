@@ -38,10 +38,17 @@ npm run verify
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the content rules.
 
+## Languages
+
+The English pages are under `docs/en/` and publish at the root of the edition.
+The Spanish pages are under `docs/es/`, with the same file names, and publish
+under `es/`. A page without a translation is shown in English with a notice.
+
 ## Privacy
 
 The site has no analytics, advertising, cookie banner or remote font request.
-Fonts use the reader's system stack.
+The fonts are served by the
+site itself.
 
 ## License
 
