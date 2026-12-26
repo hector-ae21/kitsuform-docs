@@ -1,0 +1,211 @@
+name: Publish documentation
+run-name: Publish documentation from ${{ github.sha }}
+
+on:
+  push:
+    branches:
+      - v0.x
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: documentation-release
+  cancel-in-progress: false
+
+env:
+  NO_MKDOCS_2_WARNING: "true"
+
+jobs:
+  build:
+    name: Build immutable documentation
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pages: write
+    outputs:
+      application_version: ${{ steps.release.outputs.application_version }}
+      publication_tag: ${{ steps.release.outputs.publication_tag }}
+      publication_version: ${{ steps.release.outputs.publication_version }}
+      publish: ${{ steps.release.outputs.publish }}
+      edition: ${{ steps.release.outputs.edition }}
+      edition_title: ${{ steps.release.outputs.edition_title }}
+    steps:
+      - name: Check out complete history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements.lock
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Install Python dependencies
+        run: python -m pip install --require-hashes -r requirements.lock
+
+      - name: Install Node.js dependencies
+        run: npm ci
+
+      - name: Resolve documentation release
+        id: release
+        run: node scripts/resolve-release.mjs "$GITHUB_SHA"
+
+      - name: Authorize manual recovery source
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          REUSED_RELEASE: ${{ steps.release.outputs.reused }}
+          SOURCE_REF: ${{ github.ref }}
+        run: |
+          if [ "$SOURCE_REF" != "refs/heads/v0.x" ] && [ "$REUSED_RELEASE" != "true" ]; then
+            echo "Manual publication must target v0.x or an existing documentation release tag." >&2
+            exit 1
+          fi
+
+      - name: Build documentation
+        run: npm run build
+
+      - name: Configure documentation publisher
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Create immutable source tag
+        if: steps.release.outputs.reused == 'false'
+        env:
+          APPLICATION_VERSION: ${{ steps.release.outputs.application_version }}
+          PUBLICATION_TAG: ${{ steps.release.outputs.publication_tag }}
+          PUBLICATION_VERSION: ${{ steps.release.outputs.publication_version }}
+        run: |
+          git tag --annotate "$PUBLICATION_TAG" "$GITHUB_SHA" \
+            --message "Kitsuform documentation publication $PUBLICATION_VERSION for Kitsuform $APPLICATION_VERSION"
+          git push origin "refs/tags/$PUBLICATION_TAG"
+
+      - name: Fetch published documentation history
+        if: steps.release.outputs.publish == 'true'
+        run: |
+          status=0
+          git ls-remote --exit-code --heads origin gh-pages > /dev/null || status=$?
+          if [ "$status" -eq 0 ]; then
+            git fetch origin gh-pages:gh-pages
+            git show gh-pages:versions.json > "$RUNNER_TEMP/versions.json"
+          elif [ "$status" -eq 2 ]; then
+            echo "First publication: gh-pages does not exist yet."
+            echo "[]" > "$RUNNER_TEMP/versions.json"
+          else
+            exit "$status"
+          fi
+
+      - name: Publish the documentation edition and its alias
+        if: steps.release.outputs.publish == 'true'
+        env:
+          EDITION: ${{ steps.release.outputs.edition }}
+          EDITION_TITLE: ${{ steps.release.outputs.edition_title }}
+        run: |
+          mike deploy --branch gh-pages --alias-type redirect --update-aliases \
+            --title "$EDITION_TITLE" "$EDITION" latest
+          mike set-default --branch gh-pages latest
+          git push origin gh-pages:gh-pages
+
+      - name: Export the pushed Pages tree
+        if: steps.release.outputs.publish == 'true'
+        run: |
+          git fetch origin gh-pages
+          mkdir --parents "$RUNNER_TEMP/kitsuform-pages"
+          git archive origin/gh-pages | tar --extract --directory "$RUNNER_TEMP/kitsuform-pages"
+
+      - name: Validate the pushed Pages tree
+        if: steps.release.outputs.publish == 'true'
+        env:
+          EDITION: ${{ steps.release.outputs.edition }}
+          EDITION_TITLE: ${{ steps.release.outputs.edition_title }}
+        run: |
+          node scripts/validate-deployment.mjs site "$RUNNER_TEMP/kitsuform-pages" \
+            "$RUNNER_TEMP/versions.json" "$EDITION" "$EDITION_TITLE"
+
+      - name: Configure GitHub Pages
+        if: steps.release.outputs.publish == 'true'
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d
+
+      - name: Upload GitHub Pages artifact
+        if: steps.release.outputs.publish == 'true'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
+        with:
+          path: ${{ runner.temp }}/kitsuform-pages
+
+  deploy:
+    name: Deploy GitHub Pages
+    needs: build
+    if: needs.build.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: read
+      id-token: write
+      pages: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy documentation
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
+
+  release:
+    name: Verify and record documentation release
+    needs:
+      - build
+      - deploy
+    if: >-
+      always() &&
+      needs.build.result == 'success' &&
+      (needs.deploy.result == 'success' || needs.deploy.result == 'skipped')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - name: Check out released sources
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: "24"
+
+      - name: Verify the public site
+        if: needs.build.outputs.publish == 'true'
+        env:
+          EDITION: ${{ needs.build.outputs.edition }}
+          EDITION_TITLE: ${{ needs.build.outputs.edition_title }}
+          PAGE_URL: ${{ needs.deploy.outputs.page_url }}
+        run: node scripts/verify-pages.mjs "$PAGE_URL" "$EDITION" "$EDITION_TITLE"
+
+      - name: Create GitHub Release
+        env:
+          APPLICATION_VERSION: ${{ needs.build.outputs.application_version }}
+          PUBLICATION_TAG: ${{ needs.build.outputs.publication_tag }}
+          PUBLICATION_VERSION: ${{ needs.build.outputs.publication_version }}
+          HIGHEST: ${{ needs.build.outputs.publish }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$PUBLICATION_TAG" > /dev/null 2>&1; then
+            echo "Release $PUBLICATION_TAG already exists."
+          else
+            gh release create "$PUBLICATION_TAG" --verify-tag --generate-notes \
+              --latest="$HIGHEST" \
+              --title "Documentation publication $PUBLICATION_VERSION for Kitsuform $APPLICATION_VERSION"
+          fi

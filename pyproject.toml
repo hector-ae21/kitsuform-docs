@@ -1,0 +1,14 @@
+[project]
+name = "kitsuform-docs"
+version = "0.1.0"
+description = "Professional, versioned documentation for Kitsuform"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+  "mike==2.2.0",
+  "mkdocs-material==9.8.3",
+]
+
+[tool.pip-tools]
+generate-hashes = true
+strip-extras = true
+

@@ -1,0 +1,40 @@
+{
+  "name": "kitsuform-docs",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Development and verification tools for the Kitsuform documentation site",
+  "homepage": "https://hector-ae21.github.io/kitsuform-docs/",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24.8.0"
+  },
+  "scripts": {
+    "build": "node scripts/mkdocs.mjs build --strict",
+    "serve": "node scripts/mkdocs.mjs serve",
+    "lint:markdown": "markdownlint-cli2 \"**/*.md\" \"#node_modules\" \"#.venv\" \"#site\"",
+    "lint:spelling": "cspell --no-progress --show-suggestions \"**/*.{md,yml,yaml,json,toml,mjs,js,css,html}\"",
+    "test": "node --test test/*.test.mjs",
+    "validate:examples": "node scripts/validate-examples.mjs",
+    "validate:pins": "node scripts/validate-pins.mjs",
+    "validate:workflows": "node scripts/validate-workflows.mjs",
+    "validate:secrets": "node scripts/scan-secrets.mjs",
+    "validate:ux": "node scripts/validate-ux.mjs",
+    "validate:html": "html-validate \"site/**/*.html\"",
+    "validate:links": "node scripts/validate-links.mjs",
+    "validate:privacy": "node scripts/validate-privacy.mjs",
+    "validate:a11y": "node scripts/validate-a11y.mjs",
+    "verify": "npm run lint:markdown && npm run lint:spelling && npm test && npm run validate:examples && npm run validate:pins && npm run validate:workflows && npm run validate:secrets && npm run build && npm run validate:ux && npm run validate:html && npm run validate:links && npm run validate:privacy && npm run validate:a11y"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@hector21/kitsuform": "0.5.0",
+    "cspell": "10.7.0",
+    "html-validate": "11.30.0",
+    "markdownlint-cli2": "0.25.0",
+    "playwright": "1.66.1",
+    "yaml": "2.9.1"
+  },
+  "overrides": {
+    "katex": "0.18.2"
+  }
+}
