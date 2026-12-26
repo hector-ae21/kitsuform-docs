@@ -31,12 +31,19 @@ the policy file.
 
 ## In GitLab CI/CD
 
-Set `NODE_EXTRA_CA_CERTS` to the path of a certificate file that the job can read.
+An instance or a package registry with its own certificate authority needs
+`NODE_EXTRA_CA_CERTS`, the path of a PEM file that the job can read. GitLab gives
+the one of the instance in `CI_SERVER_TLS_CA_FILE` when the runner is configured
+with it:
 
-The [plan component](run-in-ci.md#plan-in-merge-requests) passes its install step
-only `PATH`, `HOME` and the variables of a proxy and of a registry. The plan itself
-runs with the variables of the job. If your package registry also uses a private
-certificate authority, the install step does not see it. Copy the job and add what
-your registry needs.
+```yaml
+kitsuform-plan:
+  variables:
+    NODE_EXTRA_CA_CERTS: $CI_SERVER_TLS_CA_FILE
+```
+
+Set the same variable in the apply jobs. The
+[plan component](run-in-ci.md#plan-in-merge-requests) passes it, and the `cafile`
+of npm, to its install step.
 
 Do not turn certificate verification off. A token travels on this connection.

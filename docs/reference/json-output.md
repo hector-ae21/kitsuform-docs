@@ -5,16 +5,19 @@ description: The JSON document of a run and the published schemas of the policy,
 
 # JSON output and schemas
 
-With `--format json`, standard output holds one JSON document. Notes and warnings
-go to standard error. `init` has no `--format`.
+With `--format json`, standard output holds one JSON document. It always has
+`warnings`, a list of `code` and `message` that is empty when there is nothing to
+warn of. Warnings and other notes also go to standard error. `init` has no
+`--format`.
 
 ```json
 {
   "schemaVersion": 1,
-  "kitsuformVersion": "0.5.0",
+  "kitsuformVersion": "1.0.0",
   "command": "plan",
   "host": "https://gitlab.com",
   "exitCode": 1,
+  "warnings": [],
   "groups": [
     {
       "group": "my-company",
@@ -39,7 +42,7 @@ go to standard error. `init` has no `--format`.
         "skipped": [],
         "scanned": 1,
         "excluded": 0,
-        "ignored": 0
+        "ignoredBots": 0
       }
     }
   ]
@@ -55,8 +58,10 @@ go to standard error. `init` has no `--format`.
 - A change of a member, share, label, webhook or deploy key that exists, or of a
   new member or share, has `subjectId`, the id of that user, group, label, webhook
   or key.
-- `scanned` counts the projects that were compared or checked, and `ignored` the
-  bot members that are left alone.
+- `scanned` counts the projects that were compared or checked, and `ignoredBots`
+  the bot members that are left alone.
+- A skipped project has `path` and `reason`. A finding of an audit has `path`,
+  `code`, which is the rule it misses, and `message`.
 - `inspect config` adds `policy`, with each key, value, layer and place.
 - `inspect instance` adds `instance`, with `version`, `edition`, `tier` and
   `token`.
@@ -71,8 +76,8 @@ groups and the fingerprints of the deploy keys that a protection names.
 
 | Schema | Describes |
 | --- | --- |
-| [`config.schema.json`](https://github.com/hector-ae21/kitsuform/blob/v0.5.0/schema/config.schema.json) | The policy file. |
-| [`output.schema.json`](https://github.com/hector-ae21/kitsuform/blob/v0.5.0/schema/output.schema.json) | The JSON document of a run. |
-| [`plan.schema.json`](https://github.com/hector-ae21/kitsuform/blob/v0.5.0/schema/plan.schema.json) | A saved plan. Since 0.2.0. |
+| [`config.schema.json`](https://github.com/hector-ae21/kitsuform/blob/v1.0.0/schema/config.schema.json) | The policy file. |
+| [`output.schema.json`](https://github.com/hector-ae21/kitsuform/blob/v1.0.0/schema/output.schema.json) | The JSON document of a run. |
+| [`plan.schema.json`](https://github.com/hector-ae21/kitsuform/blob/v1.0.0/schema/plan.schema.json) | A saved plan. Since 0.2.0. |
 
 The three are also in the npm package, under `schema/`.

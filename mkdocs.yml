@@ -4,7 +4,7 @@ site_author: Hector Arrechea
 site_url: https://hector-ae21.github.io/kitsuform-docs/
 repo_name: hector-ae21/kitsuform-docs
 repo_url: https://github.com/hector-ae21/kitsuform-docs
-edit_uri: edit/v0.x/docs/
+edit_uri: edit/v1.x/docs/
 copyright: Copyright &copy; 2026 Hector Arrechea
 strict: true
 
@@ -73,6 +73,8 @@ markdown_extensions:
   - pymdownx.snippets:
       check_paths: true
   - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
 
 extra_css:
   - assets/stylesheets/extra.css
@@ -81,6 +83,7 @@ extra_javascript:
   - assets/javascripts/navigation.js
 
 extra:
+  documentation_root: https://hector-ae21.github.io/kitsuform-docs/
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/hector-ae21/kitsuform
@@ -146,4 +149,5 @@ nav:
       - Tokens: security/tokens.md
   - Releases:
       - Releases overview: releases/index.md
+      - Upgrade from 0.x to 1.0: releases/upgrading.md
       - Compatibility: releases/compatibility.md

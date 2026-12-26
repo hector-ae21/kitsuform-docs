@@ -3,10 +3,12 @@ import { lstat, readFile, readdir } from 'node:fs/promises';
 import { resolve, sep, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
+const documentationRoot = new URL('https://hector-ae21.github.io/kitsuform-docs/');
+
 /**
  * Validates the Pages tree prepared for publication: the edition is the built
- * site, `latest` redirects to it, the root redirects to `latest` and no earlier
- * record of `versions.json` is lost.
+ * site, `latest` redirects to it, the root redirects to `latest`, no earlier
+ * record of `versions.json` is lost and every other edition links to the root.
  *
  * @param {{builtDirectory: string, publishedDirectory: string, version: string, title: string,
  *   previousVersions?: {version: string}[]}} input
@@ -51,7 +53,19 @@ export async function validateDeployment({
   if (!(await readFile(resolve(publishedDirectory, 'index.html'), 'utf8')).includes('latest/')) {
     throw new Error('Pages root does not redirect to latest');
   }
+  await validateSupersededExits(publishedDirectory, versions, version);
   await listFiles(publishedDirectory);
+}
+
+async function validateSupersededExits(publishedDirectory, versions, current) {
+  for (const { version } of versions) {
+    if (version === current) continue;
+    const page = await readFile(resolve(publishedDirectory, version, 'index.html'), 'utf8');
+    const banner = /md-banner__inner[\s\S]*?<a\s+href="([^"]+)"/u.exec(page);
+    if (!banner || new URL(banner[1], new URL(`${version}/`, documentationRoot)).href !== documentationRoot.href) {
+      throw new Error(`Superseded ${version} offers no link to the current documentation`);
+    }
+  }
 }
 
 async function listFiles(root) {

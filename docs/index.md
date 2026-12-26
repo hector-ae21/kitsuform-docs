@@ -9,7 +9,7 @@ hide:
 
 <div class="kitsu-hero-copy" markdown>
 
-<p class="kitsu-eyebrow">Declarative GitLab governance · Kitsuform 0.x</p>
+<p class="kitsu-eyebrow">Declarative GitLab governance · Kitsuform 1.x</p>
 
 # See every difference before anything changes
 

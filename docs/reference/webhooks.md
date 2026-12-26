@@ -8,8 +8,9 @@ description: Keys of webhooks, tokens read from the environment and what is show
 *Available since 0.4.0.*
 
 `webhooks` is a list for projects, and for groups on the paid tiers of GitLab. On
-Community Edition the webhooks of a group are blocked (`unavailable.setting`). A
-later layer replaces the list whole.
+Community Edition, and on an instance that says it has no license, the webhooks of
+a group are blocked (`unavailable.setting`). A later layer replaces the list
+whole.
 
 ```yaml
 webhooks:
@@ -43,7 +44,10 @@ sends it, and the others are turned off.
 - The token comes from `token_from`. GitLab only says whether there is one, so it
   is written when the webhook is created, when it has none, or with
   `--rotate-secrets`. Writing over one is `destructive`, and the first one of an
-  existing webhook is `sensitive`.
+  existing webhook is `sensitive`. GitLab before 19.0 does not say, so a token
+  removed by hand is not noticed there.
+- `milestones` needs GitLab 18.2 for a project and 18.3 for a group. Before that,
+  a webhook that asks for it is `unavailable.setting` and nothing of it is written.
 - A webhook address that is itself a secret has to be written in the policy, so
   do not manage such a webhook with Kitsuform.
 - A new webhook is `sensitive`, because it sends data out. So is a change that

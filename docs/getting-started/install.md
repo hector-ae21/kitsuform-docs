@@ -5,10 +5,11 @@ description: Install the Kitsuform command line from npm on Node.js 24 or newer.
 
 # Install Kitsuform
 
-You need Node.js 24 or newer.
+You need Node.js 24 or newer and GitLab 18.0 or newer. See
+[compatibility](../releases/compatibility.md).
 
 ```console
-npm install --global @hector21/kitsuform@0.5.0
+npm install --global @hector21/kitsuform@1.0.0
 kitsuform --version
 ```
 

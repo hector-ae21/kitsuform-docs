@@ -39,6 +39,10 @@ variables:
 | `description` | text, at most 255 characters | Description. |
 | `state` | `present`, `absent` | `absent` removes it. Default `present`. |
 
+An environment scope on a variable of a group needs GitLab Premium on Enterprise
+Edition. See
+[when such a variable is created](../guides/secrets.md#cicd-variables).
+
 ## Values
 
 The value is read from the environment variable that `value_from` names, and
@@ -66,7 +70,8 @@ kept, also at the end of a file. The plan also shows `value_from`.
 `hidden: true` creates a variable whose value GitLab never gives back. It is
 masked too. GitLab decides this only at creation. To change it, remove the
 variable in one run and declare it again in another. Asking for it on an existing
-variable is `conflict.hidden`. Its value cannot be compared, so it is written when
+variable is `conflict.hidden`. On GitLab older than 18.0.0, or of a version that
+cannot be read, creating one is `unavailable.setting`. Its value cannot be compared, so it is written when
 the variable is created, or with `--rotate-secrets`.
 
 See [secrets](../guides/secrets.md).

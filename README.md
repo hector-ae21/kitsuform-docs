@@ -1,6 +1,6 @@
 # Kitsuform documentation
 
-[![Documentation CI](https://img.shields.io/github/actions/workflow/status/hector-ae21/kitsuform-docs/pull-request.yml?branch=v0.x&logo=github&label=docs)](https://github.com/hector-ae21/kitsuform-docs/actions/workflows/pull-request.yml)
+[![Documentation CI](https://img.shields.io/github/actions/workflow/status/hector-ae21/kitsuform-docs/pull-request.yml?branch=v1.x&logo=github&label=docs)](https://github.com/hector-ae21/kitsuform-docs/actions/workflows/pull-request.yml)
 [![Material for MkDocs](https://img.shields.io/badge/Material_for_MkDocs-9.8.3-526cfe?logo=materialformkdocs)](https://squidfunk.github.io/mkdocs-material/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -8,8 +8,9 @@ Source for the documentation of
 [Kitsuform](https://github.com/hector-ae21/kitsuform), a declarative plan/apply
 governance tool for GitLab groups and projects.
 
-The published site is at <https://hector-ae21.github.io/kitsuform-docs/>. It has
-one edition, `0.x`, with the alias `latest`. Publication tags share the
+The published site is at <https://hector-ae21.github.io/kitsuform-docs/>. The
+current edition is `1.x`, with the alias `latest`; `0.x` stays in the version
+selector. Publication tags share the
 `MAJOR.MINOR` of the version they describe, while their patch number advances
 independently of the package.
 

@@ -12,7 +12,7 @@ Three jobs cover the usual needs: a plan in each merge request, an apply on the
 default branch, and a [scheduled apply](correct-drift.md).
 
 The component and the scheduled apply were run in real pipelines on a local
-GitLab 19.7. No other version has been tried.
+GitLab 19.7, with Kitsuform 0.4.0.
 
 ## Tokens
 
@@ -51,7 +51,7 @@ webhook. Protect the default branch and review its changes.
 ## Plan in merge requests
 
 The component is
-[`templates/plan.yml`](https://github.com/hector-ae21/kitsuform/blob/v0.5.0/templates/plan.yml).
+[`templates/plan.yml`](https://github.com/hector-ae21/kitsuform/blob/v1.0.0/templates/plan.yml).
 It is not in the CI/CD catalog, so you copy it. It installs the package in a
 directory of its own, runs `plan --allow-missing-values`, prints the counts, keeps
 the JSON as an artifact and fails when the exit code is 2 or higher. Pending
@@ -70,12 +70,14 @@ You can also include the file itself with `include: remote`, or copy the job.
 | --- | --- | --- |
 | `stage` | `test` | Stage of the job. |
 | `config` | `kitsuform.yml` | Policy file. |
-| `version` | `0.5.0` | Version of the package. |
+| `version` | `1.0.0` | Version of the package. |
 | `image` | Node 24, pinned by digest | Image of the job. |
 | `args` | none | Further options of `plan`, separated by spaces. Quotes are not read. |
 
 `npm install` gets no variable of the job other than `PATH`, `HOME` and those of a
-proxy and of a registry.
+proxy, of a registry and of a certificate authority (`NODE_EXTRA_CA_CERTS` and
+npm's `cafile`). See
+[private certificate authority](private-certificate-authority.md).
 
 With `KITSUFORM_COMMENT_TOKEN` set, a merge request pipeline writes one comment
 and updates it in later pipelines. It shows destructive changes first, then
