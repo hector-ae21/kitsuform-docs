@@ -199,6 +199,74 @@ async function navigationFailures(desktop, origin, path) {
 }
 
 /**
+ * Checks the version menu at a desktop and a phone width: closed, its links are
+ * out of reach, hovering does not open it and on the desktop its button matches
+ * the docs menu; a click opens it below the button and inside the screen; Escape
+ * closes it and returns to the button.
+ *
+ * @param {import('playwright').Page} page
+ * @param {string} url Address of a page served under its version.
+ * @returns {Promise<string[]>}
+ */
+async function versionMenuFailures(page, url) {
+  const failures = [];
+  for (const width of [1280, 360]) {
+    const fail = (problem) => failures.push(`version menu at ${width}px: ${problem}`);
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto(url, { waitUntil: 'networkidle' });
+    if (!(await page.locator('.site-version').count())) break;
+    const button = page.locator('.site-version .md-version__current');
+    await button.waitFor();
+    const list = page.locator('.site-version .md-version__list');
+    const shown = async () => {
+      await page.waitForTimeout(600);
+      return list.evaluate((element) => element.checkVisibility({ visibilityProperty: true, opacityProperty: true })
+        && element.getBoundingClientRect().height > 0);
+    };
+    if (width === 1280) {
+      const style = (element) => {
+        const { borderRadius, fontFamily, fontSize, fontWeight } = getComputedStyle(element);
+        return { height: element.getBoundingClientRect().height, borderRadius, fontFamily, fontSize, fontWeight };
+      };
+      const expected = await page.locator('.site-menu > summary').evaluate(style);
+      const found = await button.evaluate(style);
+      for (const [name, value] of Object.entries(expected)) {
+        if (found[name] !== value) fail(`the button has ${name} ${found[name]}, the docs menu ${value}`);
+      }
+    }
+    const reachable = await list.locator('a').first().evaluate((link) => {
+      link.focus();
+      const focused = document.activeElement === link;
+      link.blur();
+      return focused;
+    });
+    if (reachable) fail('a link of the closed list takes the focus');
+    const area = await button.boundingBox();
+    await page.mouse.move(area.x + area.width / 2, area.y + area.height / 2);
+    if (await shown()) fail('hovering opens it');
+    const clicked = await button.click({ timeout: 3000 }).then(() => true, () => false);
+    if (!clicked) {
+      fail('the list covers its button');
+      continue;
+    }
+    if (!(await shown())) fail('a click does not open it');
+    const edge = await button.evaluate((element) => element.getBoundingClientRect().bottom);
+    const box = await list.evaluate((element) => {
+      const { top, right, bottom, left } = element.getBoundingClientRect();
+      return { top, right, bottom, left, width: innerWidth, height: innerHeight };
+    });
+    if (box.top < edge) fail('the list is not below its button');
+    if (box.left < 0 || box.right > box.width || box.bottom > box.height) fail('the list leaves the screen');
+    await page.keyboard.press('Escape');
+    if (await shown()) fail('Escape does not close it');
+    if (!(await button.evaluate((element) => document.activeElement === element))) {
+      fail('Escape does not return to the button');
+    }
+  }
+  return failures;
+}
+
+/**
  * Checks one page on a phone.
  *
  * @param {import('playwright').Page} phone
@@ -241,7 +309,8 @@ async function phonePageFailures(phone, origin, path, translated) {
  * every phone width without its parts overlapping, header controls are large
  * enough to touch, every footer points to Octoform, no page renders navigation
  * tabs and no home page has a sidebar. On the deepest page of each language the
- * navigation tree and the docs menu are checked. A site with a Spanish edition
+ * navigation tree and the docs menu are checked, and the version menu is checked
+ * on the home page. A site with a Spanish edition
  * also names both languages on every page and searches only the language of the
  * page.
  *
@@ -276,6 +345,9 @@ export async function auditLayout(site) {
       failures.push(...(await unevenSiblings(drawer)).map((list) => `${deepest}: uneven drawer entries: ${list}`));
       await drawer.close();
     }
+    const chooser = await browser.newPage();
+    failures.push(...await versionMenuFailures(chooser, `${server.origin}/${VERSION}/`));
+    await chooser.close();
     const desktop = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     for (const home of homes) {
       await desktop.goto(`${server.origin}${home}`, { waitUntil: 'networkidle' });
