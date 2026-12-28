@@ -19,9 +19,10 @@ value, a plan cannot tell whether GitLab holds the right one.
 ## Decision
 
 The policy gives the name of an environment variable, in `value_from` or
-`token_from`. The value is read in memory, compared by digest and never shown. The
-variables of Kitsuform's own token cannot be named. A plan without the values is
-possible, and says how many it did not compare.
+`token_from`, and since 1.1.0 in `url_from` for the address of a webhook. The value
+is read in memory and never shown; the value of a variable is compared by digest.
+The variables of Kitsuform's own token cannot be named. A plan without the values
+is possible, and says how many it did not compare.
 
 ## Consequences
 
@@ -30,6 +31,8 @@ possible, and says how many it did not compare.
 - Who writes the applied policy decides where each value goes, so the branch has to be
   protected.
 - A plan of a merge request can run without any secret, with less to compare.
+- An address from `url_from` is all that identifies its webhook, so a new value
+  creates a new webhook and leaves the former one.
 
 ## Evidence
 

@@ -11,7 +11,7 @@ These diagrams show the code behind three use cases. The others are parts of the
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML sequence diagram that realizes planChanges" tabindex="0" markdown>
 
-![Sequence diagram from the plan command through the builder, the walk, the resolver and the adapters to the GitLab client](../../../assets/diagrams/realization-plan.svg)
+![Sequence diagram from the plan command through the builder, the walk, the resolver and the adapters to the GitLab client](../../../assets/diagrams/realization-plan.svg){ width="932" height="456" }
 
 </div>
 
@@ -25,7 +25,7 @@ same walk with another visitor, so both commands see the same projects.
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML sequence diagram that realizes applySavedPlan" tabindex="0" markdown>
 
-![Sequence diagram where the apply command reads and checks the saved plan, opens a session, plans again, compares, asks and executes](../../../assets/diagrams/realization-apply-saved-plan.svg)
+![Sequence diagram where the apply command reads and checks the saved plan, opens a session, plans again, compares, asks and executes](../../../assets/diagrams/realization-apply-saved-plan.svg){ width="706" height="415" }
 
 </div>
 
@@ -39,7 +39,7 @@ follows the same path without the calls to `saved.ts`.
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML sequence diagram that realizes initConfiguration" tabindex="0" markdown>
 
-![Sequence diagram where the init command opens a session, reads a snapshot of the group, loads the text from a temporary file and writes it](../../../assets/diagrams/realization-init.svg)
+![Sequence diagram where the init command opens a session, reads a snapshot of the group, loads the text from a temporary file and writes it](../../../assets/diagrams/realization-init.svg){ width="823" height="319" }
 
 </div>
 

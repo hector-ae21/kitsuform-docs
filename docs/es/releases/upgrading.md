@@ -8,7 +8,7 @@ description: Cada cambio incompatible de Kitsuform 1.0 con su antes y después, 
 Una política escrita para `0.5` sigue funcionando, salvo `project_creation: noone`.
 
 ```console
-npm install --global @hector21/kitsuform@1.0.1
+npm install --global @hector21/kitsuform@1.1.0
 kitsuform --version
 kitsuform config validate
 ```
@@ -17,7 +17,7 @@ Un plan guardado solo lo aplica la versión que lo escribió, así que genera pl
 nuevos. GitLab 18.0 es la versión más antigua admitida; consulta la
 [compatibilidad](compatibility.md).
 
-## Comprueba las variables con ámbito de tus grupos { #check-the-scoped-variables-of-your-groups }
+## Comprueba las variables con ámbito de tus grupos {#check-the-scoped-variables-of-your-groups}
 
 !!! danger "Seguridad: variables de grupo con ámbito creadas por 0.4.0 y 0.5.0"
 

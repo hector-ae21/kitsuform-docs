@@ -22,7 +22,7 @@ description: Especificación del caso de uso que muestra los datos de una instan
 
 <div class="site-diagram" role="region" aria-label="Diagrama UML de especificación desplazable de inspectInstance" tabindex="0" markdown>
 
-![Diagrama de estados UML que especifica la conversación de inspectInstance](../../../../assets/diagrams/uc-inspect-instance.svg)
+![Diagrama de estados UML que especifica la conversación de inspectInstance](../../../../assets/diagrams/uc-inspect-instance.svg){ width="624" height="737" }
 
 </div>
 

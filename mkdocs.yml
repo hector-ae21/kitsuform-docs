@@ -7,6 +7,8 @@ repo_url: https://github.com/hector-ae21/kitsuform-docs
 edit_uri: edit/v1.x/docs/
 copyright: Copyright &copy; 2026 Hector Arrechea
 strict: true
+exclude_docs: |
+  /docs.json
 
 theme:
   name: material
@@ -98,6 +100,7 @@ plugins:
             "How changes are applied": "Cómo se aplican los cambios"
             "JSON output and schemas": "Salida JSON y esquemas"
             "Blocked and error codes": "Códigos de bloqueo y error"
+            "Library API": "API de la biblioteca"
             "Examples": "Ejemplos"
             "Example catalog": "Catálogo de ejemplos"
             "Minimal policy": "Política mínima"
@@ -266,6 +269,7 @@ nav:
       - How changes are applied: reference/apply-behavior.md
       - JSON output and schemas: reference/json-output.md
       - Blocked and error codes: reference/codes.md
+      - Library API: reference/api.md
   - Examples:
       - Example catalog: examples/index.md
       - Minimal policy: examples/minimal.md

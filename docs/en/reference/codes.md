@@ -28,7 +28,7 @@ A plan reports these for a difference that cannot be applied.
 | `unknown.deploy-key` | A title that does not name exactly one deploy key with write access. |
 | `unknown.user` | A username GitLab does not know, or one that may be a bot. |
 | `unknown.group` | A group the token cannot see. |
-| `missing.value` | The environment variable that holds a value is missing or empty. |
+| `missing.value` | The environment variable that holds a value is missing or empty. For `url_from`, also when it holds no address a webhook can have. |
 | `conflict.hidden` | `hidden` can only be decided when a variable is created, or an approval rule has groups the token cannot see. |
 | `conflict.masked` | GitLab would not mask the value. |
 | `conflict.duplicate` | The same webhook or variable is declared or held twice. |
@@ -61,6 +61,7 @@ A warning does not change the exit code. It goes to standard error, starting wit
 | `instance.unsupported-version` | GitLab is older than the oldest supported version. |
 | `missing.not-compared` | Values were not compared: their environment variables are absent. |
 | `secret.too-short` | A value is too short to be hidden safely. |
+| `webhooks.not-compared` | A webhook was left out of the plan: its `url_from` variable is absent. Since 1.1.0. |
 | `environment.inherited-members` | A group in a protected environment also lets in the members it inherits. |
 | `audit.no-rules` | A group audited declares no rule. |
 | `plan.not-saved` | The plan was not saved: something could not be read. |

@@ -22,7 +22,7 @@ description: Specification of the use case that shows the facts of a GitLab inst
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML specification diagram for inspectInstance" tabindex="0" markdown>
 
-![UML state diagram specifying the inspectInstance conversation](../../../../assets/diagrams/uc-inspect-instance.svg)
+![UML state diagram specifying the inspectInstance conversation](../../../../assets/diagrams/uc-inspect-instance.svg){ width="624" height="737" }
 
 </div>
 

@@ -22,7 +22,7 @@ description: Specification of the read-only use case that reports the projects w
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML specification diagram for auditProjects" tabindex="0" markdown>
 
-![UML state diagram specifying the auditProjects conversation](../../../../assets/diagrams/uc-audit-projects.svg)
+![UML state diagram specifying the auditProjects conversation](../../../../assets/diagrams/uc-audit-projects.svg){ width="627" height="767" }
 
 </div>
 

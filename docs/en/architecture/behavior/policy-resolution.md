@@ -7,7 +7,7 @@ description: How the layers of a policy become the values of one project or grou
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML activity diagram of policy resolution" tabindex="0" markdown>
 
-![Activity diagram where a group takes its own layer, and a project starts from the defaults, its type and its own entry, before settings, members and lists are merged](../../../assets/diagrams/policy-resolution.svg)
+![Activity diagram: a group takes its own layer, a project starts from the defaults, its type and its entry, before settings, members and lists are merged](../../../assets/diagrams/policy-resolution.svg){ width="502" height="845" }
 
 </div>
 

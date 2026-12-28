@@ -7,7 +7,7 @@ description: Cómo encuentra Kitsuform los grupos y proyectos de una ejecución,
 
 <div class="site-diagram" role="region" aria-label="Diagrama de actividad UML desplazable de la selección de objetivos" tabindex="0" markdown>
 
-![Diagrama de actividad que toma los grupos declarados, enumera sus proyectos y deja fuera, cuenta, omite o visita cada uno](../../../assets/diagrams/target-selection.svg)
+![Diagrama de actividad que toma los grupos declarados, enumera sus proyectos y deja fuera, cuenta, omite o visita cada uno](../../../assets/diagrams/target-selection.svg){ width="903" height="639" }
 
 </div>
 

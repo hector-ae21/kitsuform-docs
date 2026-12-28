@@ -7,7 +7,7 @@ description: Who starts Kitsuform, through which interface, and how it reaches o
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML system context diagram" tabindex="0" markdown>
 
-![Context diagram with the policy author, the group operator, the change reviewer, a CI/CD job and an application around the Kitsuform process, which reads the policy and reaches the REST and GraphQL APIs of GitLab](../../../assets/diagrams/system-context.svg)
+![Context diagram of the people, CI/CD jobs and applications around Kitsuform, which reads the policy and calls the REST and GraphQL APIs of GitLab](../../../assets/diagrams/system-context.svg){ width="712" height="406" }
 
 </div>
 

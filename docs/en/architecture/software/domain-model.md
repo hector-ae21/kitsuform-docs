@@ -12,7 +12,7 @@ differs, and how it ended.
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML class diagram of the policy" tabindex="0" markdown>
 
-![Class diagram where a loaded configuration contains groups, each with subgroups, projects and layers, which are resolved into the policy of one target](../../../assets/diagrams/domain-model.svg)
+![Class diagram where a loaded configuration contains groups, each with subgroups, projects and layers, which are resolved into the policy of one target](../../../assets/diagrams/domain-model.svg){ width="568" height="714" }
 
 </div>
 
@@ -30,7 +30,7 @@ differs, and how it ended.
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML class diagram of plans and changes" tabindex="0" markdown>
 
-![Class diagram where a built plan contains groups and targets, each with planned changes and blocked differences, and where each change ends in one outcome](../../../assets/diagrams/change-model.svg)
+![Class diagram where a built plan contains groups and targets, each with planned changes and blocked differences, and where each change ends in one outcome](../../../assets/diagrams/change-model.svg){ width="575" height="940" }
 
 </div>
 

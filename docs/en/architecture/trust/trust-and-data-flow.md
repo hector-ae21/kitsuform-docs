@@ -7,7 +7,7 @@ description: What Kitsuform trusts, what it checks, and which data leaves the ma
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML data-flow diagram" tabindex="0" markdown>
 
-![Data-flow diagram where the token, the named secrets and the policy enter Kitsuform on a trusted machine, the saved plan is checked when it is read, and the output and the requests leave the machine](../../../assets/diagrams/trust-and-data-flow.svg)
+![Data-flow diagram: token, named secrets and policy enter a trusted machine, a saved plan is checked when read, and output and requests leave it](../../../assets/diagrams/trust-and-data-flow.svg){ width="682" height="430" }
 
 </div>
 

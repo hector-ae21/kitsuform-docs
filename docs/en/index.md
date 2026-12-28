@@ -30,7 +30,7 @@ approve, and reads back what it wrote.</p>
 
 <div class="site-logo-row" markdown>
 
-![Kitsuform logo, a nine-tailed fox between two blocks of configuration](../assets/brand/kitsuform-logo.svg){ loading=eager }
+![Kitsuform logo, a nine-tailed fox between two blocks of configuration](../assets/brand/kitsuform-logo.svg){ loading=eager width="1240" height="1240" }
 
 <p>kitsuform plan</p>
 
@@ -39,10 +39,10 @@ approve, and reads back what it wrote.</p>
 ```text
 my-company
   my-company/api
-    merge.method: "merge" -> "ff"
     features.wiki: "enabled" -> "disabled"
+    merge.method: "merge" -> "ff"
   my-company/web
-    visibility: "private" -> "internal"  [sensitive]
+    general.visibility: "private" -> "internal"  [sensitive]
   3 changes, 0 blocked, 0 not read, 0 skipped, 0 excluded; 2 projects compared.
 ```
 
@@ -52,7 +52,7 @@ my-company
 
 <div class="site-facts" markdown>
 
-<div markdown>**MIT**<span markdown>Open source licence</span></div>
+<div markdown>**MIT**<span markdown>Open source license</span></div>
 <div markdown>**Node.js 24+**<span markdown>Runs from npm</span></div>
 <div markdown>**GitLab 18.0+**<span markdown>Oldest supported version</span></div>
 <div markdown>**1.x**<span markdown>Documented line, with its [stable contract](releases/compatibility.md)</span></div>

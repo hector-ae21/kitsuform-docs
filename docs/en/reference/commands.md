@@ -17,7 +17,7 @@ Only `apply` changes anything in GitLab.
 | `kitsuform init` | Writes a policy from what a group has now. | 0.3.0 |
 | `kitsuform inspect instance` | Shows the version and edition of GitLab and the facts of the token. | 0.1.0 |
 
-`--help` and `--version` work everywhere. An option that a command does not use is
+`--help` (`-h`) and `--version` (`-v`) work everywhere. An option that a command does not use is
 an error.
 
 ## Options
@@ -38,7 +38,7 @@ an error.
 | `--expires-in <minutes>` | `plan` | With `--out`: how many minutes it is valid, 1 to 10080. Default 60. Since 0.2.0. |
 | `--plan <file>` | `apply` | Apply a saved plan. Not with `--group`, `--project`, `--type` or `--rotate-secrets`. |
 | `--rotate-secrets` | `plan`, `apply` | Also write hidden variables and webhook tokens, which cannot be compared. Since 0.4.0. |
-| `--allow-missing-values` | `plan` | Do not compare values whose environment variable is absent. Not with `--out`. Since 0.4.0. |
+| `--allow-missing-values` | `plan` | Do not compare values whose environment variable is absent. A webhook whose `url_from` variable is absent is left out of the plan. Not with `--out`. Since 0.4.0. |
 | `--yes` | `apply` | Do not ask. |
 | `--allow-destructive` | `apply` | Also apply destructive changes. |
 

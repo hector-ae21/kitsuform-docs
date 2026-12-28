@@ -25,6 +25,8 @@ Set the token in `KITSUFORM_TOKEN`, or else `GITLAB_TOKEN`.
 
 === "PowerShell"
 
+    `-MaskInput` needs [PowerShell 7.1 or newer](https://learn.microsoft.com/powershell/module/microsoft.powershell.utility/read-host).
+
     ```powershell
     $env:KITSUFORM_TOKEN = Read-Host -MaskInput
     ```

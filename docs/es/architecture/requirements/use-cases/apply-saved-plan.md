@@ -22,7 +22,7 @@ description: Especificación del caso de uso que aplica un plan revisado solo cu
 
 <div class="site-diagram" role="region" aria-label="Diagrama UML de especificación desplazable de applySavedPlan" tabindex="0" markdown>
 
-![Diagrama de estados UML que especifica la conversación de applySavedPlan](../../../../assets/diagrams/uc-apply-saved-plan.svg)
+![Diagrama de estados UML que especifica la conversación de applySavedPlan](../../../../assets/diagrams/uc-apply-saved-plan.svg){ width="728" height="1009" }
 
 </div>
 

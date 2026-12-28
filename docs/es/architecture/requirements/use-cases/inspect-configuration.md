@@ -22,7 +22,7 @@ description: Especificación del caso de uso que muestra lo que la política pid
 
 <div class="site-diagram" role="region" aria-label="Diagrama UML de especificación desplazable de inspectConfiguration" tabindex="0" markdown>
 
-![Diagrama de estados UML que especifica la conversación de inspectConfiguration](../../../../assets/diagrams/uc-inspect-configuration.svg)
+![Diagrama de estados UML que especifica la conversación de inspectConfiguration](../../../../assets/diagrams/uc-inspect-configuration.svg){ width="639" height="737" }
 
 </div>
 
@@ -41,8 +41,8 @@ description: Especificación del caso de uso que muestra lo que la política pid
 
 No hace falta que un proyecto esté escrito en la política para inspeccionarlo:
 `defaults` también se le aplica. Kitsuform no pregunta a GitLab si existe. La URL
-de un webhook se muestra en su forma oculta, y un secreto se muestra como el nombre
-de su variable de entorno.
+de un webhook se muestra en su forma oculta, y un secreto, incluida una dirección
+de `url_from`, se muestra como el nombre de su variable de entorno.
 
 ## Estados internos { #internal-states }
 

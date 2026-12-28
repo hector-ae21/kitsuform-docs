@@ -11,7 +11,7 @@ GitLab.
 
 <div class="site-diagram" role="region" aria-label="Diagrama de contenedores UML desplazable" tabindex="0" markdown>
 
-![Diagrama de contenedores con el proceso de Kitsuform entre los ficheros de la política, el entorno, el plan guardado y la salida en una máquina de confianza, y las API REST y GraphQL de GitLab](../../../assets/diagrams/container-view.svg)
+![Diagrama de contenedores: Kitsuform entre la política, el entorno, el plan guardado y la salida en una máquina de confianza, y las API de GitLab](../../../assets/diagrams/container-view.svg){ width="821" height="542" }
 
 </div>
 

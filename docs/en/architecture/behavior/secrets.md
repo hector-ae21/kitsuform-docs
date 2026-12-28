@@ -5,13 +5,14 @@ description: How a secret goes from the environment to GitLab, how it is compare
 
 # Secrets
 
-Two families need secrets: CI/CD variables and the tokens of webhooks. The policy
-gives the name of an environment variable, with `value_from` or `token_from`. It
-cannot name the two variables that hold the token of Kitsuform.
+Two families need secrets: CI/CD variables and webhooks, for their tokens and, since
+1.1.0, for an address that is itself a secret. The policy gives the name of an
+environment variable, with `value_from`, `token_from` or `url_from`. It cannot name
+the two variables that hold the token of Kitsuform.
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML state diagram of a secret" tabindex="0" markdown>
 
-![State diagram of a secret that is named in the policy, read from the environment, compared when GitLab returns it, and sent only when it differs, is new or is rotated](../../../assets/diagrams/secret-lifecycle.svg)
+![State diagram of a secret named in the policy, read from the environment, compared when GitLab returns it, and sent only if it differs, is new or rotated](../../../assets/diagrams/secret-lifecycle.svg){ width="628" height="645" }
 
 </div>
 
@@ -24,6 +25,7 @@ cannot name the two variables that hold the token of Kitsuform.
 | The value of a variable | Compares the digests of both values, and shows only that they differ |
 | Nothing, because the variable is hidden | Says nothing about the value, and writes it when `--rotate-secrets` is given |
 | Whether a webhook has a token | Writes the token when it has none, or when `--rotate-secrets` is given |
+| The address of a webhook | Looks for exactly the value of `url_from`, and creates a new webhook when none has it |
 
 Writing another value over an existing one is `destructive`, because GitLab does not
 keep the former one.
@@ -33,7 +35,7 @@ keep the former one.
 | Option | An environment variable that is absent |
 | --- | --- |
 | None | The difference is blocked with `missing.value` |
-| `--allow-missing-values`, only for `plan` | The value is not compared, and the plan says how many were not |
+| `--allow-missing-values`, only for `plan` | The value is not compared, and the plan says how many were not. A webhook whose `url_from` variable is absent is left out, with the warning `webhooks.not-compared` |
 
 The second form lets a merge request be planned by a job that has no secret. Such a
 plan cannot be saved.
@@ -45,7 +47,7 @@ give the value to every environment. So the value is not in the first request:
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML sequence diagram of the creation of a scoped group variable" tabindex="0" markdown>
 
-![Sequence diagram that creates the variable with a random placeholder, checks the scope that GitLab gave, and only then writes the value](../../../assets/diagrams/scoped-variable.svg)
+![Sequence diagram that creates the variable with a random placeholder, checks the scope that GitLab gave, and only then writes the value](../../../assets/diagrams/scoped-variable.svg){ width="462" height="423" }
 
 </div>
 
@@ -63,7 +65,7 @@ it.
 | Text and JSON output, and standard error | The token and every value read are replaced with `[redacted]` in free text |
 | Saved plan | A plan whose texts hold one is not written |
 | Errors about variables, webhooks and deploy keys | What GitLab answered is not quoted |
-| URL of a webhook | Shown without what does not look like an ordinary word |
+| URL of a webhook | Shown without what does not look like an ordinary word. From `url_from`, only the name of the variable is shown |
 | Result of the library | The same concealment as the output |
 
 A value of less than 8 characters gives the warning `secret.too-short`. One of less
@@ -76,3 +78,4 @@ than 4 is not replaced, because it would also be found in ordinary text.
 - [`secrets.test.ts`](https://github.com/hector-ae21/kitsuform/blob/v1.x/test/secrets.test.ts): "a saved plan and a failed library call hold no secret"
 - [`families.test.ts`](https://github.com/hector-ae21/kitsuform/blob/v1.x/test/families.test.ts): "a hidden value is written when it is created or rotated"
 - [`scoped-variable.test.ts`](https://github.com/hector-ae21/kitsuform/blob/v1.x/test/scoped-variable.test.ts): "the value goes to a scoped group variable only once GitLab shows the scope"
+- [`webhook-url-from.test.ts`](https://github.com/hector-ae21/kitsuform/blob/v1.x/test/webhook-url-from.test.ts): "no command, format or file shows any part of an address from url_from"

@@ -22,7 +22,7 @@ description: Specification of the use case that writes a first policy from what 
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML specification diagram for initConfiguration" tabindex="0" markdown>
 
-![UML state diagram specifying the initConfiguration conversation](../../../../assets/diagrams/uc-init-configuration.svg)
+![UML state diagram specifying the initConfiguration conversation](../../../../assets/diagrams/uc-init-configuration.svg){ width="699" height="888" }
 
 </div>
 

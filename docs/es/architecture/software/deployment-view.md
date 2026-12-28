@@ -7,7 +7,7 @@ description: Dónde se ejecuta Kitsuform, qué tiene que haber en esa máquina y
 
 <div class="site-diagram" role="region" aria-label="Diagrama de despliegue UML desplazable" tabindex="0" markdown>
 
-![Diagrama de despliegue con una estación de trabajo y un runner de CI/CD que instalan el paquete desde el registro de npm y llegan a una instancia de GitLab por HTTPS](../../../assets/diagrams/deployment-view.svg)
+![Diagrama de despliegue: una estación de trabajo y un runner de CI/CD instalan el paquete desde npm y llegan a una instancia de GitLab por HTTPS](../../../assets/diagrams/deployment-view.svg){ width="860" height="446" }
 
 </div>
 

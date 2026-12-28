@@ -10,7 +10,7 @@ token o de contactar con GitLab.
 
 <div class="site-diagram" role="region" aria-label="Diagrama de actividad UML desplazable de la carga de la configuración" tabindex="0" markdown>
 
-![Diagrama de actividad que lee cada fichero, busca un token, lo analiza y comprueba, carga sus importaciones, combina los ficheros y comprueba las referencias](../../../assets/diagrams/configuration-loading.svg)
+![Diagrama de actividad que lee cada fichero, busca un token, lo analiza y comprueba, carga sus importaciones, los combina y comprueba las referencias](../../../assets/diagrams/configuration-loading.svg){ width="746" height="1055" }
 
 </div>
 
@@ -33,7 +33,7 @@ como ciclo. Ficheros distintos pueden importar el mismo fichero dos veces.
 Antes de analizar el texto en bruto, se buscan en él los prefijos conocidos de los
 tokens de GitLab. Una coincidencia indica la línea y nunca el texto, y el fichero
 no se sigue leyendo. La búsqueda no encuentra un secreto de otra clase. Para esos,
-[`value_from` y `token_from`](secrets.md) reciben el nombre de una variable en
+[`value_from`, `url_from` y `token_from`](secrets.md) reciben el nombre de una variable en
 lugar de un valor.
 
 ## Todos los problemas a la vez { #all-the-problems-at-once }

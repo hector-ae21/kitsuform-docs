@@ -22,7 +22,7 @@ description: Especificación del caso de uso de solo lectura que informa de los 
 
 <div class="site-diagram" role="region" aria-label="Diagrama UML de especificación desplazable de auditProjects" tabindex="0" markdown>
 
-![Diagrama de estados UML que especifica la conversación de auditProjects](../../../../assets/diagrams/uc-audit-projects.svg)
+![Diagrama de estados UML que especifica la conversación de auditProjects](../../../../assets/diagrams/uc-audit-projects.svg){ width="627" height="767" }
 
 </div>
 

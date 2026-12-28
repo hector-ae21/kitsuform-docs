@@ -12,7 +12,7 @@ guardado, entre dos ejecuciones.
 
 <div class="site-diagram" role="region" aria-label="Diagrama de estados UML desplazable de un cambio" tabindex="0" markdown>
 
-![Diagrama de estados de un cambio que se compara, se planifica, se confirma, se comprueba de nuevo y se escribe, y termina como applied, failed o blocked](../../../assets/diagrams/change-lifecycle.svg)
+![Diagrama de estados de un cambio que se compara, se planifica, se confirma, se comprueba de nuevo y se escribe, y termina como applied, failed o blocked](../../../assets/diagrams/change-lifecycle.svg){ width="518" height="847" }
 
 </div>
 
@@ -37,11 +37,11 @@ Los tres últimos son resultados y son definitivos para la ejecución. Un cambio
 Cuando GitLab nunca muestra lo que se escribió, como un valor oculto, `applied`
 significa que la escritura se aceptó y que el resto del recurso está como se pidió.
 
-## Un plan guardado { #a-saved-plan }
+## Un plan guardado {#a-saved-plan}
 
 <div class="site-diagram" role="region" aria-label="Diagrama de estados UML desplazable de un plan guardado" tabindex="0" markdown>
 
-![Diagrama de estados de un plan guardado que es válido hasta que se aplica, caduca, deja de coincidir con su política, instancia o usuario, o queda obsoleto](../../../assets/diagrams/saved-plan-lifecycle.svg)
+![Diagrama de estados de un plan guardado que es válido hasta que se aplica, caduca, deja de coincidir con su política, instancia o usuario, o queda obsoleto](../../../assets/diagrams/saved-plan-lifecycle.svg){ width="635" height="421" }
 
 </div>
 

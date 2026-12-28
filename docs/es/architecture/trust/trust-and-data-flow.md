@@ -7,7 +7,7 @@ description: En qué confía Kitsuform, qué comprueba y qué datos salen de la 
 
 <div class="site-diagram" role="region" aria-label="Diagrama UML de flujo de datos desplazable" tabindex="0" markdown>
 
-![Diagrama de flujo de datos en el que el token, los secretos nombrados y la política entran en Kitsuform en una máquina de confianza, el plan guardado se comprueba al leerlo, y la salida y las peticiones salen de la máquina](../../../assets/diagrams/trust-and-data-flow.svg)
+![Diagrama de flujo de datos: token, secretos y política entran en una máquina de confianza, el plan guardado se comprueba y salen la salida y las peticiones](../../../assets/diagrams/trust-and-data-flow.svg){ width="682" height="430" }
 
 </div>
 

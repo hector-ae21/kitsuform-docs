@@ -22,7 +22,7 @@ description: Especificación del caso de uso que comprueba una política y sus i
 
 <div class="site-diagram" role="region" aria-label="Diagrama UML de especificación desplazable de validateConfiguration" tabindex="0" markdown>
 
-![Diagrama de estados UML que especifica la conversación de validateConfiguration](../../../../assets/diagrams/uc-validate-configuration.svg)
+![Diagrama de estados UML que especifica la conversación de validateConfiguration](../../../../assets/diagrams/uc-validate-configuration.svg){ width="652" height="767" }
 
 </div>
 

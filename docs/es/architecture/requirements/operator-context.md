@@ -11,7 +11,7 @@ situaciones. Cada caso de uso lleva al operador de una a otra.
 
 <div class="site-diagram" role="region" aria-label="Diagrama de estados UML desplazable del contexto del operador" tabindex="0" markdown>
 
-![Diagrama de estados desde no tener política hasta una política validada, y de ahí a hallazgos, un plan presentado, un plan guardado y cambios aplicados](../../../assets/diagrams/operator-context.svg)
+![Diagrama de estados desde no tener política hasta una política validada, y de ahí a hallazgos, un plan presentado, un plan guardado y cambios aplicados](../../../assets/diagrams/operator-context.svg){ width="692" height="507" }
 
 </div>
 

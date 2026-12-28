@@ -22,7 +22,7 @@ description: Especificación del caso de uso que escribe una primera política a
 
 <div class="site-diagram" role="region" aria-label="Diagrama UML de especificación desplazable de initConfiguration" tabindex="0" markdown>
 
-![Diagrama de estados UML que especifica la conversación de initConfiguration](../../../../assets/diagrams/uc-init-configuration.svg)
+![Diagrama de estados UML que especifica la conversación de initConfiguration](../../../../assets/diagrams/uc-init-configuration.svg){ width="699" height="888" }
 
 </div>
 

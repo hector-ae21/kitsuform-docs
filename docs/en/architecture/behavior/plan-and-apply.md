@@ -7,7 +7,7 @@ description: How a difference becomes a change, in which order changes are writt
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML sequence diagram of plan and apply" tabindex="0" markdown>
 
-![Sequence diagram of the apply command, which loads the policy, opens a session, plans with GET requests, asks, and then reads, writes and reads back each family](../../../assets/diagrams/plan-apply-sequence.svg)
+![Sequence diagram of apply, which loads the policy, opens a session, plans with GET requests, asks, then reads, writes and reads back each family](../../../assets/diagrams/plan-apply-sequence.svg){ width="839" height="642" }
 
 </div>
 
@@ -33,7 +33,7 @@ The [codes](../../reference/codes.md) are listed with their remedies.
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML activity diagram of the order of writes" tabindex="0" markdown>
 
-![Activity diagram where groups are written from the top down, projects one after another by family, and narrower visibility of groups at the end](../../../assets/diagrams/change-order.svg)
+![Activity diagram where groups are written from the top down, projects one after another by family, and narrower visibility of groups at the end](../../../assets/diagrams/change-order.svg){ width="379" height="826" }
 
 </div>
 
@@ -54,7 +54,7 @@ A change that waits for one that was not applied is `blocked.prerequisite`.
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML activity diagram of writing one family" tabindex="0" markdown>
 
-![Activity diagram that checks the prerequisites, reads and plans the family again, sends the write, reads back and decides the outcome](../../../assets/diagrams/family-write.svg)
+![Activity diagram that checks the prerequisites, reads and plans the family again, sends the write, reads back and decides the outcome](../../../assets/diagrams/family-write.svg){ width="363" height="800" }
 
 </div>
 
@@ -83,7 +83,7 @@ one that locks the same tags:
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML sequence diagram of the replacement of a tag rule" tabindex="0" markdown>
 
-![Sequence diagram that creates a temporary rule, deletes the old one, creates the new one and deletes the temporary rule, reading back after each step](../../../assets/diagrams/tag-replacement.svg)
+![Sequence diagram that creates a temporary rule, deletes the old one, creates the new one and deletes the temporary rule, reading back after each step](../../../assets/diagrams/tag-replacement.svg){ width="383" height="429" }
 
 </div>
 
@@ -97,7 +97,7 @@ place. The next plan shows the temporary rule, and the next apply removes it. Se
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML activity diagram of the checks of a saved plan" tabindex="0" markdown>
 
-![Activity diagram that checks the schema, the version, the policy, the expiry, the instance and the user, and then compares a fresh plan](../../../assets/diagrams/saved-plan-verification.svg)
+![Activity diagram that checks the schema, the version, the policy, the expiry, the instance and the user, and then compares a fresh plan](../../../assets/diagrams/saved-plan-verification.svg){ width="283" height="1188" }
 
 </div>
 

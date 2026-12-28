@@ -27,7 +27,7 @@ description: What can still go wrong with a careful use of Kitsuform 1.x, what r
 | LIM-03 | A run that is killed while it creates a scoped group variable leaves a placeholder | The next plan shows it as a different value, but not when the variable is hidden: remove it, or use `--rotate-secrets` |
 | LIM-04 | A value of less than 4 characters is not concealed | It can be read if another text contains it |
 | LIM-05 | A secret written in a description, a name or a title is part of that text | It is shown and saved, unless it is also a value read from the environment |
-| LIM-06 | The shown form of a webhook URL keeps ordinary words | A secret made of lowercase words would be shown |
+| LIM-06 | The shown form of a webhook URL written as `url` keeps ordinary words | A secret made of lowercase words would be shown. Name such an address with `url_from` |
 | LIM-07 | A saved plan is applied only by the version that wrote it | After an update, make a new one |
 | LIM-08 | A saved plan is not signed | It cannot prove who wrote it. It is compared with a fresh plan instead. |
 | LIM-09 | The families of GitLab Premium were developed against the API reference of GitLab 19.7, and tried on Enterprise Edition without a license and against a local stand-in | They were not tried on GitLab Premium |

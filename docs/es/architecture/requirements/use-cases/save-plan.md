@@ -22,7 +22,7 @@ description: Especificación del caso de uso que escribe un plan en un fichero q
 
 <div class="site-diagram" role="region" aria-label="Diagrama UML de especificación desplazable de savePlan" tabindex="0" markdown>
 
-![Diagrama de estados UML que especifica la conversación de savePlan](../../../../assets/diagrams/uc-save-plan.svg)
+![Diagrama de estados UML que especifica la conversación de savePlan](../../../../assets/diagrams/uc-save-plan.svg){ width="704" height="888" }
 
 </div>
 

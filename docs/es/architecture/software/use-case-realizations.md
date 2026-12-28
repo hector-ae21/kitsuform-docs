@@ -12,7 +12,7 @@ son partes de ellos.
 
 <div class="site-diagram" role="region" aria-label="Diagrama de secuencia UML desplazable de la realización de planChanges" tabindex="0" markdown>
 
-![Diagrama de secuencia desde el comando plan, pasando por el constructor, el recorrido, el resolutor y los adaptadores, hasta el cliente de GitLab](../../../assets/diagrams/realization-plan.svg)
+![Diagrama de secuencia desde el comando plan, pasando por el constructor, el recorrido, el resolutor y los adaptadores, hasta el cliente de GitLab](../../../assets/diagrams/realization-plan.svg){ width="932" height="456" }
 
 </div>
 
@@ -26,7 +26,7 @@ con otro visitante, así que ambos comandos ven los mismos proyectos.
 
 <div class="site-diagram" role="region" aria-label="Diagrama de secuencia UML desplazable de la realización de applySavedPlan" tabindex="0" markdown>
 
-![Diagrama de secuencia en el que el comando apply lee y comprueba el plan guardado, abre una sesión, planifica de nuevo, compara, pregunta y ejecuta](../../../assets/diagrams/realization-apply-saved-plan.svg)
+![Diagrama de secuencia en el que el comando apply lee y comprueba el plan guardado, abre una sesión, planifica de nuevo, compara, pregunta y ejecuta](../../../assets/diagrams/realization-apply-saved-plan.svg){ width="706" height="415" }
 
 </div>
 
@@ -41,7 +41,7 @@ llamadas a `saved.ts`.
 
 <div class="site-diagram" role="region" aria-label="Diagrama de secuencia UML desplazable de la realización de initConfiguration" tabindex="0" markdown>
 
-![Diagrama de secuencia en el que el comando init abre una sesión, lee una instantánea del grupo, carga el texto desde un fichero temporal y lo escribe](../../../assets/diagrams/realization-init.svg)
+![Diagrama de secuencia en el que el comando init abre una sesión, lee una instantánea del grupo, carga el texto desde un fichero temporal y lo escribe](../../../assets/diagrams/realization-init.svg){ width="823" height="319" }
 
 </div>
 

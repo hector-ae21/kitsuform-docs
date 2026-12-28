@@ -22,7 +22,7 @@ description: Especificación del caso de uso que compara una política con GitLa
 
 <div class="site-diagram" role="region" aria-label="Diagrama UML de especificación desplazable de planChanges" tabindex="0" markdown>
 
-![Diagrama de estados UML que especifica la conversación de planChanges](../../../../assets/diagrams/uc-plan-changes.svg)
+![Diagrama de estados UML que especifica la conversación de planChanges](../../../../assets/diagrams/uc-plan-changes.svg){ width="649" height="903" }
 
 </div>
 
@@ -54,7 +54,8 @@ description: Especificación del caso de uso que compara una política con GitLa
 El valor de una variable se compara en memoria y nunca se muestra. Un plan al que le
 falta una variable de entorno nombrada por la política informa `missing.value`. Con
 `--allow-missing-values` continúa sin esa comparación y dice cuántas no se
-hicieron. Eso es lo que hace el componente de CI/CD.
+hicieron. Un webhook cuya variable de `url_from` falta queda fuera, con un aviso.
+Eso es lo que hace el componente de CI/CD.
 
 ## Estados internos { #internal-states }
 

@@ -7,7 +7,7 @@ description: De qué se encarga cada carpeta del código de Kitsuform, qué pued
 
 <div class="site-diagram" role="region" aria-label="Diagrama de componentes UML desplazable" tabindex="0" markdown>
 
-![Diagrama de componentes con la línea de comandos y la biblioteca arriba, los comandos debajo y después la configuración, la planificación, la aplicación, los adaptadores de recursos, el cliente de GitLab y los informes](../../../assets/diagrams/runtime-components.svg)
+![Diagrama de componentes: línea de comandos y biblioteca, comandos, configuración, planificación, aplicación, adaptadores, cliente de GitLab e informes](../../../assets/diagrams/runtime-components.svg){ width="666" height="523" }
 
 </div>
 

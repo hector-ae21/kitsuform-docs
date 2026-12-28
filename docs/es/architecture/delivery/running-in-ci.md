@@ -7,7 +7,7 @@ description: Cómo separa Kitsuform el plan de una merge request de la aplicaci�
 
 <div class="site-diagram" role="region" aria-label="Diagrama de componentes UML desplazable de los trabajos de CI/CD" tabindex="0" markdown>
 
-![Diagrama de componentes con un trabajo de plan en la merge request que solo lee, un trabajo de aplicación en la rama por defecto y una aplicación desatendida programada](../../../assets/diagrams/ci-pipelines.svg)
+![Diagrama de componentes con un plan en la merge request que solo lee, una aplicación en la rama por defecto y una desatendida programada](../../../assets/diagrams/ci-pipelines.svg){ width="804" height="256" }
 
 </div>
 

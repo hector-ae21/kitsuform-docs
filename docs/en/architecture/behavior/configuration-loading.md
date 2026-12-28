@@ -10,7 +10,7 @@ token or contacts GitLab.
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML activity diagram of configuration loading" tabindex="0" markdown>
 
-![Activity diagram that reads each file, looks for a token, parses and checks it, loads its imports, merges the files and checks the references](../../../assets/diagrams/configuration-loading.svg)
+![Activity diagram that reads each file, looks for a token, parses and checks it, loads its imports, merges the files and checks the references](../../../assets/diagrams/configuration-loading.svg){ width="746" height="1055" }
 
 </div>
 
@@ -33,7 +33,7 @@ file may be imported twice by different files.
 The raw text is searched for the known prefixes of GitLab tokens before it is
 parsed. A match gives the line and never the text, and the file is not read any
 further. The search does not find a secret of another kind. For those,
-[`value_from` and `token_from`](secrets.md) take the name of a variable instead of
+[`value_from`, `url_from` and `token_from`](secrets.md) take the name of a variable instead of
 a value.
 
 ## All the problems at once

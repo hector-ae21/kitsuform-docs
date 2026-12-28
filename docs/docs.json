@@ -1,0 +1,17 @@
+{
+  "kind": ["library", "cli"],
+  "standard": {
+    "paths": {
+      "getting-started/installation": "getting-started/install",
+      "concepts/security": "security",
+      "reference/configuration": "reference/policy-file",
+      "reference/errors": "reference/codes",
+      "reference/compatibility": "releases/compatibility",
+      "technical": "architecture"
+    },
+    "extraSections": ["examples", "releases", "security"],
+    "skip": {
+      "changelog": "The changelog is kept in the repository of the package: https://github.com/hector-ae21/kitsuform/blob/v1.x/CHANGELOG.md"
+    }
+  }
+}
