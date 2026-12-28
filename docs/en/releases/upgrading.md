@@ -8,7 +8,7 @@ description: Each breaking change of Kitsuform 1.0 with before and after, and th
 A policy written for `0.5` keeps working, except for `project_creation: noone`.
 
 ```console
-npm install --global @hector21/kitsuform@1.1.0
+npm install --global @hector21/kitsuform@1.1.2
 kitsuform --version
 kitsuform config validate
 ```

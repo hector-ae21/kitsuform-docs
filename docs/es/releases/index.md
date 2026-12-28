@@ -2,12 +2,12 @@
 title: Versiones
 description: Qué aporta cada versión de Kitsuform y el aviso de seguridad de 0.4.0 y 0.5.0.
 application_line: "1.x"
-validated_application_version: "1.1.0"
+validated_application_version: "1.1.2"
 ---
 
 # Versiones
 
-Esta documentación cubre todas las `1.x` de Kitsuform, validada con `1.1.0`.
+Esta documentación cubre todas las `1.x` de Kitsuform, validada con `1.1.2`.
 
 !!! danger "Seguridad: variables de grupo con ámbito creadas por 0.4.0 y 0.5.0"
 
@@ -21,6 +21,8 @@ Esta documentación cubre todas las `1.x` de Kitsuform, validada con `1.1.0`.
 
 | Versión | Fecha | Qué aporta |
 | --- | --- | --- |
+| `1.1.2` | 2026-12-28 | Una corrección del [componente de CI/CD](../guides/run-in-ci.md): instala por defecto la versión con la que se publica. El de 1.1.1 instalaba la 1.1.0. |
+| `1.1.1` | 2026-12-28 | Una corrección de la [biblioteca](../reference/api.md#plangroups): `planGroups` rechaza con `usage.invalid-value` una `concurrency` que no sea un número entero de 1 a 16. Con `0`, un número negativo o `NaN` no terminaba nunca. |
 | `1.1.0` | 2026-12-28 | [`url_from`](../reference/webhooks.md#addresses-that-are-secrets) lee del entorno la dirección de un webhook, con el aviso `webhooks.not-compared`. Los secretos se ocultan también en sus formas codificadas para URL, y una dirección que empieza por `HTTP://` cuenta como enviada por `http`. `value_from`, `url_from` y `token_from` solo leen variables que el entorno tiene. |
 | `1.0.1` | 2026-12-26 | Los códigos `run.unsupported-node` y `run.stale-build` quedan [documentados](../reference/codes.md), `plan.schema.json` se adjunta a la release de GitHub y, con `--format json`, una ejecución que no puede arrancar tiene ahora `warnings`. |
 | `1.0.0` | 2026-12-26 | La primera versión estable. [Lo que se mantiene en `1.x`](compatibility.md#what-stays-the-same-in-1x), GitLab 18.0 o posterior, la corrección de seguridad anterior, `warnings` en la salida JSON y [cambios incompatibles](upgrading.md). |
@@ -34,6 +36,6 @@ labels llegaron en `0.2.0`; los grupos, miembros, grupos compartidos e `init` en
 `0.4.0`; y las familias de GitLab Premium en `0.5.0`. Todo está en `1.x`. Las
 páginas de `0.x` están en el selector de versiones.
 
-El [registro de cambios](https://github.com/hector-ae21/kitsuform/blob/v1.1.0/CHANGELOG.md) recoge todos los cambios.
+El [registro de cambios](https://github.com/hector-ae21/kitsuform/blob/v1.1.2/CHANGELOG.md) recoge todos los cambios.
 
 Ejecuta `kitsuform --version` para ver cuál tienes.
