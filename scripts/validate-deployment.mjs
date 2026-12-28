@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { lstat, readFile, readdir } from 'node:fs/promises';
 import { resolve, sep, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { validateErrorPage } from './error-page.mjs';
 
 const documentationRoot = new URL('https://hector-ae21.github.io/kitsuform-docs/');
 
@@ -54,6 +55,7 @@ export async function validateDeployment({
     throw new Error('Pages root does not redirect to latest');
   }
   await validateSupersededExits(publishedDirectory, versions, version);
+  await validateErrorPage(publishedDirectory);
   await listFiles(publishedDirectory);
 }
 
