@@ -2,12 +2,14 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
 import { inParallel, serveSite, sitePages } from './site.mjs';
+import { languageFailures } from './validate-language.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const octoform = 'https://hector-ae21.github.io/octoform-docs/';
 const MINIMUM_TARGET = 40;
 const VERSION = '1.x';
 const LANGUAGES = ['en', 'es'];
+const LOCALE = 'en-US';
 const HEADER_CONTROLS = [
   '.md-header__inner > :is(a[href], label)',
   '.md-header__inner .site-head__search > label',
@@ -326,29 +328,29 @@ export async function auditLayout(site) {
   const homes = translated ? ['/', '/es/'] : ['/'];
   try {
     const found = await inParallel(pages, async () => {
-      const phone = await browser.newPage({ viewport: { width: 390, height: 844 } });
+      const phone = await browser.newPage({ viewport: { width: 390, height: 844 }, locale: LOCALE });
       return {
         visit: (path) => phonePageFailures(phone, server.origin, path, translated),
         close: () => phone.close(),
       };
     });
     failures.push(...found.flat());
-    const reader = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+    const reader = await browser.newPage({ viewport: { width: 1280, height: 800 }, locale: LOCALE });
     for (const home of homes) {
       const [deepest] = pages
         .filter((path) => path !== home && path.startsWith('/es/') === (home === '/es/'))
         .sort((one, other) => other.split('/').length - one.split('/').length);
       if (!deepest) continue;
       failures.push(...await navigationFailures(reader, server.origin, deepest));
-      const drawer = await browser.newPage({ viewport: { width: 390, height: 844 } });
+      const drawer = await browser.newPage({ viewport: { width: 390, height: 844 }, locale: LOCALE });
       await drawer.goto(`${server.origin}${deepest}`, { waitUntil: 'networkidle' });
       failures.push(...(await unevenSiblings(drawer)).map((list) => `${deepest}: uneven drawer entries: ${list}`));
       await drawer.close();
     }
-    const chooser = await browser.newPage();
+    const chooser = await browser.newPage({ locale: LOCALE });
     failures.push(...await versionMenuFailures(chooser, `${server.origin}/${VERSION}/`));
     await chooser.close();
-    const desktop = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+    const desktop = await browser.newPage({ viewport: { width: 1440, height: 900 }, locale: LOCALE });
     for (const home of homes) {
       await desktop.goto(`${server.origin}${home}`, { waitUntil: 'networkidle' });
       if (await desktop.locator('.md-sidebar:visible').count()) {
@@ -366,7 +368,16 @@ export async function auditLayout(site) {
 }
 
 async function main() {
-  const { pages, failures } = await auditLayout(resolve(root, 'site'));
+  const site = resolve(root, 'site');
+  const { pages, failures } = await auditLayout(site);
+  const server = await serveSite(site, VERSION);
+  const browser = await chromium.launch({ headless: true });
+  try {
+    failures.push(...await languageFailures(browser, site, `${server.origin}/${VERSION}/`));
+  } finally {
+    await browser.close();
+    await server.close();
+  }
   if (failures.length) throw new Error(`Layout failures:\n${failures.join('\n')}`);
   console.log(`Validated the layout of ${pages} pages.`);
 }
