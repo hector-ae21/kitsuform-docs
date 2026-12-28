@@ -4593,7 +4593,7 @@
 
 
 <h1 id="releases">Releases<a class="headerlink" href="#releases" title="Permanent link">&para;</a></h1>
-<p>This documentation covers every Kitsuform <code>1.x</code>, validated with <code>1.1.0</code>.</p>
+<p>This documentation covers every Kitsuform <code>1.x</code>, validated with <code>1.1.2</code>.</p>
 <div class="admonition danger">
 <p class="admonition-title">Security: scoped group variables created by 0.4.0 and 0.5.0</p>
 <p>On GitLab Enterprise Edition without a Premium license, which includes the
@@ -4612,6 +4612,16 @@ reported it as failed, and the variable stayed.
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><code>1.1.2</code></td>
+<td>2026-12-28</td>
+<td>A fix for the <a href="../guides/run-in-ci/">CI/CD component</a>: it installs by default the version it is published with. The one of 1.1.1 installed 1.1.0.</td>
+</tr>
+<tr>
+<td><code>1.1.1</code></td>
+<td>2026-12-28</td>
+<td>A fix for the <a href="../reference/api/#plangroups">library</a>: <code>planGroups</code> refuses a <code>concurrency</code> that is not a whole number from 1 to 16 with <code>usage.invalid-value</code>. With <code>0</code>, a negative number or <code>NaN</code> it never finished.</td>
+</tr>
 <tr>
 <td><code>1.1.0</code></td>
 <td>2026-12-28</td>
@@ -4635,7 +4645,7 @@ first. <code>apply</code>, saved plans, protected branches, tags and labels arri
 groups, members, sharing and <code>init</code> in <code>0.3.0</code>; variables, webhooks, deploy keys
 and the CI/CD component in <code>0.4.0</code>; and the GitLab Premium families in <code>0.5.0</code>.
 All of it is in <code>1.x</code>. The pages of <code>0.x</code> are in the version selector.</p>
-<p>The <a href="https://github.com/hector-ae21/kitsuform/blob/v1.1.0/CHANGELOG.md">changelog</a> has every change.</p>
+<p>The <a href="https://github.com/hector-ae21/kitsuform/blob/v1.1.2/CHANGELOG.md">changelog</a> has every change.</p>
 <p>Run <code>kitsuform --version</code> to see which one you have.</p>
 
 

@@ -4593,7 +4593,7 @@
 
 
 <h1 id="versiones">Versiones<a class="headerlink" href="#versiones" title="Permanent link">&para;</a></h1>
-<p>Esta documentación cubre todas las <code>1.x</code> de Kitsuform, validada con <code>1.1.0</code>.</p>
+<p>Esta documentación cubre todas las <code>1.x</code> de Kitsuform, validada con <code>1.1.2</code>.</p>
 <div class="admonition danger">
 <p class="admonition-title">Seguridad: variables de grupo con ámbito creadas por 0.4.0 y 0.5.0</p>
 <p>En GitLab Enterprise Edition sin licencia Premium, lo que incluye el nivel
@@ -4612,6 +4612,16 @@ ejecución la informaba como fallida, y la variable se quedaba.
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><code>1.1.2</code></td>
+<td>2026-12-28</td>
+<td>Una corrección del <a href="../guides/run-in-ci/">componente de CI/CD</a>: instala por defecto la versión con la que se publica. El de 1.1.1 instalaba la 1.1.0.</td>
+</tr>
+<tr>
+<td><code>1.1.1</code></td>
+<td>2026-12-28</td>
+<td>Una corrección de la <a href="../reference/api/#plangroups">biblioteca</a>: <code>planGroups</code> rechaza con <code>usage.invalid-value</code> una <code>concurrency</code> que no sea un número entero de 1 a 16. Con <code>0</code>, un número negativo o <code>NaN</code> no terminaba nunca.</td>
+</tr>
 <tr>
 <td><code>1.1.0</code></td>
 <td>2026-12-28</td>
@@ -4636,7 +4646,7 @@ labels llegaron en <code>0.2.0</code>; los grupos, miembros, grupos compartidos 
 <code>0.3.0</code>; las variables, webhooks, claves de despliegue y el componente de CI/CD en
 <code>0.4.0</code>; y las familias de GitLab Premium en <code>0.5.0</code>. Todo está en <code>1.x</code>. Las
 páginas de <code>0.x</code> están en el selector de versiones.</p>
-<p>El <a href="https://github.com/hector-ae21/kitsuform/blob/v1.1.0/CHANGELOG.md">registro de cambios</a> recoge todos los cambios.</p>
+<p>El <a href="https://github.com/hector-ae21/kitsuform/blob/v1.1.2/CHANGELOG.md">registro de cambios</a> recoge todos los cambios.</p>
 <p>Ejecuta <code>kitsuform --version</code> para ver cuál tienes.</p>
 
 

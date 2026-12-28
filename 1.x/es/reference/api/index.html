@@ -5043,7 +5043,7 @@
 <h1 id="api-de-la-biblioteca">API de la biblioteca<a class="headerlink" href="#api-de-la-biblioteca" title="Permanent link">&para;</a></h1>
 <p>El paquete <code>@hector21/kitsuform</code> es además una biblioteca. Carga una política y
 planifica. No exporta ninguna función que cambie GitLab.</p>
-<div class="highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="go">npm install @hector21/kitsuform@1.1.0</span>
+<div class="highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="go">npm install @hector21/kitsuform@1.1.2</span>
 </span></code></pre></div>
 <p>Necesita Node.js 24 o posterior y es un módulo ES: usa <code>import</code>. <code>require()</code>
 falla con <code>ERR_PACKAGE_PATH_NOT_EXPORTED</code>. Incluye las declaraciones de tipos.</p>
@@ -5165,6 +5165,10 @@ nada.</p>
 </thead>
 <tbody>
 <tr>
+<td><code>KitsuformError</code> <code>usage.invalid-value</code></td>
+<td><code>concurrency</code> no es un número entero de 1 a 16. Desde 1.1.1.</td>
+</tr>
+<tr>
 <td><code>KitsuformError</code> <code>auth.missing</code>, <code>auth.malformed</code></td>
 <td>No hay token, o no puede serlo.</td>
 </tr>
@@ -5262,7 +5266,7 @@ tiene <code>code</code> ni <code>exitCode</code>. Cuando un resultado lo recoge,
 </tr>
 <tr>
 <td><code>concurrency</code></td>
-<td>Peticiones a la vez. Por defecto 4. La línea de comandos admite de 1 a 16. La biblioteca no lo comprueba: con un valor menor que 1 la promesa no se resuelve nunca.</td>
+<td>Peticiones a la vez, un número entero de 1 a 16, como en la línea de comandos. Por defecto 4. Desde 1.1.1, <code>planGroups</code> rechaza cualquier otro valor.</td>
 </tr>
 <tr>
 <td><code>env</code></td>
@@ -5551,7 +5555,7 @@ no conozcas. De una <code>Config</code>, usa solo <code>version</code>, <code>pa
 devuelve el objeto tal cual. El texto de los mensajes y las notas no está
 cubierto. Consulta
 <a href="../../releases/compatibility/#what-stays-the-same-in-1x">qué se mantiene en 1.x</a>.</p>
-<p>El punto de entrada es <a href="https://github.com/hector-ae21/kitsuform/blob/v1.1.0/src/index.ts"><code>src/index.ts</code></a>.</p>
+<p>El punto de entrada es <a href="https://github.com/hector-ae21/kitsuform/blob/v1.1.2/src/index.ts"><code>src/index.ts</code></a>.</p>
 
 
 
