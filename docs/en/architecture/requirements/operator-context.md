@@ -11,7 +11,7 @@ use case moves the operator from one to another.
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML state diagram of the operator context" tabindex="0" markdown>
 
-![State diagram from having no policy to a validated policy, and from there to findings, a presented plan, a saved plan and applied changes](../../../assets/diagrams/operator-context.svg)
+![State diagram from having no policy to a validated policy, and from there to findings, a presented plan, a saved plan and applied changes](../../../assets/diagrams/operator-context.svg){ width="692" height="507" }
 
 </div>
 

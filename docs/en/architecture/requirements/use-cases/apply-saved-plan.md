@@ -22,7 +22,7 @@ description: Specification of the use case that applies a reviewed plan only whe
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML specification diagram for applySavedPlan" tabindex="0" markdown>
 
-![UML state diagram specifying the applySavedPlan conversation](../../../../assets/diagrams/uc-apply-saved-plan.svg)
+![UML state diagram specifying the applySavedPlan conversation](../../../../assets/diagrams/uc-apply-saved-plan.svg){ width="728" height="1009" }
 
 </div>
 

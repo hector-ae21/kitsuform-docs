@@ -1,6 +1,6 @@
 ---
 title: Secretos
-description: Gestiona variables de CI/CD y tokens de webhooks sin escribir ningún secreto en la política.
+description: Gestiona variables de CI/CD y direcciones y tokens de webhooks sin escribir ningún secreto en la política.
 ---
 
 # Secretos
@@ -17,8 +17,10 @@ description: Gestiona variables de CI/CD y tokens de webhooks sin escribir ning�
 
 No se escribe ningún secreto en la política. El fichero nombra la variable de
 entorno que lo contiene, allí donde se ejecuta Kitsuform. Kitsuform envía a GitLab
-lo que encuentra en ella como valor de una variable o como token de un webhook.
-Ningún comando imprime, guarda ni incluye ese valor en un error.
+lo que encuentra en ella como valor de una variable o como dirección o token de un
+webhook. GitLab envía el token a la dirección del webhook. Ningún comando imprime,
+guarda ni incluye en un error el valor de una variable, el token de un webhook ni
+una dirección leída del entorno.
 
 ```yaml title="kitsuform.yml"
 version: 1
@@ -42,7 +44,7 @@ groups:
 ACME_DEPLOY_TOKEN=... ACME_HOOK_TOKEN=... kitsuform plan
 ```
 
-## Variables de CI/CD { #cicd-variables }
+## Variables de CI/CD {#cicd-variables}
 
 Se declaran para un grupo, un subgrupo declarado y proyectos.
 
@@ -74,6 +76,30 @@ aleatorio, y el valor real se envía solo cuando GitLab muestra el ámbito pedid
 En un GitLab anterior a 18.0.0, o de una versión que no se puede leer, crear una
 variable oculta es `unavailable.setting`: podría guardarse sin enmascarar.
 
+## Una dirección que es un secreto { #an-address-that-is-a-secret }
+
+*Disponible desde 1.1.0.*
+
+Algunos receptores, como los webhooks de chat, llevan la credencial en la
+dirección. Escribe `url_from` en lugar de `url`, con el nombre de la variable de
+entorno que contiene la dirección:
+
+```yaml title="kitsuform.yml"
+version: 1
+groups:
+  my-company:
+    defaults:
+      webhooks:
+        - url_from: ACME_CHAT_HOOK_URL
+          events: [pipelines]
+```
+
+Define `ACME_CHAT_HOOK_URL` donde se ejecute Kitsuform, en GitLab CI/CD como
+variable enmascarada y protegida, y ejecuta `kitsuform plan`. Los informes muestran
+el nombre de la variable y nada de la dirección. Cuando cambies el valor, el plan
+crea un webhook nuevo y deja el anterior en GitLab. Consulta
+[direcciones que son secretos](../reference/webhooks.md#addresses-that-are-secrets).
+
 ## Planificar sin los secretos { #plan-without-the-secrets }
 
 ```console
@@ -81,8 +107,11 @@ kitsuform plan --allow-missing-values
 ```
 
 Un valor cuya variable de entorno no existe no se compara ni bloquea su entrada.
-La ejecución dice cuántos valores no se compararon. La opción no se puede usar con
-`--out`, y `apply` no la admite.
+Un webhook cuya variable de `url_from` no existe no se compara en absoluto: no forma
+parte del plan, tanto si se fuera a crear como a cambiar o quitar, y un aviso
+`webhooks.not-compared` lo dice por cada uno. La ejecución dice cuántos valores no
+se compararon. Una variable vacía no es una variable que falta. La opción no se
+puede usar con `--out`, y `apply` no la admite.
 
 ## Rotar lo que no se puede comparar { #rotate-what-cannot-be-compared }
 
@@ -98,9 +127,14 @@ Los valores que se pueden leer se comparan igualmente y no necesitan la opción.
 
 ## Qué se oculta en la salida { #what-is-hidden-in-output }
 
-Los valores que nombran `value_from` y `token_from`, si tienen al menos 4
-caracteres, se sustituyen por `[redacted]` en el texto libre. Un valor como `main`
-queda por tanto oculto en todos esos textos. Los campos que lee un programa, como
+Los valores que nombran `value_from`, `url_from` y `token_from`, si tienen al menos
+4 caracteres, se sustituyen por `[redacted]` en el texto libre, también en sus
+formas codificadas para URL y escapadas para JSON. `plan`, `apply` y `audit` los
+toman de todos los grupos y proyectos de la política, antes de preguntar nada a
+GitLab, e `inspect config` del que muestra. De una dirección de `url_from` se quitan
+también la forma normalizada, la ruta con la query (cuando tiene al menos 8
+caracteres) y las formas con codificación porcentual en minúsculas. Un valor como
+`main` queda por tanto oculto en todos esos textos. Los campos que lee un programa, como
 `action`, `risk`, `code` y `status`, nunca se cambian. Un `id` o `key` que
 contenga un valor también se oculta, y los identificadores que quedarían iguales
 terminan en `~2`, `~3`, etc.

@@ -22,7 +22,7 @@ description: Specification of the use case that compares a policy with GitLab an
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML specification diagram for planChanges" tabindex="0" markdown>
 
-![UML state diagram specifying the planChanges conversation](../../../../assets/diagrams/uc-plan-changes.svg)
+![UML state diagram specifying the planChanges conversation](../../../../assets/diagrams/uc-plan-changes.svg){ width="649" height="903" }
 
 </div>
 
@@ -54,7 +54,8 @@ description: Specification of the use case that compares a policy with GitLab an
 The value of a variable is compared in memory and never shown. A plan that lacks
 an environment variable named by the policy reports `missing.value`. With
 `--allow-missing-values` it goes on without that comparison and says how many
-were not made. That is what the CI/CD component does.
+were not made. A webhook whose `url_from` variable is absent is left out, with a
+warning. That is what the CI/CD component does.
 
 ## Internal states
 

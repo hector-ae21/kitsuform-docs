@@ -22,7 +22,7 @@ description: Specification of the use case that writes a plan to a file which ap
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML specification diagram for savePlan" tabindex="0" markdown>
 
-![UML state diagram specifying the savePlan conversation](../../../../assets/diagrams/uc-save-plan.svg)
+![UML state diagram specifying the savePlan conversation](../../../../assets/diagrams/uc-save-plan.svg){ width="704" height="888" }
 
 </div>
 

@@ -14,3 +14,4 @@ description: Comandos, códigos de salida, todas las claves del fichero de polí
 | Grupos | [Ajustes de grupo](group-settings.md), [miembros y grupos compartidos](members-and-sharing.md) |
 | Grupos y proyectos | [Variables de CI/CD](variables.md), [webhooks](webhooks.md) |
 | Comportamiento y salida | [Cómo se aplican los cambios](apply-behavior.md), [salida JSON y esquemas](json-output.md), [códigos](codes.md) |
+| Tu propio programa | [API de la biblioteca](api.md) |

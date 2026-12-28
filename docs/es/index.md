@@ -30,7 +30,7 @@ vuelve a leer lo que ha escrito.</p>
 
 <div class="site-logo-row" markdown>
 
-![Logo de Kitsuform, un zorro de nueve colas entre dos bloques de configuración](../assets/brand/kitsuform-logo.svg){ loading=eager }
+![Logo de Kitsuform, un zorro de nueve colas entre dos bloques de configuración](../assets/brand/kitsuform-logo.svg){ loading=eager width="1240" height="1240" }
 
 <p>kitsuform plan</p>
 
@@ -39,10 +39,10 @@ vuelve a leer lo que ha escrito.</p>
 ```text
 my-company
   my-company/api
-    merge.method: "merge" -> "ff"
     features.wiki: "enabled" -> "disabled"
+    merge.method: "merge" -> "ff"
   my-company/web
-    visibility: "private" -> "internal"  [sensitive]
+    general.visibility: "private" -> "internal"  [sensitive]
   3 changes, 0 blocked, 0 not read, 0 skipped, 0 excluded; 2 projects compared.
 ```
 

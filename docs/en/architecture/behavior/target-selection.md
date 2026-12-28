@@ -7,7 +7,7 @@ description: How Kitsuform finds the groups and projects of a run, which ones it
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML activity diagram of target selection" tabindex="0" markdown>
 
-![Activity diagram that takes the declared groups, lists their projects, and leaves out, counts, skips or visits each one](../../../assets/diagrams/target-selection.svg)
+![Activity diagram that takes the declared groups, lists their projects, and leaves out, counts, skips or visits each one](../../../assets/diagrams/target-selection.svg){ width="903" height="639" }
 
 </div>
 

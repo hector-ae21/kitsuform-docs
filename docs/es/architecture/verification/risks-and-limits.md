@@ -18,7 +18,7 @@ description: Lo que aún puede salir mal con un uso cuidadoso de Kitsuform 1.x, 
 | RSK-07 | El token puede hacer más de lo necesario | `read_api` basta para leer, y `apply` lo rechaza antes de escribir | Usar dos tokens y el rol más bajo que funcione |
 | RSK-08 | Un plan que no muestra diferencia confirma un valor adivinado | El valor nunca se muestra | No dejar que quien puede proponer una política elija además los valores de sus variables |
 
-## Límites { #limits }
+## Límites {#limits}
 
 | ID | Límite | Efecto |
 | --- | --- | --- |
@@ -27,7 +27,7 @@ description: Lo que aún puede salir mal con un uso cuidadoso de Kitsuform 1.x, 
 | LIM-03 | Una ejecución que se interrumpe a la fuerza mientras crea una variable de grupo con ámbito deja un valor provisional | El siguiente plan lo muestra como un valor distinto, pero no cuando la variable está oculta: elimínala o usa `--rotate-secrets` |
 | LIM-04 | Un valor de menos de 4 caracteres no se oculta | Se puede leer si otro texto lo contiene |
 | LIM-05 | Un secreto escrito en una descripción, un nombre o un título forma parte de ese texto | Se muestra y se guarda, salvo que además sea un valor leído del entorno |
-| LIM-06 | La forma que se muestra de la URL de un webhook conserva las palabras corrientes | Se mostraría un secreto formado por palabras en minúsculas |
+| LIM-06 | La forma que se muestra de la URL de un webhook escrita como `url` conserva las palabras corrientes | Se mostraría un secreto formado por palabras en minúsculas. Nombra una dirección así con `url_from` |
 | LIM-07 | Un plan guardado solo lo aplica la versión que lo escribió | Tras una actualización, crea uno nuevo |
 | LIM-08 | Un plan guardado no está firmado | No puede demostrar quién lo escribió. En su lugar, se compara con un plan nuevo. |
 | LIM-09 | Las familias de GitLab Premium se desarrollaron contra la referencia de la API de GitLab 19.7, y se probaron en Enterprise Edition sin licencia y contra un sustituto local | No se probaron en GitLab Premium |

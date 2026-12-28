@@ -17,7 +17,7 @@ Solo `apply` cambia algo en GitLab.
 | `kitsuform init` | Escribe una política a partir de lo que un grupo tiene ahora. | 0.3.0 |
 | `kitsuform inspect instance` | Muestra la versión y la edición de GitLab y los datos del token. | 0.1.0 |
 
-`--help` y `--version` funcionan en todas partes. Una opción que un comando no usa
+`--help` (`-h`) y `--version` (`-v`) funcionan en todas partes. Una opción que un comando no usa
 es un error.
 
 ## Opciones { #options }
@@ -38,7 +38,7 @@ es un error.
 | `--expires-in <minutes>` | `plan` | Con `--out`: cuántos minutos es válido, de 1 a 10080. Por defecto, 60. Desde 0.2.0. |
 | `--plan <file>` | `apply` | Aplica un plan guardado. No se combina con `--group`, `--project`, `--type` ni `--rotate-secrets`. |
 | `--rotate-secrets` | `plan`, `apply` | Escribe también las variables ocultas y los tokens de webhooks, que no se pueden comparar. Desde 0.4.0. |
-| `--allow-missing-values` | `plan` | No compara los valores cuya variable de entorno no existe. No se combina con `--out`. Desde 0.4.0. |
+| `--allow-missing-values` | `plan` | No compara los valores cuya variable de entorno no existe. Un webhook cuya variable de `url_from` no existe queda fuera del plan. No se combina con `--out`. Desde 0.4.0. |
 | `--yes` | `apply` | No preguntar. |
 | `--allow-destructive` | `apply` | Aplicar también los cambios destructivos. |
 
@@ -78,7 +78,7 @@ Lee el grupo, sus subgrupos y sus proyectos, y escribe una política cuyo plan e
 vacío. Consulta [adoptar un grupo existente](../guides/adopt-a-group.md) para saber
 qué escribe y qué omite.
 
-## Qué dice un plan { #what-a-plan-says }
+## Qué dice un plan {#what-a-plan-says}
 
 - **Cambio**: algo que crear, actualizar o borrar. Se marcan como `sensitive` los
   cambios que amplían la visibilidad, tocan los forks, las solicitudes de acceso o

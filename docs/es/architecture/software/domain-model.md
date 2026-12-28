@@ -12,7 +12,7 @@ que difiere y cómo terminó.
 
 <div class="site-diagram" role="region" aria-label="Diagrama de clases UML desplazable de la política" tabindex="0" markdown>
 
-![Diagrama de clases en el que una configuración cargada contiene grupos, cada uno con subgrupos, proyectos y capas, que se resuelven en la política de un objetivo](../../../assets/diagrams/domain-model.svg)
+![Diagrama de clases: una configuración contiene grupos, con subgrupos, proyectos y capas, que se resuelven en la política de un objetivo](../../../assets/diagrams/domain-model.svg){ width="568" height="714" }
 
 </div>
 
@@ -30,7 +30,7 @@ que difiere y cómo terminó.
 
 <div class="site-diagram" role="region" aria-label="Diagrama de clases UML desplazable de planes y cambios" tabindex="0" markdown>
 
-![Diagrama de clases en el que un plan construido contiene grupos y objetivos, cada uno con cambios planificados y diferencias bloqueadas, y en el que cada cambio termina en un resultado](../../../assets/diagrams/change-model.svg)
+![Diagrama de clases: un plan contiene grupos y objetivos, con cambios planificados y diferencias bloqueadas, y cada cambio termina en un resultado](../../../assets/diagrams/change-model.svg){ width="575" height="940" }
 
 </div>
 

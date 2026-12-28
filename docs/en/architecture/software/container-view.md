@@ -10,7 +10,7 @@ comes in as a file, an environment variable or an answer of GitLab.
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML container diagram" tabindex="0" markdown>
 
-![Container diagram with the Kitsuform process between the policy files, the environment, the saved plan and the output on a trusted machine, and the REST and GraphQL APIs of GitLab](../../../assets/diagrams/container-view.svg)
+![Container diagram with Kitsuform between the policy files, environment, saved plan and output on a trusted machine, and the GitLab REST and GraphQL APIs](../../../assets/diagrams/container-view.svg){ width="821" height="542" }
 
 </div>
 

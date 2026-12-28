@@ -7,7 +7,7 @@ description: How Kitsuform separates the plan of a merge request from the apply 
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML component diagram of the CI/CD jobs" tabindex="0" markdown>
 
-![Component diagram with a plan job in the merge request that only reads, an apply job on the default branch and an unattended apply on a schedule](../../../assets/diagrams/ci-pipelines.svg)
+![Component diagram with a plan job in the merge request that only reads, an apply job on the default branch and an unattended apply on a schedule](../../../assets/diagrams/ci-pipelines.svg){ width="804" height="256" }
 
 </div>
 

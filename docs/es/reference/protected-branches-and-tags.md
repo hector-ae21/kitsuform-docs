@@ -56,7 +56,7 @@ nivel, una regla que admite usuarios, grupos o varios roles no se sustituye.
 | `create` | `no one`, `developers`, `maintainers`, `administrators`, o una lista de entradas `level`, `user` o `group` | Quién puede crear una etiqueta que coincida. |
 | `state` | `present`, `absent` | `absent` la quita. Por defecto, `present`. |
 
-## Usuarios y grupos { #users-and-groups }
+## Usuarios y grupos {#users-and-groups}
 
 *Disponible desde 0.5.0.* Una lista de usuarios, grupos o varios roles necesita
 GitLab Premium. Se probó en GitLab EE 19.7 sin licencia y contra un sustituto local

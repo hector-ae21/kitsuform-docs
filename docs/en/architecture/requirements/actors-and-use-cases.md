@@ -23,7 +23,7 @@ the role of the operator.
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML use-case diagram of the exploring use cases" tabindex="0" markdown>
 
-![Use-case diagram with validateConfiguration and inspectConfiguration, which do not contact GitLab, and inspectInstance, initConfiguration and auditProjects, which read it](../../../assets/diagrams/actors-and-use-cases.svg)
+![Use-case diagram: validateConfiguration and inspectConfiguration do not contact GitLab; inspectInstance, initConfiguration and auditProjects read it](../../../assets/diagrams/actors-and-use-cases.svg){ width="1026" height="387" }
 
 </div>
 
@@ -36,7 +36,7 @@ nothing. It loads the policy that it wrote before it returns it.
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML use-case diagram of planning and applying" tabindex="0" markdown>
 
-![Use-case diagram where savePlan, applyPlan and applySavedPlan include planChanges, started by the group operator, a CI/CD job and the change reviewer](../../../assets/diagrams/change-use-cases.svg)
+![Use-case diagram where savePlan, applyPlan and applySavedPlan include planChanges, started by the group operator, a CI/CD job and the change reviewer](../../../assets/diagrams/change-use-cases.svg){ width="657" height="409" }
 
 </div>
 

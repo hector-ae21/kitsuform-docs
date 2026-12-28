@@ -19,9 +19,10 @@ repositorio. Sin el valor, un plan no puede saber si GitLab tiene el correcto.
 ## Decisión { #decision }
 
 La política da el nombre de una variable de entorno, en `value_from` o
-`token_from`. El valor se lee en memoria, se compara por su resumen criptográfico y
-nunca se muestra. Las variables del propio token de Kitsuform no se pueden nombrar.
-Es posible un plan sin los valores, y dice cuántos no comparó.
+`token_from`, y desde 1.1.0 en `url_from` para la dirección de un webhook. El valor
+se lee en memoria y nunca se muestra; el valor de una variable se compara por su
+resumen criptográfico. Las variables del propio token de Kitsuform no se pueden
+nombrar. Es posible un plan sin los valores, y dice cuántos no comparó.
 
 ## Consecuencias { #consequences }
 
@@ -31,6 +32,8 @@ Es posible un plan sin los valores, y dice cuántos no comparó.
   rama tiene que estar protegida.
 - El plan de una merge request se puede ejecutar sin ningún secreto, con menos que
   comparar.
+- Una dirección de `url_from` es lo único que identifica su webhook, así que un
+  valor nuevo crea un webhook nuevo y deja el anterior.
 
 ## Evidencia { #evidence }
 

@@ -22,7 +22,7 @@ description: Specification of the use case that checks a policy and its imports 
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML specification diagram for validateConfiguration" tabindex="0" markdown>
 
-![UML state diagram specifying the validateConfiguration conversation](../../../../assets/diagrams/uc-validate-configuration.svg)
+![UML state diagram specifying the validateConfiguration conversation](../../../../assets/diagrams/uc-validate-configuration.svg){ width="652" height="767" }
 
 </div>
 

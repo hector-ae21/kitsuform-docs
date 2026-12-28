@@ -7,7 +7,7 @@ description: What each folder of the Kitsuform source is responsible for, what i
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML component diagram" tabindex="0" markdown>
 
-![Component diagram with the command line and the library at the top, the commands below them, then configuration, planning, applying, resource adapters, the GitLab client and the reports](../../../assets/diagrams/runtime-components.svg)
+![Component diagram: command line and library on top of the commands, then configuration, planning, applying, resource adapters, GitLab client and reports](../../../assets/diagrams/runtime-components.svg){ width="666" height="523" }
 
 </div>
 

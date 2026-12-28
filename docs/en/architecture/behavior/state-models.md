@@ -12,7 +12,7 @@ between two runs.
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML state diagram of a change" tabindex="0" markdown>
 
-![State diagram of a change that is compared, planned, confirmed, rechecked and written, and ends as applied, failed or blocked](../../../assets/diagrams/change-lifecycle.svg)
+![State diagram of a change that is compared, planned, confirmed, rechecked and written, and ends as applied, failed or blocked](../../../assets/diagrams/change-lifecycle.svg){ width="518" height="847" }
 
 </div>
 
@@ -41,7 +41,7 @@ that the write was accepted and that the rest of the resource is as asked.
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML state diagram of a saved plan" tabindex="0" markdown>
 
-![State diagram of a saved plan that is valid until it is applied, expires, no longer matches its policy, instance or user, or becomes stale](../../../assets/diagrams/saved-plan-lifecycle.svg)
+![State diagram of a saved plan that is valid until it is applied, expires, no longer matches its policy, instance or user, or becomes stale](../../../assets/diagrams/saved-plan-lifecycle.svg){ width="635" height="421" }
 
 </div>
 

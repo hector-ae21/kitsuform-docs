@@ -1,6 +1,6 @@
 ---
 title: Secrets
-description: Manage CI/CD variables and webhook tokens without writing a secret in the policy.
+description: Manage CI/CD variables and webhook addresses and tokens without writing a secret in the policy.
 ---
 
 # Secrets
@@ -17,8 +17,10 @@ description: Manage CI/CD variables and webhook tokens without writing a secret 
 
 No secret is written in the policy. The file names the environment variable that
 holds it, where Kitsuform runs. Kitsuform sends what it finds there to GitLab as
-the value of a variable, or as the token of a webhook. No command prints, saves or
-puts in an error that value.
+the value of a variable, or as the address or the token of a webhook. GitLab sends
+the token to the address of the webhook. No command prints, saves or puts in an
+error the value of a variable, the token of a webhook or an address read from the
+environment.
 
 ```yaml title="kitsuform.yml"
 version: 1
@@ -69,6 +71,30 @@ the value is sent only when GitLab shows the scope that was asked for.
 On GitLab older than 18.0.0, or of a version that cannot be read, creating a
 hidden variable is `unavailable.setting`: it could be stored unmasked.
 
+## An address that is a secret
+
+*Available since 1.1.0.*
+
+Some receivers, such as chat webhooks, put the credential in the address. Write
+`url_from` in place of `url`, with the name of the environment variable that holds
+the address:
+
+```yaml title="kitsuform.yml"
+version: 1
+groups:
+  my-company:
+    defaults:
+      webhooks:
+        - url_from: ACME_CHAT_HOOK_URL
+          events: [pipelines]
+```
+
+Set `ACME_CHAT_HOOK_URL` where Kitsuform runs, in GitLab CI/CD as a masked and
+protected variable, then run `kitsuform plan`. Reports show the name of the
+variable and nothing of the address. When you change the value, the plan creates a
+new webhook and leaves the former one in GitLab. See
+[addresses that are secrets](../reference/webhooks.md#addresses-that-are-secrets).
+
 ## Plan without the secrets
 
 ```console
@@ -76,8 +102,11 @@ kitsuform plan --allow-missing-values
 ```
 
 A value whose environment variable is absent is not compared and does not block
-its entry. The run says how many values were not compared. The option cannot be
-used with `--out`, and `apply` does not accept it.
+its entry. A webhook whose `url_from` variable is absent is not compared at all: it
+is not part of the plan, whether it would be created, changed or removed, and a
+`webhooks.not-compared` warning says so for each one. The run says how many values
+were not compared. An empty variable is not absent. The option cannot be used with
+`--out`, and `apply` does not accept it.
 
 ## Rotate what cannot be compared
 
@@ -93,8 +122,13 @@ Values that can be read are compared anyway and need no flag.
 
 ## What is hidden in output
 
-Values that `value_from` and `token_from` name, if they have at least 4
-characters, are replaced with `[redacted]` in free text. A value such as `main` is
+The values that `value_from`, `url_from` and `token_from` name, if they have at
+least 4 characters, are replaced with `[redacted]` in free text, also in their
+URL-encoded and JSON-escaped forms. `plan`, `apply` and `audit` take them from
+every group and project of the policy, before asking GitLab anything, and
+`inspect config` from the one it shows. Of an address from `url_from`, the
+normalized form, the path with the query (when at least 8 characters long) and the
+forms with lowercase percent-encoding are removed too. A value such as `main` is
 therefore hidden in every such text. Fields that a program reads, such as
 `action`, `risk`, `code` and `status`, are never changed. An `id` or `key` that
 contains a value is redacted too, and ids that would become equal end in `~2`,

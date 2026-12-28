@@ -7,7 +7,7 @@ description: Cómo las capas de una política se convierten en los valores de un
 
 <div class="site-diagram" role="region" aria-label="Diagrama de actividad UML desplazable de la resolución de la política" tabindex="0" markdown>
 
-![Diagrama de actividad en el que un grupo toma su propia capa y un proyecto parte de los valores por defecto, su tipo y su propia entrada, antes de combinar ajustes, miembros y listas](../../../assets/diagrams/policy-resolution.svg)
+![Diagrama de actividad: un grupo toma su capa; un proyecto parte de los valores por defecto, su tipo y su entrada, antes de combinar ajustes y listas](../../../assets/diagrams/policy-resolution.svg){ width="502" height="845" }
 
 </div>
 

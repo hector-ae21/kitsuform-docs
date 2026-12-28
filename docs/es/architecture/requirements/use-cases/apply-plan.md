@@ -22,7 +22,7 @@ description: Especificación del caso de uso que muestra un plan, pregunta, lo e
 
 <div class="site-diagram" role="region" aria-label="Diagrama UML de especificación desplazable de applyPlan" tabindex="0" markdown>
 
-![Diagrama de estados UML que especifica la conversación de applyPlan](../../../../assets/diagrams/uc-apply-plan.svg)
+![Diagrama de estados UML que especifica la conversación de applyPlan](../../../../assets/diagrams/uc-apply-plan.svg){ width="777" height="888" }
 
 </div>
 

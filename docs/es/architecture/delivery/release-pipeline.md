@@ -9,7 +9,7 @@ description: Cómo va una versión de Kitsuform desde una pull request hasta npm
 
 <div class="site-diagram" role="region" aria-label="Diagrama de componentes UML desplazable del proceso de publicación" tabindex="0" markdown>
 
-![Diagrama de componentes desde una pull request, pasando por las comprobaciones, la etiqueta de versión y el workflow de publicación, hasta npm y la GitHub Release](../../../assets/diagrams/release-pipeline.svg)
+![Diagrama de componentes desde la pull request, por las comprobaciones, la etiqueta de versión y el workflow de publicación, hasta npm y la GitHub Release](../../../assets/diagrams/release-pipeline.svg){ width="662" height="688" }
 
 </div>
 
@@ -42,7 +42,7 @@ Los workflows son [`.github/workflows/ci.yml`](https://github.com/hector-ae21/ki
 
 <div class="site-diagram" role="region" aria-label="Diagrama de componentes UML desplazable del proceso de la documentación" tabindex="0" markdown>
 
-![Diagrama de componentes desde una pull request, pasando por la compilación, una etiqueta de Git inmutable y la edición, hasta GitHub Pages, su comprobación y la GitHub Release](../../../assets/diagrams/documentation-release-pipeline.svg)
+![Diagrama de componentes desde la pull request, por la compilación, una etiqueta inmutable y la edición, hasta GitHub Pages, su comprobación y la Release](../../../assets/diagrams/documentation-release-pipeline.svg){ width="335" height="738" }
 
 </div>
 

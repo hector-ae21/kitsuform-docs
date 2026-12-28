@@ -22,7 +22,7 @@ description: Specification of the use case that shows what the policy asks of on
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML specification diagram for inspectConfiguration" tabindex="0" markdown>
 
-![UML state diagram specifying the inspectConfiguration conversation](../../../../assets/diagrams/uc-inspect-configuration.svg)
+![UML state diagram specifying the inspectConfiguration conversation](../../../../assets/diagrams/uc-inspect-configuration.svg){ width="639" height="737" }
 
 </div>
 
@@ -41,8 +41,8 @@ description: Specification of the use case that shows what the policy asks of on
 
 A project does not have to be written in the policy to be inspected: `defaults`
 apply to it as well. Kitsuform does not ask GitLab whether it exists. The URL of a
-webhook is shown in its hidden form, and a secret is shown as the name of its
-environment variable.
+webhook is shown in its hidden form, and a secret, an address from `url_from`
+included, is shown as the name of its environment variable.
 
 ## Internal states
 

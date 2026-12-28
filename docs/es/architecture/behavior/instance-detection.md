@@ -7,7 +7,7 @@ description: Qué averigua Kitsuform de una instancia de GitLab y qué bloquea p
 
 <div class="site-diagram" role="region" aria-label="Diagrama de actividad UML desplazable de la detección de la instancia" tabindex="0" markdown>
 
-![Diagrama de actividad que lee los metadatos de GitLab, deduce la versión, la edición y el plan, y decide si las familias de pago se bloquean sin intentarlas](../../../assets/diagrams/instance-detection.svg)
+![Diagrama de actividad que lee los metadatos de GitLab, deduce versión, edición y plan, y decide si las familias de pago se bloquean sin intentarlas](../../../assets/diagrams/instance-detection.svg){ width="491" height="762" }
 
 </div>
 

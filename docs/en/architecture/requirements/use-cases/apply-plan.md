@@ -22,7 +22,7 @@ description: Specification of the use case that shows a plan, asks, writes it to
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML specification diagram for applyPlan" tabindex="0" markdown>
 
-![UML state diagram specifying the applyPlan conversation](../../../../assets/diagrams/uc-apply-plan.svg)
+![UML state diagram specifying the applyPlan conversation](../../../../assets/diagrams/uc-apply-plan.svg){ width="777" height="888" }
 
 </div>
 

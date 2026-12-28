@@ -29,7 +29,7 @@ Un plan los informa para una diferencia que no se puede aplicar.
 | `unknown.deploy-key` | Un título que no nombra exactamente una clave de despliegue con acceso de escritura. |
 | `unknown.user` | Un nombre de usuario que GitLab no conoce, o que puede ser un bot. |
 | `unknown.group` | Un grupo que el token no puede ver. |
-| `missing.value` | La variable de entorno que contiene un valor no existe o está vacía. |
+| `missing.value` | La variable de entorno que contiene un valor no existe o está vacía. En `url_from`, también cuando no contiene una dirección que pueda tener un webhook. |
 | `conflict.hidden` | `hidden` solo se decide al crear una variable, o una regla de aprobación tiene grupos que el token no puede ver. |
 | `conflict.masked` | GitLab no enmascararía el valor. |
 | `conflict.duplicate` | El mismo webhook o variable está declarado o existe dos veces. |
@@ -51,7 +51,7 @@ Una escritura fallida puede llevar además un código `gitlab.`.
 | `verify.unreadable` | No se pudo releer lo escrito. |
 | `bridge.leftover` | La regla se cambió, pero no se pudo quitar su regla temporal. |
 
-## Advertencias { #warnings }
+## Advertencias {#warnings}
 
 Una advertencia no cambia el código de salida. Va a la salida de error, empezando
 por `Warning [code]:`, y en el documento JSON a `warnings`.
@@ -62,6 +62,7 @@ por `Warning [code]:`, y en el documento JSON a `warnings`.
 | `instance.unsupported-version` | GitLab es anterior a la versión más antigua admitida. |
 | `missing.not-compared` | No se compararon valores: faltan sus variables de entorno. |
 | `secret.too-short` | Un valor es demasiado corto para ocultarlo con seguridad. |
+| `webhooks.not-compared` | Un webhook quedó fuera del plan: falta su variable de `url_from`. Desde 1.1.0. |
 | `environment.inherited-members` | Un grupo de un entorno protegido deja entrar también a los miembros que hereda. |
 | `audit.no-rules` | Un grupo auditado no declara ninguna regla. |
 | `plan.not-saved` | No se guardó el plan: algo no se pudo leer. |

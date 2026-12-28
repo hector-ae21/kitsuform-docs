@@ -7,7 +7,7 @@ description: Cómo una diferencia se convierte en un cambio, en qué orden se es
 
 <div class="site-diagram" role="region" aria-label="Diagrama de secuencia UML desplazable de planificar y aplicar" tabindex="0" markdown>
 
-![Diagrama de secuencia del comando apply, que carga la política, abre una sesión, planifica con peticiones GET, pregunta y después lee, escribe y vuelve a leer cada familia](../../../assets/diagrams/plan-apply-sequence.svg)
+![Diagrama de secuencia de apply, que carga la política, abre una sesión, planifica con GET, pregunta y después lee, escribe y vuelve a leer cada familia](../../../assets/diagrams/plan-apply-sequence.svg){ width="839" height="642" }
 
 </div>
 
@@ -33,7 +33,7 @@ Los [códigos](../../reference/codes.md) se enumeran con sus soluciones.
 
 <div class="site-diagram" role="region" aria-label="Diagrama de actividad UML desplazable del orden de las escrituras" tabindex="0" markdown>
 
-![Diagrama de actividad en el que los grupos se escriben de arriba abajo, los proyectos uno tras otro por familia, y la visibilidad más restringida de los grupos al final](../../../assets/diagrams/change-order.svg)
+![Diagrama de actividad: grupos escritos de arriba abajo, proyectos uno tras otro por familia y, al final, la visibilidad más restringida de los grupos](../../../assets/diagrams/change-order.svg){ width="379" height="826" }
 
 </div>
 
@@ -54,7 +54,7 @@ Un cambio que espera a otro que no se aplicó queda `blocked.prerequisite`.
 
 <div class="site-diagram" role="region" aria-label="Diagrama de actividad UML desplazable de la escritura de una familia" tabindex="0" markdown>
 
-![Diagrama de actividad que comprueba los requisitos previos, lee y planifica de nuevo la familia, envía la escritura, vuelve a leer y decide el resultado](../../../assets/diagrams/family-write.svg)
+![Diagrama de actividad que comprueba los requisitos previos, lee y planifica de nuevo la familia, envía la escritura, vuelve a leer y decide el resultado](../../../assets/diagrams/family-write.svg){ width="363" height="800" }
 
 </div>
 
@@ -83,7 +83,7 @@ una regla temporal que bloquea las mismas etiquetas:
 
 <div class="site-diagram" role="region" aria-label="Diagrama de secuencia UML desplazable de la sustitución de una regla de etiqueta" tabindex="0" markdown>
 
-![Diagrama de secuencia que crea una regla temporal, elimina la antigua, crea la nueva y elimina la temporal, con una relectura después de cada paso](../../../assets/diagrams/tag-replacement.svg)
+![Diagrama de secuencia que crea una regla temporal, elimina la antigua, crea la nueva y elimina la temporal, con una relectura después de cada paso](../../../assets/diagrams/tag-replacement.svg){ width="383" height="429" }
 
 </div>
 
@@ -94,11 +94,11 @@ antigua o la nueva en su sitio. El siguiente plan muestra la regla temporal, y l
 siguiente aplicación la elimina. Consulta
 [ADR-014](../decisions/adr-014-replace-tag-rules-under-a-lock.md).
 
-## Aplicar un plan guardado { #applying-a-saved-plan }
+## Aplicar un plan guardado {#applying-a-saved-plan}
 
 <div class="site-diagram" role="region" aria-label="Diagrama de actividad UML desplazable de las comprobaciones de un plan guardado" tabindex="0" markdown>
 
-![Diagrama de actividad que comprueba el esquema, la versión, la política, la caducidad, la instancia y el usuario, y después compara un plan nuevo](../../../assets/diagrams/saved-plan-verification.svg)
+![Diagrama de actividad que comprueba el esquema, la versión, la política, la caducidad, la instancia y el usuario, y después compara un plan nuevo](../../../assets/diagrams/saved-plan-verification.svg){ width="283" height="1188" }
 
 </div>
 

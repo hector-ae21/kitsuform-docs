@@ -23,7 +23,7 @@ puede tener el rol del operador.
 
 <div class="site-diagram" role="region" aria-label="Diagrama de casos de uso UML desplazable de los casos de exploración" tabindex="0" markdown>
 
-![Diagrama de casos de uso con validateConfiguration e inspectConfiguration, que no contactan con GitLab, e inspectInstance, initConfiguration y auditProjects, que lo leen](../../../assets/diagrams/actors-and-use-cases.svg)
+![Diagrama de casos de uso: validateConfiguration e inspectConfiguration no contactan con GitLab; inspectInstance, initConfiguration y auditProjects lo leen](../../../assets/diagrams/actors-and-use-cases.svg){ width="1026" height="387" }
 
 </div>
 
@@ -36,7 +36,7 @@ Carga la política que ha escrito antes de devolverla.
 
 <div class="site-diagram" role="region" aria-label="Diagrama de casos de uso UML desplazable de planificar y aplicar" tabindex="0" markdown>
 
-![Diagrama de casos de uso en el que savePlan, applyPlan y applySavedPlan incluyen planChanges, iniciados por el operador del grupo, un trabajo de CI/CD y el revisor de cambios](../../../assets/diagrams/change-use-cases.svg)
+![Diagrama de casos de uso: savePlan, applyPlan y applySavedPlan incluyen planChanges, iniciados por el operador, un trabajo de CI/CD y el revisor](../../../assets/diagrams/change-use-cases.svg){ width="657" height="409" }
 
 </div>
 

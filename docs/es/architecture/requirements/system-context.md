@@ -7,7 +7,7 @@ description: Quién inicia Kitsuform, a través de qué interfaz y cómo llega a
 
 <div class="site-diagram" role="region" aria-label="Diagrama UML de contexto del sistema desplazable" tabindex="0" markdown>
 
-![Diagrama de contexto con el autor de la política, el operador del grupo, el revisor de cambios, un trabajo de CI/CD y una aplicación alrededor del proceso de Kitsuform, que lee la política y llega a las API REST y GraphQL de GitLab](../../../assets/diagrams/system-context.svg)
+![Diagrama de contexto de las personas, trabajos de CI/CD y aplicaciones alrededor de Kitsuform, que lee la política y usa las API REST y GraphQL de GitLab](../../../assets/diagrams/system-context.svg){ width="712" height="406" }
 
 </div>
 

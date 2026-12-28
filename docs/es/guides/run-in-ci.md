@@ -39,23 +39,26 @@ envíe cualquier variable que reciba.
 
 ## Secretos de la política { #secrets-of-the-policy }
 
-Los secretos que la política nombra con `value_from` y `token_from` pertenecen a
-los jobs que la aplican, y solo a ellos. **Decláralos como variables protegidas.
+Los secretos que la política nombra con `value_from`, `url_from` y `token_from`
+pertenecen a los jobs que la aplican, y solo a ellos. **Decláralos como variables protegidas.
 Nunca los pongas al alcance de jobs de merge request.** El plan de una merge
-request se ejecuta sin ellos, con `--allow-missing-values`.
+request se ejecuta sin ellos, con `--allow-missing-values`, y dice cuántos valores no
+comparó. Un webhook cuya variable de `url_from` no existe no forma parte de ese
+plan: un aviso, en el log del job y en el comentario, nombra cada uno. Disponible
+desde 1.1.0.
 
 Quien pueda cambiar la política que se aplica puede hacer que cualquier variable
 del job de apply se envíe a GitLab como valor de una variable, o a cualquier
-dirección como token de un webhook. Protege la rama por defecto y revisa sus
+dirección como token de un webhook, o que se use como dirección de uno. Protege la rama por defecto y revisa sus
 cambios.
 
-## Plan en las merge requests { #plan-in-merge-requests }
+## Plan en las merge requests {#plan-in-merge-requests}
 
 El componente es
-[`templates/plan.yml`](https://github.com/hector-ae21/kitsuform/blob/v1.0.1/templates/plan.yml).
+[`templates/plan.yml`](https://github.com/hector-ae21/kitsuform/blob/v1.1.0/templates/plan.yml).
 No está en el catálogo de CI/CD, así que lo copias. Instala el paquete en un
-directorio propio, ejecuta `plan --allow-missing-values`, imprime los recuentos,
-guarda el JSON como artefacto y falla cuando el código de salida es 2 o mayor. Los
+directorio propio, ejecuta `plan --allow-missing-values`, imprime los recuentos y
+los avisos, guarda el JSON como artefacto y falla cuando el código de salida es 2 o mayor. Los
 cambios pendientes, código de salida 1, no lo hacen fallar.
 
 GitLab incluye un componente desde un proyecto de la misma instancia, así que copia
@@ -71,7 +74,7 @@ También puedes incluir el propio fichero con `include: remote`, o copiar el job
 | --- | --- | --- |
 | `stage` | `test` | Etapa del job. |
 | `config` | `kitsuform.yml` | Fichero de política. |
-| `version` | `1.0.1` | Versión del paquete. |
+| `version` | `1.1.0` | Versión del paquete. |
 | `image` | Node 24, fijada por digest | Imagen del job. |
 | `args` | ninguno | Otras opciones de `plan`, separadas por espacios. Las comillas no se interpretan. |
 
@@ -82,7 +85,7 @@ de un registro y de una autoridad certificadora (`NODE_EXTRA_CA_CERTS` y el
 
 Con `KITSUFORM_COMMENT_TOKEN` definido, una pipeline de merge request escribe un
 comentario y lo actualiza en las siguientes. Muestra primero los cambios
-destructivos, después los sensibles, el resto y lo bloqueado o fallido. Cuando no
+destructivos, después los sensibles, los avisos, el resto y lo bloqueado o fallido. Cuando no
 cabe, dice cuántas líneas faltan.
 
 ### El artefacto { #the-artifact }

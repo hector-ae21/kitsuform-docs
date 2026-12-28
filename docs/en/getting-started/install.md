@@ -9,7 +9,7 @@ You need Node.js 24 or newer and GitLab 18.0 or newer. See
 [compatibility](../releases/compatibility.md).
 
 ```console
-npm install --global @hector21/kitsuform@1.0.1
+npm install --global @hector21/kitsuform@1.1.0
 kitsuform --version
 ```
 

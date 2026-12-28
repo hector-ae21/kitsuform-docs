@@ -7,7 +7,7 @@ description: Where Kitsuform runs, what has to be on that machine and which conn
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML deployment diagram" tabindex="0" markdown>
 
-![Deployment diagram with a workstation and a CI/CD runner that install the package from the npm registry and reach one GitLab instance over HTTPS](../../../assets/diagrams/deployment-view.svg)
+![Deployment diagram with a workstation and a CI/CD runner that install the package from the npm registry and reach one GitLab instance over HTTPS](../../../assets/diagrams/deployment-view.svg){ width="860" height="446" }
 
 </div>
 

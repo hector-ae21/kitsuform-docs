@@ -2,12 +2,12 @@
 title: Releases
 description: What each Kitsuform version brings, and the security notice for 0.4.0 and 0.5.0.
 application_line: "1.x"
-validated_application_version: "1.0.1"
+validated_application_version: "1.1.0"
 ---
 
 # Releases
 
-This documentation covers every Kitsuform `1.x`, validated with `1.0.1`.
+This documentation covers every Kitsuform `1.x`, validated with `1.1.0`.
 
 !!! danger "Security: scoped group variables created by 0.4.0 and 0.5.0"
 
@@ -21,6 +21,7 @@ This documentation covers every Kitsuform `1.x`, validated with `1.0.1`.
 
 | Version | Date | What it brings |
 | --- | --- | --- |
+| `1.1.0` | 2026-12-28 | [`url_from`](../reference/webhooks.md#addresses-that-are-secrets) reads the address of a webhook from the environment, with the warning `webhooks.not-compared`. Secrets are also redacted in their URL-encoded forms, and an address that starts with `HTTP://` counts as sent over `http`. `value_from`, `url_from` and `token_from` read only variables the environment has. |
 | `1.0.1` | 2026-12-26 | The codes `run.unsupported-node` and `run.stale-build` are [documented](../reference/codes.md), `plan.schema.json` is attached to the GitHub release, and with `--format json` a run that cannot start now has `warnings`. |
 | `1.0.0` | 2026-12-26 | The first stable version. [What stays the same in `1.x`](compatibility.md#what-stays-the-same-in-1x), GitLab 18.0 or newer, the security fix above, `warnings` in the JSON output, and [breaking changes](upgrading.md). |
 
@@ -32,6 +33,6 @@ groups, members, sharing and `init` in `0.3.0`; variables, webhooks, deploy keys
 and the CI/CD component in `0.4.0`; and the GitLab Premium families in `0.5.0`.
 All of it is in `1.x`. The pages of `0.x` are in the version selector.
 
-The [changelog](https://github.com/hector-ae21/kitsuform/blob/v1.0.1/CHANGELOG.md) has every change.
+The [changelog](https://github.com/hector-ae21/kitsuform/blob/v1.1.0/CHANGELOG.md) has every change.
 
 Run `kitsuform --version` to see which one you have.

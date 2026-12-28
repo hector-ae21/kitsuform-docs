@@ -7,7 +7,7 @@ description: What Kitsuform learns of a GitLab instance, and what it blocks beca
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML activity diagram of instance detection" tabindex="0" markdown>
 
-![Activity diagram that reads the metadata of GitLab and derives the version, the edition and the plan, and decides whether paid families are blocked without trying](../../../assets/diagrams/instance-detection.svg)
+![Activity diagram that reads the GitLab metadata, derives version, edition and plan, and decides whether paid families are blocked without trying](../../../assets/diagrams/instance-detection.svg){ width="491" height="762" }
 
 </div>
 
