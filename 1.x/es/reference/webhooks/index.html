@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Claves de webhooks, tokens leídos del entorno y qué se muestra de una URL.">
+        <meta name="description" content="Claves de webhooks, direcciones y tokens leídos del entorno y qué se muestra de una URL.">
       
       
         <meta name="author" content="Hector Arrechea">
@@ -129,7 +129,7 @@
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
     </label>
     <a class="site-brand" href="../../" data-md-component="logo">
-      <span class="site-tile"><img src="../../../assets/brand/kitsuform-mark.png" alt=""></span>
+      <span class="site-tile"><img src="../../../assets/brand/kitsuform-mark.png" alt="" width="160" height="160"></span>
       <span class="site-wordmark">
         <b>Kitsuform</b>
         <small>por Hector Arrechea</small>
@@ -413,9 +413,7 @@
 <nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../../" title="Kitsuform" class="md-nav__button md-logo" aria-label="Kitsuform" data-md-component="logo">
-      
-  <img src="../../../assets/brand/kitsuform-mark.png" alt="logo">
-
+      <img src="../../../assets/brand/kitsuform-mark.png" alt="logo" width="160" height="160">
     </a>
     Kitsuform
   </label>
@@ -1130,6 +1128,8 @@
       
         
       
+        
+      
     
     
     
@@ -1548,6 +1548,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#addresses-that-are-secrets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Direcciones que son secretos
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1754,6 +1765,36 @@
     
   
     Códigos de bloqueo y error
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API de la biblioteca
   
 
     
@@ -4609,6 +4650,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#addresses-that-are-secrets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Direcciones que son secretos
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -4656,7 +4708,12 @@ sustituye la lista entera.</p>
 <tr>
 <td><code>url</code></td>
 <td>texto</td>
-<td>La dirección exacta, que identifica el webhook.</td>
+<td>La dirección exacta, que identifica el webhook. Una entrada tiene exactamente una de <code>url</code> y <code>url_from</code>.</td>
+</tr>
+<tr>
+<td><code>url_from</code></td>
+<td>texto</td>
+<td>Variable de entorno que contiene la dirección, cuando la propia dirección es un secreto. Una entrada tiene exactamente una de <code>url</code> y <code>url_from</code>. Disponible desde 1.1.0.</td>
 </tr>
 <tr>
 <td><code>events</code></td>
@@ -4686,16 +4743,17 @@ sustituye la lista entera.</p>
 </tbody>
 </table>
 <h2 id="behavior">Comportamiento<a class="headerlink" href="#behavior" title="Permanent link">&para;</a></h2>
-<p>Un webhook es el que tiene exactamente esa <code>url</code>; Kitsuform nunca cambia la URL de
-ninguno. Se rechaza una URL con usuario o contraseña. <code>events</code> enumera todos los
-eventos que lo envían; los demás se desactivan.</p>
+<p>Un webhook es el que tiene exactamente esa dirección; Kitsuform nunca cambia la
+dirección de ninguno. Una entrada tiene exactamente una de <code>url</code> y <code>url_from</code>. Se
+rechaza una URL con usuario o contraseña. <code>events</code> enumera todos los eventos que
+lo envían; los demás se desactivan.</p>
 <ul>
 <li><strong>Lo que se muestra</strong> de una URL es su origen y las partes de la ruta que son
   palabras normales en minúsculas (o <code>v1</code>, <code>v2</code>, etc.). Cualquier otra parte es
   <code>...</code>, la query es <code>?...</code> y el fragmento <code>#...</code>. Un secreto formado por palabras
   en minúsculas se mostraría: no uses uno así.</li>
-<li>La misma URL declarada dos veces, o que GitLab tiene dos veces, es
-  <code>conflict.duplicate</code>.</li>
+<li>Una dirección declarada dos veces con exactamente el mismo texto, con <code>url</code> o
+  con <code>url_from</code>, o que GitLab tiene dos veces, es <code>conflict.duplicate</code>.</li>
 <li>El token sale de <code>token_from</code>. GitLab solo dice si hay uno, así que se escribe
   al crear el webhook, cuando no tiene ninguno o con <code>--rotate-secrets</code>.
   Sobrescribir uno es <code>destructive</code>, y el primero de un webhook existente es
@@ -4703,14 +4761,48 @@ eventos que lo envían; los demás se desactivan.</p>
   token borrado a mano.</li>
 <li><code>milestones</code> necesita GitLab 18.2 en un proyecto y 18.3 en un grupo. Antes, un
   webhook que lo pida es <code>unavailable.setting</code> y no se escribe nada de él.</li>
-<li>Una dirección de webhook que sea en sí un secreto tiene que escribirse en la
-  política, así que no gestiones un webhook así con Kitsuform.</li>
+<li>Una dirección que es en sí un secreto no se escribe en la política. Consulta
+  <a href="#addresses-that-are-secrets">direcciones que son secretos</a>.</li>
 <li>Un webhook nuevo es <code>sensitive</code>, porque envía datos fuera. También lo es un cambio
   que añade eventos, cambia el filtro de ramas o lo deja enviándose por <code>http</code> o sin
   <code>ssl_verification</code>.</li>
 <li>GitLab limita la frecuencia con la que se crean webhooks. Kitsuform espera lo que
   pida GitLab, 60 segundos como máximo, y lo dice en la salida de error.</li>
 </ul>
+<h2 id="addresses-that-are-secrets">Direcciones que son secretos<a class="headerlink" href="#addresses-that-are-secrets" title="Permanent link">&para;</a></h2>
+<p><em>Disponible desde 1.1.0.</em></p>
+<p>Algunos receptores, como los webhooks de chat, llevan la credencial en la
+dirección. <code>url_from</code> nombra la variable de entorno que la contiene, allí donde se
+ejecuta Kitsuform:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">webhooks</span><span class="p">:</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">url_from</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ACME_CHAT_HOOK_URL</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="nt">events</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">pipelines</span><span class="p p-Indicator">]</span>
+</span></code></pre></div>
+<ul>
+<li>Los informes, los planes guardados, los ids y los errores muestran el nombre de
+  la variable en lugar de la dirección. Ni siquiera se muestra su origen. Un nombre
+  que no esté escrito en mayúsculas, dígitos y <code>_</code> puede ser un secreto escrito por
+  error: se muestra como <code>not shown</code>.</li>
+<li>El valor tiene que ser una dirección que <code>url</code> aceptaría. Cuando la variable
+  falta, está vacía o contiene otra cosa, la entrada es <code>missing.value</code>, también con
+  <code>state: absent</code>.</li>
+<li><strong>La dirección es lo único que identifica el webhook.</strong> Cuando cambia el valor de
+  la variable, el webhook con la dirección anterior deja de reconocerse: el plan
+  crea uno nuevo y deja el antiguo en GitLab. Para quitar el antiguo, guarda su
+  dirección en una segunda variable y decláralo con <code>state: absent</code>, o bórralo a
+  mano.</li>
+<li>Con <code>--allow-missing-values</code>, una entrada cuya variable no existe queda fuera del
+  plan. Cuenta como un valor no comparado, y un
+  <a href="../codes/#warnings">aviso</a> <code>webhooks.not-compared</code> nombra el webhook, su grupo o
+  proyecto, su estado, sus eventos y <code>ssl_verification</code>, nunca su dirección.</li>
+<li>Un cambio de un webhook cuya dirección se envía por <code>http</code> sin cifrar lo dice en
+  su nota.</li>
+<li>Un plan guardado tampoco contiene la dirección. <code>apply --plan</code> vuelve a
+  planificar con el valor que la variable tiene entonces: se crea un webhook nuevo
+  en esa dirección, y se rechaza un plan que cambiaba o quitaba un webhook que esa
+  dirección ya no identifica.</li>
+</ul>
+<p>Quien puede leer los webhooks de un grupo o proyecto en GitLab ve la dirección.</p>
 
 
 
@@ -4770,7 +4862,7 @@ eventos que lo envían; los demás se desactivan.</p>
     <div class="md-grid site-foot__in">
       <div class="site-foot__about">
         <a class="site-brand" href="../../">
-          <span class="site-tile"><img src="../../../assets/brand/kitsuform-mark.png" alt=""></span>
+          <span class="site-tile"><img src="../../../assets/brand/kitsuform-mark.png" alt="" width="160" height="160"></span>
           <span class="site-wordmark"><b>Kitsuform</b></span>
         </a>
         <p>Gobernanza declarativa de grupos y proyectos de GitLab con plan y apply</p>

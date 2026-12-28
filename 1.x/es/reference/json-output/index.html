@@ -129,7 +129,7 @@
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
     </label>
     <a class="site-brand" href="../../" data-md-component="logo">
-      <span class="site-tile"><img src="../../../assets/brand/kitsuform-mark.png" alt=""></span>
+      <span class="site-tile"><img src="../../../assets/brand/kitsuform-mark.png" alt="" width="160" height="160"></span>
       <span class="site-wordmark">
         <b>Kitsuform</b>
         <small>por Hector Arrechea</small>
@@ -413,9 +413,7 @@
 <nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../../" title="Kitsuform" class="md-nav__button md-logo" aria-label="Kitsuform" data-md-component="logo">
-      
-  <img src="../../../assets/brand/kitsuform-mark.png" alt="logo">
-
+      <img src="../../../assets/brand/kitsuform-mark.png" alt="logo" width="160" height="160">
     </a>
     Kitsuform
   </label>
@@ -1130,6 +1128,8 @@
       
         
       
+        
+      
     
     
     
@@ -1743,6 +1743,36 @@
     
   
     Códigos de bloqueo y error
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API de la biblioteca
   
 
     
@@ -4617,7 +4647,7 @@ que advertir. Las advertencias y otras notas van además a la salida de error.
 <code>init</code> no tiene <code>--format</code>.</p>
 <div class="highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="p">{</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="nt">&quot;schemaVersion&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="nt">&quot;kitsuformVersion&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;1.0.1&quot;</span><span class="p">,</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="nt">&quot;kitsuformVersion&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;1.1.0&quot;</span><span class="p">,</span>
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span><span class="nt">&quot;command&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;plan&quot;</span><span class="p">,</span>
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">  </span><span class="nt">&quot;host&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;https://gitlab.com&quot;</span><span class="p">,</span>
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">  </span><span class="nt">&quot;exitCode&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
@@ -4653,18 +4683,28 @@ que advertir. Las advertencias y otras notas van además a la salida de error.
 </span><span id="__span-0-36"><a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a><span class="p">}</span>
 </span></code></pre></div>
 <ul>
+<li><code>host</code> es <code>null</code> cuando la ejecución no contacta con ninguna instancia, como en
+  <code>config validate</code>, o se detiene antes de saber la dirección.</li>
 <li><code>result</code> depende del comando: un plan, un apply (<code>outcomes</code> en lugar de <code>changes</code>
   y <code>blocked</code>), una auditoría (<code>findings</code> en lugar de <code>changes</code> y <code>blocked</code>) o una
   validación (<code>types</code> y <code>projects</code>).</li>
 <li>Un grupo que ha fallado tiene <code>error</code>, con <code>code</code> y <code>message</code>, en lugar de
   <code>result</code>. Un fallo de toda la ejecución tiene <code>error</code> en la raíz y ningún grupo.</li>
 <li><code>kind</code> es <code>group</code> o <code>project</code>, y <code>path</code> su ruta completa.</li>
+<li>Un cambio tiene una <code>action</code>, que es <code>create</code>, <code>update</code> o <code>delete</code>, y un
+  <code>risk</code>, que es <code>normal</code>, <code>sensitive</code> o <code>destructive</code>. Algunos tienen además una
+  <code>note</code>, un texto para personas sobre lo que implica el cambio.</li>
+<li>Una diferencia bloqueada tiene el <code>id</code>, <code>group</code>, <code>kind</code>, <code>path</code> y <code>key</code> de un
+  cambio, con <code>to</code>, lo que se pedía, un <a href="../codes/"><code>code</code></a> y un <code>reason</code>.</li>
+<li>Un resultado de <code>apply</code> tiene un <code>status</code>, que es <code>applied</code>, <code>failed</code> o
+  <code>blocked</code>. Una entrada de <code>errors</code> tiene <code>kind</code>, <code>path</code>, <code>code</code> y <code>message</code>.</li>
 <li>Un cambio de un miembro, grupo compartido, label, webhook o clave de despliegue
   que existe, o de un miembro o grupo compartido nuevo, tiene <code>subjectId</code>, el id de
   ese usuario, grupo, label, webhook o clave.</li>
 <li><code>scanned</code> cuenta los proyectos comparados o comprobados, e <code>ignoredBots</code> los
   miembros bot que se dejan como están.</li>
-<li>Un proyecto omitido tiene <code>path</code> y <code>reason</code>. Un hallazgo de una auditoría tiene
+<li>Un proyecto omitido tiene <code>path</code> y <code>reason</code>, que es <code>archived</code>,
+  <code>pending-deletion</code> o <code>unmanaged</code>. Un hallazgo de una auditoría tiene
   <code>path</code>, <code>code</code>, que es la regla que incumple, y <code>message</code>.</li>
 <li><code>inspect config</code> añade <code>policy</code>, con cada clave, valor, capa y lugar.</li>
 <li><code>inspect instance</code> añade <code>instance</code>, con <code>version</code>, <code>edition</code>, <code>tier</code> y <code>token</code>.</li>
@@ -4683,15 +4723,15 @@ y grupos y las huellas de las claves de despliegue que nombra una protección.</
 </thead>
 <tbody>
 <tr>
-<td><a href="https://github.com/hector-ae21/kitsuform/blob/v1.0.1/schema/config.schema.json"><code>config.schema.json</code></a></td>
+<td><a href="https://github.com/hector-ae21/kitsuform/blob/v1.1.0/schema/config.schema.json"><code>config.schema.json</code></a></td>
 <td>El fichero de política.</td>
 </tr>
 <tr>
-<td><a href="https://github.com/hector-ae21/kitsuform/blob/v1.0.1/schema/output.schema.json"><code>output.schema.json</code></a></td>
+<td><a href="https://github.com/hector-ae21/kitsuform/blob/v1.1.0/schema/output.schema.json"><code>output.schema.json</code></a></td>
 <td>El documento JSON de una ejecución.</td>
 </tr>
 <tr>
-<td><a href="https://github.com/hector-ae21/kitsuform/blob/v1.0.1/schema/plan.schema.json"><code>plan.schema.json</code></a></td>
+<td><a href="https://github.com/hector-ae21/kitsuform/blob/v1.1.0/schema/plan.schema.json"><code>plan.schema.json</code></a></td>
 <td>Un plan guardado. Desde 0.2.0.</td>
 </tr>
 </tbody>
@@ -4756,7 +4796,7 @@ y grupos y las huellas de las claves de despliegue que nombra una protección.</
     <div class="md-grid site-foot__in">
       <div class="site-foot__about">
         <a class="site-brand" href="../../">
-          <span class="site-tile"><img src="../../../assets/brand/kitsuform-mark.png" alt=""></span>
+          <span class="site-tile"><img src="../../../assets/brand/kitsuform-mark.png" alt="" width="160" height="160"></span>
           <span class="site-wordmark"><b>Kitsuform</b></span>
         </a>
         <p>Gobernanza declarativa de grupos y proyectos de GitLab con plan y apply</p>

@@ -129,7 +129,7 @@
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
     </label>
     <a class="site-brand" href="../../" data-md-component="logo">
-      <span class="site-tile"><img src="../../../assets/brand/kitsuform-mark.png" alt=""></span>
+      <span class="site-tile"><img src="../../../assets/brand/kitsuform-mark.png" alt="" width="160" height="160"></span>
       <span class="site-wordmark">
         <b>Kitsuform</b>
         <small>por Hector Arrechea</small>
@@ -413,9 +413,7 @@
 <nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../../" title="Kitsuform" class="md-nav__button md-logo" aria-label="Kitsuform" data-md-component="logo">
-      
-  <img src="../../../assets/brand/kitsuform-mark.png" alt="logo">
-
+      <img src="../../../assets/brand/kitsuform-mark.png" alt="logo" width="160" height="160">
     </a>
     Kitsuform
   </label>
@@ -1128,6 +1126,8 @@
       
         
       
+        
+      
     
     
     
@@ -1682,6 +1682,36 @@
     
   
     Códigos de bloqueo y error
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/api/" class="md-nav__link">
+        
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API de la biblioteca
   
 
     
@@ -4680,8 +4710,8 @@
 <h2 id="what-is-protected">Qué se protege<a class="headerlink" href="#what-is-protected" title="Permanent link">&para;</a></h2>
 <ul>
 <li>El token con el que se ejecuta Kitsuform.</li>
-<li>Los secretos que nombra la política: valores de variables de CI/CD y tokens de
-  webhooks.</li>
+<li>Los secretos que nombra la política: valores de variables de CI/CD, y tokens y
+  direcciones de webhooks.</li>
 <li>La configuración de los grupos: cambios que nadie revisó y pérdidas que no se
   pueden deshacer.</li>
 </ul>
@@ -4691,8 +4721,8 @@
   secretos están en el entorno.</li>
 <li><strong>Quien escriba la política que se aplica.</strong> La política decide adónde van los
   secretos: puede nombrar cualquier variable de entorno de la ejecución, salvo las
-  dos del token, como valor de una variable o como token de un webhook de su
-  elección.</li>
+  dos del token, como valor de una variable, como token de un webhook de su
+  elección o como dirección de uno.</li>
 <li><strong>La instancia de GitLab</strong> a la que apunta la dirección. Recibe el token.</li>
 </ul>
 <p>No se confía en los nombres, descripciones y demás textos que devuelve GitLab.</p>
@@ -4707,7 +4737,7 @@
 <tbody>
 <tr>
 <td>Política</td>
-<td>Claves y valores desconocidos, un token de GitLab escrito en ella, un secreto escrito en claro, una clave privada, una URL con usuario o contraseña, una importación fuera de su directorio, un <code>value_from</code> que nombre el token.</td>
+<td>Claves y valores desconocidos, un token de GitLab escrito en ella, un secreto escrito en claro, una clave privada, una URL con usuario o contraseña, una importación fuera de su directorio, un <code>value_from</code>, <code>url_from</code> o <code>token_from</code> que nombre el token.</td>
 </tr>
 <tr>
 <td>Dirección</td>
@@ -4755,8 +4785,9 @@
   se comparan tal como están escritos.</li>
 <li>Los grupos que una regla de aprobación conserva porque la política no escribe
   <code>groups</code> se vuelven a enviar sin comprobar que sigan llegando al proyecto.</li>
-<li>Una dirección de webhook que sea en sí un secreto tiene que escribirse en la
-  política. No gestiones un webhook así con Kitsuform hasta que haya otra forma.</li>
+<li>Una dirección de webhook que es en sí un secreto solo queda fuera de la política
+  con <a href="../../reference/webhooks/#addresses-that-are-secrets"><code>url_from</code></a>. Quien pueda
+  leer los webhooks de un grupo o proyecto en GitLab ve la dirección.</li>
 <li>Un valor que cambia en el entorno entre <code>plan</code> y <code>apply</code> se escribe tal como está
   entonces.</li>
 <li>Un cambio hecho en GitLab entre la comprobación justo anterior a una escritura y
@@ -4834,7 +4865,7 @@ puede recibir cada job.</p>
     <div class="md-grid site-foot__in">
       <div class="site-foot__about">
         <a class="site-brand" href="../../">
-          <span class="site-tile"><img src="../../../assets/brand/kitsuform-mark.png" alt=""></span>
+          <span class="site-tile"><img src="../../../assets/brand/kitsuform-mark.png" alt="" width="160" height="160"></span>
           <span class="site-wordmark"><b>Kitsuform</b></span>
         </a>
         <p>Gobernanza declarativa de grupos y proyectos de GitLab con plan y apply</p>

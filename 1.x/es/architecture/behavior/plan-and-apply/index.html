@@ -129,7 +129,7 @@
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
     </label>
     <a class="site-brand" href="../../../" data-md-component="logo">
-      <span class="site-tile"><img src="../../../../assets/brand/kitsuform-mark.png" alt=""></span>
+      <span class="site-tile"><img src="../../../../assets/brand/kitsuform-mark.png" alt="" width="160" height="160"></span>
       <span class="site-wordmark">
         <b>Kitsuform</b>
         <small>por Hector Arrechea</small>
@@ -413,9 +413,7 @@
 <nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../../../" title="Kitsuform" class="md-nav__button md-logo" aria-label="Kitsuform" data-md-component="logo">
-      
-  <img src="../../../../assets/brand/kitsuform-mark.png" alt="logo">
-
+      <img src="../../../../assets/brand/kitsuform-mark.png" alt="logo" width="160" height="160">
     </a>
     Kitsuform
   </label>
@@ -1128,6 +1126,8 @@
       
         
       
+        
+      
     
     
     
@@ -1682,6 +1682,36 @@
     
   
     Códigos de bloqueo y error
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/api/" class="md-nav__link">
+        
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API de la biblioteca
   
 
     
@@ -4724,7 +4754,7 @@
 
 <h1 id="planificar-y-aplicar">Planificar y aplicar<a class="headerlink" href="#planificar-y-aplicar" title="Permanent link">&para;</a></h1>
 <div aria-label="Diagrama de secuencia UML desplazable de planificar y aplicar" class="site-diagram" role="region" tabindex="0">
-<p><img alt="Diagrama de secuencia del comando apply, que carga la política, abre una sesión, planifica con peticiones GET, pregunta y después lee, escribe y vuelve a leer cada familia" src="../../../../assets/diagrams/plan-apply-sequence.svg" /></p>
+<p><img alt="Diagrama de secuencia de apply, que carga la política, abre una sesión, planifica con GET, pregunta y después lee, escribe y vuelve a leer cada familia" height="642" src="../../../../assets/diagrams/plan-apply-sequence.svg" width="839" /></p>
 </div>
 <p><a href="../../../../assets/diagrams/sources/plan-apply-sequence.puml">Abrir el código PlantUML</a></p>
 <p><code>plan</code> es la misma secuencia hasta el punto en que se muestra el plan. <code>apply</code>
@@ -4767,7 +4797,7 @@ nunca usa el plan de un <code>plan</code> anterior, salvo que se le dé como fic
 <p>Los <a href="../../../reference/codes/">códigos</a> se enumeran con sus soluciones.</p>
 <h2 id="order-of-the-writes">Orden de las escrituras<a class="headerlink" href="#order-of-the-writes" title="Permanent link">&para;</a></h2>
 <div aria-label="Diagrama de actividad UML desplazable del orden de las escrituras" class="site-diagram" role="region" tabindex="0">
-<p><img alt="Diagrama de actividad en el que los grupos se escriben de arriba abajo, los proyectos uno tras otro por familia, y la visibilidad más restringida de los grupos al final" src="../../../../assets/diagrams/change-order.svg" /></p>
+<p><img alt="Diagrama de actividad: grupos escritos de arriba abajo, proyectos uno tras otro por familia y, al final, la visibilidad más restringida de los grupos" height="826" src="../../../../assets/diagrams/change-order.svg" width="379" /></p>
 </div>
 <p><a href="../../../../assets/diagrams/sources/change-order.puml">Abrir el código PlantUML</a></p>
 <p>Tres reglas explican el orden:</p>
@@ -4782,7 +4812,7 @@ nunca usa el plan de un <code>plan</code> anterior, salvo que se le dé como fic
 <p>Un cambio que espera a otro que no se aplicó queda <code>blocked.prerequisite</code>.</p>
 <h2 id="one-family">Una familia<a class="headerlink" href="#one-family" title="Permanent link">&para;</a></h2>
 <div aria-label="Diagrama de actividad UML desplazable de la escritura de una familia" class="site-diagram" role="region" tabindex="0">
-<p><img alt="Diagrama de actividad que comprueba los requisitos previos, lee y planifica de nuevo la familia, envía la escritura, vuelve a leer y decide el resultado" src="../../../../assets/diagrams/family-write.svg" /></p>
+<p><img alt="Diagrama de actividad que comprueba los requisitos previos, lee y planifica de nuevo la familia, envía la escritura, vuelve a leer y decide el resultado" height="800" src="../../../../assets/diagrams/family-write.svg" width="363" /></p>
 </div>
 <p><a href="../../../../assets/diagrams/sources/family-write.puml">Abrir el código PlantUML</a></p>
 <table>
@@ -4825,7 +4855,7 @@ y grupos, pasa por REST, entrada a entrada.</p>
 <p>GitLab no permite editar una etiqueta de Git protegida. La regla se sustituye bajo
 una regla temporal que bloquea las mismas etiquetas:</p>
 <div aria-label="Diagrama de secuencia UML desplazable de la sustitución de una regla de etiqueta" class="site-diagram" role="region" tabindex="0">
-<p><img alt="Diagrama de secuencia que crea una regla temporal, elimina la antigua, crea la nueva y elimina la temporal, con una relectura después de cada paso" src="../../../../assets/diagrams/tag-replacement.svg" /></p>
+<p><img alt="Diagrama de secuencia que crea una regla temporal, elimina la antigua, crea la nueva y elimina la temporal, con una relectura después de cada paso" height="429" src="../../../../assets/diagrams/tag-replacement.svg" width="383" /></p>
 </div>
 <p><a href="../../../../assets/diagrams/sources/tag-replacement.puml">Abrir el código PlantUML</a></p>
 <p>Una ejecución que se detiene a mitad deja las etiquetas bloqueadas, o la regla
@@ -4834,7 +4864,7 @@ siguiente aplicación la elimina. Consulta
 <a href="../../decisions/adr-014-replace-tag-rules-under-a-lock/">ADR-014</a>.</p>
 <h2 id="applying-a-saved-plan">Aplicar un plan guardado<a class="headerlink" href="#applying-a-saved-plan" title="Permanent link">&para;</a></h2>
 <div aria-label="Diagrama de actividad UML desplazable de las comprobaciones de un plan guardado" class="site-diagram" role="region" tabindex="0">
-<p><img alt="Diagrama de actividad que comprueba el esquema, la versión, la política, la caducidad, la instancia y el usuario, y después compara un plan nuevo" src="../../../../assets/diagrams/saved-plan-verification.svg" /></p>
+<p><img alt="Diagrama de actividad que comprueba el esquema, la versión, la política, la caducidad, la instancia y el usuario, y después compara un plan nuevo" height="1188" src="../../../../assets/diagrams/saved-plan-verification.svg" width="283" /></p>
 </div>
 <p><a href="../../../../assets/diagrams/sources/saved-plan-verification.puml">Abrir el código PlantUML</a></p>
 <p>La comparación abarca cada cambio y cada diferencia bloqueada, en una forma
@@ -4909,7 +4939,7 @@ nombre que ahora pertenece a otro.</p>
     <div class="md-grid site-foot__in">
       <div class="site-foot__about">
         <a class="site-brand" href="../../../">
-          <span class="site-tile"><img src="../../../../assets/brand/kitsuform-mark.png" alt=""></span>
+          <span class="site-tile"><img src="../../../../assets/brand/kitsuform-mark.png" alt="" width="160" height="160"></span>
           <span class="site-wordmark"><b>Kitsuform</b></span>
         </a>
         <p>Gobernanza declarativa de grupos y proyectos de GitLab con plan y apply</p>

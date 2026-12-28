@@ -129,7 +129,7 @@
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
     </label>
     <a class="site-brand" href="../../../" data-md-component="logo">
-      <span class="site-tile"><img src="../../../../assets/brand/kitsuform-mark.png" alt=""></span>
+      <span class="site-tile"><img src="../../../../assets/brand/kitsuform-mark.png" alt="" width="160" height="160"></span>
       <span class="site-wordmark">
         <b>Kitsuform</b>
         <small>por Hector Arrechea</small>
@@ -413,9 +413,7 @@
 <nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../../../" title="Kitsuform" class="md-nav__button md-logo" aria-label="Kitsuform" data-md-component="logo">
-      
-  <img src="../../../../assets/brand/kitsuform-mark.png" alt="logo">
-
+      <img src="../../../../assets/brand/kitsuform-mark.png" alt="logo" width="160" height="160">
     </a>
     Kitsuform
   </label>
@@ -1128,6 +1126,8 @@
       
         
       
+        
+      
     
     
     
@@ -1682,6 +1682,36 @@
     
   
     Códigos de bloqueo y error
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/api/" class="md-nav__link">
+        
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API de la biblioteca
   
 
     
@@ -4708,9 +4738,10 @@
 repositorio. Sin el valor, un plan no puede saber si GitLab tiene el correcto.</p>
 <h2 id="decision">Decisión<a class="headerlink" href="#decision" title="Permanent link">&para;</a></h2>
 <p>La política da el nombre de una variable de entorno, en <code>value_from</code> o
-<code>token_from</code>. El valor se lee en memoria, se compara por su resumen criptográfico y
-nunca se muestra. Las variables del propio token de Kitsuform no se pueden nombrar.
-Es posible un plan sin los valores, y dice cuántos no comparó.</p>
+<code>token_from</code>, y desde 1.1.0 en <code>url_from</code> para la dirección de un webhook. El valor
+se lee en memoria y nunca se muestra; el valor de una variable se compara por su
+resumen criptográfico. Las variables del propio token de Kitsuform no se pueden
+nombrar. Es posible un plan sin los valores, y dice cuántos no comparó.</p>
 <h2 id="consequences">Consecuencias<a class="headerlink" href="#consequences" title="Permanent link">&para;</a></h2>
 <ul>
 <li>La política la puede leer cualquiera que pueda leer los ajustes.</li>
@@ -4719,6 +4750,8 @@ Es posible un plan sin los valores, y dice cuántos no comparó.</p>
   rama tiene que estar protegida.</li>
 <li>El plan de una merge request se puede ejecutar sin ningún secreto, con menos que
   comparar.</li>
+<li>Una dirección de <code>url_from</code> es lo único que identifica su webhook, así que un
+  valor nuevo crea un webhook nuevo y deja el anterior.</li>
 </ul>
 <h2 id="evidence">Evidencia<a class="headerlink" href="#evidence" title="Permanent link">&para;</a></h2>
 <ul>
@@ -4785,7 +4818,7 @@ Es posible un plan sin los valores, y dice cuántos no comparó.</p>
     <div class="md-grid site-foot__in">
       <div class="site-foot__about">
         <a class="site-brand" href="../../../">
-          <span class="site-tile"><img src="../../../../assets/brand/kitsuform-mark.png" alt=""></span>
+          <span class="site-tile"><img src="../../../../assets/brand/kitsuform-mark.png" alt="" width="160" height="160"></span>
           <span class="site-wordmark"><b>Kitsuform</b></span>
         </a>
         <p>Gobernanza declarativa de grupos y proyectos de GitLab con plan y apply</p>

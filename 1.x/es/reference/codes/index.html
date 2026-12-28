@@ -20,7 +20,7 @@
         <link rel="prev" href="../json-output/">
       
       
-        <link rel="next" href="../../examples/">
+        <link rel="next" href="../api/">
       
       
         
@@ -129,7 +129,7 @@
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
     </label>
     <a class="site-brand" href="../../" data-md-component="logo">
-      <span class="site-tile"><img src="../../../assets/brand/kitsuform-mark.png" alt=""></span>
+      <span class="site-tile"><img src="../../../assets/brand/kitsuform-mark.png" alt="" width="160" height="160"></span>
       <span class="site-wordmark">
         <b>Kitsuform</b>
         <small>por Hector Arrechea</small>
@@ -413,9 +413,7 @@
 <nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../../" title="Kitsuform" class="md-nav__button md-logo" aria-label="Kitsuform" data-md-component="logo">
-      
-  <img src="../../../assets/brand/kitsuform-mark.png" alt="logo">
-
+      <img src="../../../assets/brand/kitsuform-mark.png" alt="logo" width="160" height="160">
     </a>
     Kitsuform
   </label>
@@ -1130,6 +1128,8 @@
       
         
       
+        
+      
     
     
     
@@ -1784,6 +1784,36 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API de la biblioteca
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -4751,7 +4781,7 @@ mensajes.</p>
 </tr>
 <tr>
 <td><code>missing.value</code></td>
-<td>La variable de entorno que contiene un valor no existe o está vacía.</td>
+<td>La variable de entorno que contiene un valor no existe o está vacía. En <code>url_from</code>, también cuando no contiene una dirección que pueda tener un webhook.</td>
 </tr>
 <tr>
 <td><code>conflict.hidden</code></td>
@@ -4842,6 +4872,10 @@ por <code>Warning [code]:</code>, y en el documento JSON a <code>warnings</code>
 <tr>
 <td><code>secret.too-short</code></td>
 <td>Un valor es demasiado corto para ocultarlo con seguridad.</td>
+</tr>
+<tr>
+<td><code>webhooks.not-compared</code></td>
+<td>Un webhook quedó fuera del plan: falta su variable de <code>url_from</code>. Desde 1.1.0.</td>
 </tr>
 <tr>
 <td><code>environment.inherited-members</code></td>
@@ -5110,9 +5144,9 @@ código de salida 4, salvo en caso de token rechazado o de fallo de GitLab. Cons
         </a>
       
       
-        <a href="../../examples/" class="md-footer__link md-footer__link--next site-pager__card site-pager__card--next">
+        <a href="../api/" class="md-footer__link md-footer__link--next site-pager__card site-pager__card--next">
           <span class="site-pager__direction">Siguiente</span>
-          <span class="site-pager__title">Catálogo de ejemplos</span>
+          <span class="site-pager__title">API de la biblioteca</span>
         </a>
       
     </nav>
@@ -5121,7 +5155,7 @@ código de salida 4, salvo en caso de token rechazado o de fallo de GitLab. Cons
     <div class="md-grid site-foot__in">
       <div class="site-foot__about">
         <a class="site-brand" href="../../">
-          <span class="site-tile"><img src="../../../assets/brand/kitsuform-mark.png" alt=""></span>
+          <span class="site-tile"><img src="../../../assets/brand/kitsuform-mark.png" alt="" width="160" height="160"></span>
           <span class="site-wordmark"><b>Kitsuform</b></span>
         </a>
         <p>Gobernanza declarativa de grupos y proyectos de GitLab con plan y apply</p>

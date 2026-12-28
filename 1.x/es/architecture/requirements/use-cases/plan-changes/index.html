@@ -129,7 +129,7 @@
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
     </label>
     <a class="site-brand" href="../../../../" data-md-component="logo">
-      <span class="site-tile"><img src="../../../../../assets/brand/kitsuform-mark.png" alt=""></span>
+      <span class="site-tile"><img src="../../../../../assets/brand/kitsuform-mark.png" alt="" width="160" height="160"></span>
       <span class="site-wordmark">
         <b>Kitsuform</b>
         <small>por Hector Arrechea</small>
@@ -413,9 +413,7 @@
 <nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../../../../" title="Kitsuform" class="md-nav__button md-logo" aria-label="Kitsuform" data-md-component="logo">
-      
-  <img src="../../../../../assets/brand/kitsuform-mark.png" alt="logo">
-
+      <img src="../../../../../assets/brand/kitsuform-mark.png" alt="logo" width="160" height="160">
     </a>
     Kitsuform
   </label>
@@ -1128,6 +1126,8 @@
       
         
       
+        
+      
     
     
     
@@ -1682,6 +1682,36 @@
     
   
     Códigos de bloqueo y error
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../reference/api/" class="md-nav__link">
+        
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API de la biblioteca
   
 
     
@@ -4836,7 +4866,7 @@
 </table>
 <h2 id="specification-diagram">Diagrama de especificación<a class="headerlink" href="#specification-diagram" title="Permanent link">&para;</a></h2>
 <div aria-label="Diagrama UML de especificación desplazable de planChanges" class="site-diagram" role="region" tabindex="0">
-<p><img alt="Diagrama de estados UML que especifica la conversación de planChanges" src="../../../../../assets/diagrams/uc-plan-changes.svg" /></p>
+<p><img alt="Diagrama de estados UML que especifica la conversación de planChanges" height="903" src="../../../../../assets/diagrams/uc-plan-changes.svg" width="649" /></p>
 </div>
 <p><a href="../../../../../assets/diagrams/sources/uc-plan-changes.puml">Abrir el código PlantUML</a></p>
 <h2 id="detailed-conversation">Conversación detallada<a class="headerlink" href="#detailed-conversation" title="Permanent link">&para;</a></h2>
@@ -4915,7 +4945,8 @@
 <p>El valor de una variable se compara en memoria y nunca se muestra. Un plan al que le
 falta una variable de entorno nombrada por la política informa <code>missing.value</code>. Con
 <code>--allow-missing-values</code> continúa sin esa comparación y dice cuántas no se
-hicieron. Eso es lo que hace el componente de CI/CD.</p>
+hicieron. Un webhook cuya variable de <code>url_from</code> falta queda fuera, con un aviso.
+Eso es lo que hace el componente de CI/CD.</p>
 <h2 id="internal-states">Estados internos<a class="headerlink" href="#internal-states" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -5054,7 +5085,7 @@ hicieron. Eso es lo que hace el componente de CI/CD.</p>
     <div class="md-grid site-foot__in">
       <div class="site-foot__about">
         <a class="site-brand" href="../../../../">
-          <span class="site-tile"><img src="../../../../../assets/brand/kitsuform-mark.png" alt=""></span>
+          <span class="site-tile"><img src="../../../../../assets/brand/kitsuform-mark.png" alt="" width="160" height="160"></span>
           <span class="site-wordmark"><b>Kitsuform</b></span>
         </a>
         <p>Gobernanza declarativa de grupos y proyectos de GitLab con plan y apply</p>

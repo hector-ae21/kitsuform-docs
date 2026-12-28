@@ -129,7 +129,7 @@
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
     </label>
     <a class="site-brand" href="../.." data-md-component="logo">
-      <span class="site-tile"><img src="../../assets/brand/kitsuform-mark.png" alt=""></span>
+      <span class="site-tile"><img src="../../assets/brand/kitsuform-mark.png" alt="" width="160" height="160"></span>
       <span class="site-wordmark">
         <b>Kitsuform</b>
         <small>by Hector Arrechea</small>
@@ -413,9 +413,7 @@
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../.." title="Kitsuform" class="md-nav__button md-logo" aria-label="Kitsuform" data-md-component="logo">
-      
-  <img src="../../assets/brand/kitsuform-mark.png" alt="logo">
-
+      <img src="../../assets/brand/kitsuform-mark.png" alt="logo" width="160" height="160">
     </a>
     Kitsuform
   </label>
@@ -1239,6 +1237,8 @@
       
         
       
+        
+      
     
     
     
@@ -1793,6 +1793,36 @@
     
   
     Blocked and error codes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/api/" class="md-nav__link">
+        
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Library API
   
 
     
@@ -4764,20 +4794,22 @@ variable it receives.</p>
   access token of the Reporter role at most.</li>
 </ul>
 <h2 id="secrets-of-the-policy">Secrets of the policy<a class="headerlink" href="#secrets-of-the-policy" title="Permanent link">&para;</a></h2>
-<p>The secrets that the policy names with <code>value_from</code> and <code>token_from</code> belong to the
-jobs that apply it, and only to them. <strong>Declare them as protected variables. Never
+<p>The secrets that the policy names with <code>value_from</code>, <code>url_from</code> and <code>token_from</code>
+belong to the jobs that apply it, and only to them. <strong>Declare them as protected variables. Never
 make them available to merge request jobs.</strong> The plan of a merge request runs
-without them, with <code>--allow-missing-values</code>.</p>
+without them, with <code>--allow-missing-values</code>, and says how many values it did not
+compare. A webhook whose <code>url_from</code> variable is absent is not part of that plan: a
+warning, in the job log and in the comment, names each one. Available since 1.1.0.</p>
 <p>Whoever can change the policy that is applied can have any variable of the apply
-job sent to GitLab as the value of a variable, or to any address as the token of a
-webhook. Protect the default branch and review its changes.</p>
+job sent to GitLab as the value of a variable, to any address as the token of a
+webhook, or used as the address of one. Protect the default branch and review its changes.</p>
 <h2 id="plan-in-merge-requests">Plan in merge requests<a class="headerlink" href="#plan-in-merge-requests" title="Permanent link">&para;</a></h2>
 <p>The component is
-<a href="https://github.com/hector-ae21/kitsuform/blob/v1.0.1/templates/plan.yml"><code>templates/plan.yml</code></a>.
+<a href="https://github.com/hector-ae21/kitsuform/blob/v1.1.0/templates/plan.yml"><code>templates/plan.yml</code></a>.
 It is not in the CI/CD catalog, so you copy it. It installs the package in a
-directory of its own, runs <code>plan --allow-missing-values</code>, prints the counts, keeps
-the JSON as an artifact and fails when the exit code is 2 or higher. Pending
-changes, exit code 1, do not fail it.</p>
+directory of its own, runs <code>plan --allow-missing-values</code>, prints the counts and the
+warnings, keeps the JSON as an artifact and fails when the exit code is 2 or higher.
+Pending changes, exit code 1, do not fail it.</p>
 <p>GitLab includes a component from a project on the same instance, so copy the
 Kitsuform repository there first. Then:</p>
 <div class="highlight"><span class="filename">.gitlab-ci.yml</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">include</span><span class="p">:</span>
@@ -4807,7 +4839,7 @@ Kitsuform repository there first. Then:</p>
 </tr>
 <tr>
 <td><code>version</code></td>
-<td><code>1.0.1</code></td>
+<td><code>1.1.0</code></td>
 <td>Version of the package.</td>
 </tr>
 <tr>
@@ -4828,7 +4860,7 @@ npm's <code>cafile</code>). See
 <a href="../private-certificate-authority/">private certificate authority</a>.</p>
 <p>With <code>KITSUFORM_COMMENT_TOKEN</code> set, a merge request pipeline writes one comment
 and updates it in later pipelines. It shows destructive changes first, then
-sensitive ones, the rest, and what is blocked or failed. When it does not fit, it
+sensitive ones, the warnings, the rest, and what is blocked or failed. When it does not fit, it
 says how many lines are missing.</p>
 <h3 id="the-artifact">The artifact<a class="headerlink" href="#the-artifact" title="Permanent link">&para;</a></h3>
 <p>The artifact holds names and settings of the groups, so only members with the
@@ -4847,7 +4879,7 @@ private groups: job logs and the comment are read by whoever reads the project.<
 </span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">if</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH &amp;&amp; $CI_PIPELINE_SOURCE == &quot;push&quot;</span>
 </span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">      </span><span class="nt">when</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">manual</span>
 </span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">  </span><span class="nt">script</span><span class="p">:</span>
-</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">npm install --global --ignore-scripts @hector21/kitsuform@1.0.1</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">npm install --global --ignore-scripts @hector21/kitsuform@1.1.0</span>
 </span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">kitsuform apply --yes</span>
 </span></code></pre></div>
 <p>Protect the environment <code>governance</code>, so that only those who may change the groups
@@ -4911,7 +4943,7 @@ can run the job, and limit the variable <code>KITSUFORM_TOKEN</code> of <code>ap
     <div class="md-grid site-foot__in">
       <div class="site-foot__about">
         <a class="site-brand" href="../..">
-          <span class="site-tile"><img src="../../assets/brand/kitsuform-mark.png" alt=""></span>
+          <span class="site-tile"><img src="../../assets/brand/kitsuform-mark.png" alt="" width="160" height="160"></span>
           <span class="site-wordmark"><b>Kitsuform</b></span>
         </a>
         <p>Declarative plan and apply governance for GitLab groups and projects</p>
@@ -4959,7 +4991,7 @@ can run the job, and limit the variable <code>KITSUFORM_TOKEN</code> of <code>ap
       </div>
     </div>
     <div class="md-grid site-foot__bar">
-      <span>Copyright &copy; 2026 Hector Arrechea · MIT licence</span>
+      <span>Copyright &copy; 2026 Hector Arrechea · MIT license</span>
       
         <a class="site-support" href="https://ko-fi.com/hectorae21" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12 21.35-1.45-1.32C5.4 15.36 2 12.27 2 8.5 2 5.41 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.08C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.41 22 8.5c0 3.77-3.4 6.86-8.55 11.53z"/></svg> Support this project</a>
       

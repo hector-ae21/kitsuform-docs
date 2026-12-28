@@ -129,7 +129,7 @@
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
     </label>
     <a class="site-brand" href="../.." data-md-component="logo">
-      <span class="site-tile"><img src="../../assets/brand/kitsuform-mark.png" alt=""></span>
+      <span class="site-tile"><img src="../../assets/brand/kitsuform-mark.png" alt="" width="160" height="160"></span>
       <span class="site-wordmark">
         <b>Kitsuform</b>
         <small>by Hector Arrechea</small>
@@ -413,9 +413,7 @@
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../.." title="Kitsuform" class="md-nav__button md-logo" aria-label="Kitsuform" data-md-component="logo">
-      
-  <img src="../../assets/brand/kitsuform-mark.png" alt="logo">
-
+      <img src="../../assets/brand/kitsuform-mark.png" alt="logo" width="160" height="160">
     </a>
     Kitsuform
   </label>
@@ -1128,6 +1126,8 @@
       
         
       
+        
+      
     
     
     
@@ -1682,6 +1682,36 @@
     
   
     Blocked and error codes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/api/" class="md-nav__link">
+        
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Library API
   
 
     
@@ -4680,7 +4710,7 @@
 <h2 id="what-is-protected">What is protected<a class="headerlink" href="#what-is-protected" title="Permanent link">&para;</a></h2>
 <ul>
 <li>The token Kitsuform runs with.</li>
-<li>The secrets the policy names: values of CI/CD variables and tokens of webhooks.</li>
+<li>The secrets the policy names: values of CI/CD variables, and tokens and addresses of webhooks.</li>
 <li>The configuration of the groups: changes nobody reviewed, and losses that cannot be undone.</li>
 </ul>
 <h2 id="who-is-trusted">Who is trusted<a class="headerlink" href="#who-is-trusted" title="Permanent link">&para;</a></h2>
@@ -4689,7 +4719,7 @@
   the environment.</li>
 <li><strong>Whoever writes the policy that is applied.</strong> The policy decides where secrets go: it can
   name any environment variable of the run, other than the two of the token, as the value of a
-  variable or as the token of a webhook of its choice.</li>
+  variable, as the token of a webhook of its choice or as the address of one.</li>
 <li><strong>The GitLab instance</strong> the address points to. It receives the token.</li>
 </ul>
 <p>Names, descriptions and other texts that GitLab returns are not trusted.</p>
@@ -4704,7 +4734,7 @@
 <tbody>
 <tr>
 <td>Policy</td>
-<td>Unknown keys and values, a GitLab token written in it, a secret written in clear, a private key, a URL with a user or a password, an import outside its directory, a <code>value_from</code> that names the token.</td>
+<td>Unknown keys and values, a GitLab token written in it, a secret written in clear, a private key, a URL with a user or a password, an import outside its directory, a <code>value_from</code>, <code>url_from</code> or <code>token_from</code> that names the token.</td>
 </tr>
 <tr>
 <td>Address</td>
@@ -4749,8 +4779,9 @@
   changes are compared as they are written.</li>
 <li>The groups an approval rule keeps because the policy leaves out <code>groups</code> are sent back without
   checking that they still reach the project.</li>
-<li>A webhook address that is itself a secret has to be written in the policy. Do not manage such
-  a webhook with Kitsuform until there is another way.</li>
+<li>A webhook address that is itself a secret is kept out of the policy only with
+  <a href="../../reference/webhooks/#addresses-that-are-secrets"><code>url_from</code></a>. Whoever can read the webhooks
+  of a group or project in GitLab sees the address.</li>
 <li>A value that changes in the environment between <code>plan</code> and <code>apply</code> is written as it is then.</li>
 <li>A change made in GitLab between the check just before a write and the write itself is
   overwritten.</li>
@@ -4824,7 +4855,7 @@
     <div class="md-grid site-foot__in">
       <div class="site-foot__about">
         <a class="site-brand" href="../..">
-          <span class="site-tile"><img src="../../assets/brand/kitsuform-mark.png" alt=""></span>
+          <span class="site-tile"><img src="../../assets/brand/kitsuform-mark.png" alt="" width="160" height="160"></span>
           <span class="site-wordmark"><b>Kitsuform</b></span>
         </a>
         <p>Declarative plan and apply governance for GitLab groups and projects</p>
@@ -4872,7 +4903,7 @@
       </div>
     </div>
     <div class="md-grid site-foot__bar">
-      <span>Copyright &copy; 2026 Hector Arrechea · MIT licence</span>
+      <span>Copyright &copy; 2026 Hector Arrechea · MIT license</span>
       
         <a class="site-support" href="https://ko-fi.com/hectorae21" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12 21.35-1.45-1.32C5.4 15.36 2 12.27 2 8.5 2 5.41 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.08C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.41 22 8.5c0 3.77-3.4 6.86-8.55 11.53z"/></svg> Support this project</a>
       

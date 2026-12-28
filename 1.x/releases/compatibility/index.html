@@ -127,7 +127,7 @@
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
     </label>
     <a class="site-brand" href="../.." data-md-component="logo">
-      <span class="site-tile"><img src="../../assets/brand/kitsuform-mark.png" alt=""></span>
+      <span class="site-tile"><img src="../../assets/brand/kitsuform-mark.png" alt="" width="160" height="160"></span>
       <span class="site-wordmark">
         <b>Kitsuform</b>
         <small>by Hector Arrechea</small>
@@ -411,9 +411,7 @@
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../.." title="Kitsuform" class="md-nav__button md-logo" aria-label="Kitsuform" data-md-component="logo">
-      
-  <img src="../../assets/brand/kitsuform-mark.png" alt="logo">
-
+      <img src="../../assets/brand/kitsuform-mark.png" alt="logo" width="160" height="160">
     </a>
     Kitsuform
   </label>
@@ -1126,6 +1124,8 @@
       
         
       
+        
+      
     
     
     
@@ -1680,6 +1680,36 @@
     
   
     Blocked and error codes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/api/" class="md-nav__link">
+        
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Library API
   
 
     
@@ -4870,10 +4900,10 @@ break it waits for the next major version.</p>
 </tr>
 <tr>
 <td>Saved plan, <code>schemaVersion: 1</code></td>
-<td>The fields of <a href="https://github.com/hector-ae21/kitsuform/blob/v1.0.1/schema/plan.schema.json"><code>plan.schema.json</code></a> stay. A saved plan of 1.0 is still read and validated, and applied only by the version that wrote it.</td>
+<td>The fields of <a href="https://github.com/hector-ae21/kitsuform/blob/v1.1.0/schema/plan.schema.json"><code>plan.schema.json</code></a> stay. A saved plan of 1.0 is still read and validated, and applied only by the version that wrote it.</td>
 </tr>
 <tr>
-<td>Library</td>
+<td><a href="../../reference/api/">Library</a></td>
 <td>What the package root exports keeps its name, its arguments and what it returns. Of a <code>Config</code>, only <code>version</code>, <code>path</code>, <code>hosts</code> and <code>sources</code> are for callers: pass the object back as it is.</td>
 </tr>
 <tr>
@@ -4886,7 +4916,7 @@ break it waits for the next major version.</p>
 </tr>
 </tbody>
 </table>
-<p>The contracts are recorded as files in <a href="https://github.com/hector-ae21/kitsuform/tree/v1.0.1/test/fixtures/contract/1.0"><code>test/fixtures/contract/1.0</code></a>,
+<p>The contracts are recorded as files in <a href="https://github.com/hector-ae21/kitsuform/tree/v1.1.0/test/fixtures/contract/1.0"><code>test/fixtures/contract/1.0</code></a>,
 and a test compares every change with them.</p>
 <h3 id="what-can-be-added">What can be added<a class="headerlink" href="#what-can-be-added" title="Permanent link">&para;</a></h3>
 <p>A minor version can add keys, commands, options, output fields, codes, component inputs,
@@ -4920,7 +4950,7 @@ it.</p>
 </ol>
 <h2 id="support-of-versions">Support of versions<a class="headerlink" href="#support-of-versions" title="Permanent link">&para;</a></h2>
 <p>The newest <code>1.x</code> gets features and fixes, from the branch <code>v1.x</code>. <code>0.x</code> gets no more fixes:
-<a href="../upgrading/">upgrade to 1.0</a>. A policy written for <code>0.5</code> keeps working. <a href="https://github.com/hector-ae21/kitsuform/blob/v1.0.1/.github/SECURITY.md">SECURITY.md</a>
+<a href="../upgrading/">upgrade to 1.0</a>. A policy written for <code>0.5</code> keeps working. <a href="https://github.com/hector-ae21/kitsuform/blob/v1.1.0/.github/SECURITY.md">SECURITY.md</a>
 says which versions are supported.</p>
 <h2 id="gitlab-premium">GitLab Premium<a class="headerlink" href="#gitlab-premium" title="Permanent link">&para;</a></h2>
 <p><a href="../../guides/approvals-and-environments/">Push rules, approvals and protected environments</a>, and users or
@@ -4995,7 +5025,7 @@ with environment scopes, hidden variables included, work there.</p>
     <div class="md-grid site-foot__in">
       <div class="site-foot__about">
         <a class="site-brand" href="../..">
-          <span class="site-tile"><img src="../../assets/brand/kitsuform-mark.png" alt=""></span>
+          <span class="site-tile"><img src="../../assets/brand/kitsuform-mark.png" alt="" width="160" height="160"></span>
           <span class="site-wordmark"><b>Kitsuform</b></span>
         </a>
         <p>Declarative plan and apply governance for GitLab groups and projects</p>
@@ -5043,7 +5073,7 @@ with environment scopes, hidden variables included, work there.</p>
       </div>
     </div>
     <div class="md-grid site-foot__bar">
-      <span>Copyright &copy; 2026 Hector Arrechea · MIT licence</span>
+      <span>Copyright &copy; 2026 Hector Arrechea · MIT license</span>
       
         <a class="site-support" href="https://ko-fi.com/hectorae21" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12 21.35-1.45-1.32C5.4 15.36 2 12.27 2 8.5 2 5.41 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.08C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.41 22 8.5c0 3.77-3.4 6.86-8.55 11.53z"/></svg> Support this project</a>
       

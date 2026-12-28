@@ -129,7 +129,7 @@
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
     </label>
     <a class="site-brand" href="../../../" data-md-component="logo">
-      <span class="site-tile"><img src="../../../../assets/brand/kitsuform-mark.png" alt=""></span>
+      <span class="site-tile"><img src="../../../../assets/brand/kitsuform-mark.png" alt="" width="160" height="160"></span>
       <span class="site-wordmark">
         <b>Kitsuform</b>
         <small>por Hector Arrechea</small>
@@ -413,9 +413,7 @@
 <nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../../../" title="Kitsuform" class="md-nav__button md-logo" aria-label="Kitsuform" data-md-component="logo">
-      
-  <img src="../../../../assets/brand/kitsuform-mark.png" alt="logo">
-
+      <img src="../../../../assets/brand/kitsuform-mark.png" alt="logo" width="160" height="160">
     </a>
     Kitsuform
   </label>
@@ -1128,6 +1126,8 @@
       
         
       
+        
+      
     
     
     
@@ -1682,6 +1682,36 @@
     
   
     Códigos de bloqueo y error
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/api/" class="md-nav__link">
+        
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API de la biblioteca
   
 
     
@@ -4683,7 +4713,7 @@
 son partes de ellos.</p>
 <h2 id="planchanges"><code>planChanges()</code><a class="headerlink" href="#planchanges" title="Permanent link">&para;</a></h2>
 <div aria-label="Diagrama de secuencia UML desplazable de la realización de planChanges" class="site-diagram" role="region" tabindex="0">
-<p><img alt="Diagrama de secuencia desde el comando plan, pasando por el constructor, el recorrido, el resolutor y los adaptadores, hasta el cliente de GitLab" src="../../../../assets/diagrams/realization-plan.svg" /></p>
+<p><img alt="Diagrama de secuencia desde el comando plan, pasando por el constructor, el recorrido, el resolutor y los adaptadores, hasta el cliente de GitLab" height="456" src="../../../../assets/diagrams/realization-plan.svg" width="932" /></p>
 </div>
 <p><a href="../../../../assets/diagrams/sources/realization-plan.puml">Abrir el código PlantUML</a></p>
 <p><code>walk.ts</code> sabe de grupos y proyectos, y nada de las familias. <code>build.ts</code> sabe de
@@ -4691,7 +4721,7 @@ familias, y nada de cómo se encontró un proyecto. <code>audit</code> usa el mi
 con otro visitante, así que ambos comandos ven los mismos proyectos.</p>
 <h2 id="applysavedplan"><code>applySavedPlan()</code><a class="headerlink" href="#applysavedplan" title="Permanent link">&para;</a></h2>
 <div aria-label="Diagrama de secuencia UML desplazable de la realización de applySavedPlan" class="site-diagram" role="region" tabindex="0">
-<p><img alt="Diagrama de secuencia en el que el comando apply lee y comprueba el plan guardado, abre una sesión, planifica de nuevo, compara, pregunta y ejecuta" src="../../../../assets/diagrams/realization-apply-saved-plan.svg" /></p>
+<p><img alt="Diagrama de secuencia en el que el comando apply lee y comprueba el plan guardado, abre una sesión, planifica de nuevo, compara, pregunta y ejecuta" height="415" src="../../../../assets/diagrams/realization-apply-saved-plan.svg" width="706" /></p>
 </div>
 <p><a href="../../../../assets/diagrams/sources/realization-apply-saved-plan.puml">Abrir el código PlantUML</a></p>
 <p>Lo que se aplica es el plan nuevo, una vez que es igual al guardado. El fichero
@@ -4700,7 +4730,7 @@ nunca es el origen de una escritura.
 llamadas a <code>saved.ts</code>.</p>
 <h2 id="initconfiguration"><code>initConfiguration()</code><a class="headerlink" href="#initconfiguration" title="Permanent link">&para;</a></h2>
 <div aria-label="Diagrama de secuencia UML desplazable de la realización de initConfiguration" class="site-diagram" role="region" tabindex="0">
-<p><img alt="Diagrama de secuencia en el que el comando init abre una sesión, lee una instantánea del grupo, carga el texto desde un fichero temporal y lo escribe" src="../../../../assets/diagrams/realization-init.svg" /></p>
+<p><img alt="Diagrama de secuencia en el que el comando init abre una sesión, lee una instantánea del grupo, carga el texto desde un fichero temporal y lo escribe" height="319" src="../../../../assets/diagrams/realization-init.svg" width="823" /></p>
 </div>
 <p><a href="../../../../assets/diagrams/sources/realization-init.puml">Abrir el código PlantUML</a></p>
 <p>El fichero temporal se elimina se cargue o no la política.</p>
@@ -4820,7 +4850,7 @@ llamadas a <code>saved.ts</code>.</p>
     <div class="md-grid site-foot__in">
       <div class="site-foot__about">
         <a class="site-brand" href="../../../">
-          <span class="site-tile"><img src="../../../../assets/brand/kitsuform-mark.png" alt=""></span>
+          <span class="site-tile"><img src="../../../../assets/brand/kitsuform-mark.png" alt="" width="160" height="160"></span>
           <span class="site-wordmark"><b>Kitsuform</b></span>
         </a>
         <p>Gobernanza declarativa de grupos y proyectos de GitLab con plan y apply</p>
