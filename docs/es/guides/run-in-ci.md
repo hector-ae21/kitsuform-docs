@@ -55,7 +55,7 @@ cambios.
 ## Plan en las merge requests {#plan-in-merge-requests}
 
 El componente es
-[`templates/plan.yml`](https://github.com/hector-ae21/kitsuform/blob/v1.1.0/templates/plan.yml).
+[`templates/plan.yml`](https://github.com/hector-ae21/kitsuform/blob/v1.1.2/templates/plan.yml).
 No está en el catálogo de CI/CD, así que lo copias. Instala el paquete en un
 directorio propio, ejecuta `plan --allow-missing-values`, imprime los recuentos y
 los avisos, guarda el JSON como artefacto y falla cuando el código de salida es 2 o mayor. Los
@@ -74,7 +74,7 @@ También puedes incluir el propio fichero con `include: remote`, o copiar el job
 | --- | --- | --- |
 | `stage` | `test` | Etapa del job. |
 | `config` | `kitsuform.yml` | Fichero de política. |
-| `version` | `1.1.0` | Versión del paquete. |
+| `version` | `1.1.2` | Versión del paquete. |
 | `image` | Node 24, fijada por digest | Imagen del job. |
 | `args` | ninguno | Otras opciones de `plan`, separadas por espacios. Las comillas no se interpretan. |
 

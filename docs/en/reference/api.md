@@ -9,7 +9,7 @@ The package `@hector21/kitsuform` is also a library. It loads a policy and plans
 It exports no function that changes GitLab.
 
 ```console
-npm install @hector21/kitsuform@1.1.0
+npm install @hector21/kitsuform@1.1.2
 ```
 
 It needs Node.js 24 or newer and is an ES module: use `import`. `require()`
@@ -125,6 +125,7 @@ It throws in these cases:
 
 | Error | When |
 | --- | --- |
+| `KitsuformError` `usage.invalid-value` | `concurrency` is not a whole number from 1 to 16. Since 1.1.1. |
 | `KitsuformError` `auth.missing`, `auth.malformed` | There is no token, or it cannot be one. |
 | `KitsuformError` `auth.inactive`, `auth.scope` | The token is revoked or inactive, or cannot read. |
 | `KitsuformError` `usage.invalid-host`, `config.host-mismatch` | The address is not accepted, or is not the one in the policy. |
@@ -206,7 +207,7 @@ interface Selectors {
 | `config` | What `loadConfig` returned. An object written by hand is not accepted. |
 | `host` | Address of the instance. Default: `KITSUFORM_HOST`, then `CI_SERVER_URL`, then `https://gitlab.com`. |
 | `token` | Access token. Default: `KITSUFORM_TOKEN`, then `GITLAB_TOKEN`. |
-| `concurrency` | Requests at once. Default 4. The command line accepts 1 to 16. The library does not check it: with a value below 1 the promise never settles. |
+| `concurrency` | Requests at once, a whole number from 1 to 16, as on the command line. Default 4. Since 1.1.1, `planGroups` refuses any other value. |
 | `env` | Used in place of `process.env` for the address, the token and the values that the policy names. |
 | `groups` | Declared groups to include. All of them when absent or empty. |
 | `project` | One project, by path below its group or full path. No group is compared. |
@@ -475,4 +476,4 @@ that Kitsuform returns, so ignore what you do not know. Of a `Config`, use only
 text of messages and notes is not covered. See
 [what stays the same in 1.x](../releases/compatibility.md#what-stays-the-same-in-1x).
 
-The entry point is [`src/index.ts`](https://github.com/hector-ae21/kitsuform/blob/v1.1.0/src/index.ts).
+The entry point is [`src/index.ts`](https://github.com/hector-ae21/kitsuform/blob/v1.1.2/src/index.ts).
