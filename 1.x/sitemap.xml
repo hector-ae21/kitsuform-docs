@@ -2,1428 +2,1428 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/architecture/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/behavior/configuration-loading/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/behavior/configuration-loading/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/architecture/behavior/configuration-loading/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/behavior/instance-detection/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/behavior/instance-detection/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/architecture/behavior/instance-detection/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/behavior/plan-and-apply/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/behavior/plan-and-apply/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/architecture/behavior/plan-and-apply/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/behavior/policy-resolution/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/behavior/policy-resolution/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/architecture/behavior/policy-resolution/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/behavior/secrets/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/behavior/secrets/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/architecture/behavior/secrets/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/behavior/state-models/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/behavior/state-models/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/architecture/behavior/state-models/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/behavior/target-selection/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/behavior/target-selection/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/architecture/behavior/target-selection/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/decisions/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/decisions/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/architecture/decisions/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/decisions/adr-001-omission-means-unmanaged/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/decisions/adr-001-omission-means-unmanaged/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/architecture/decisions/adr-001-omission-means-unmanaged/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/decisions/adr-002-no-local-state/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/decisions/adr-002-no-local-state/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/architecture/decisions/adr-002-no-local-state/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/decisions/adr-003-block-what-cannot-be-proven/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/decisions/adr-003-block-what-cannot-be-proven/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/architecture/decisions/adr-003-block-what-cannot-be-proven/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/decisions/adr-004-the-policy-never-chooses-the-host/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/decisions/adr-004-the-policy-never-chooses-the-host/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/architecture/decisions/adr-004-the-policy-never-chooses-the-host/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/decisions/adr-005-bind-a-saved-plan/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/decisions/adr-005-bind-a-saved-plan/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/architecture/decisions/adr-005-bind-a-saved-plan/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/decisions/adr-006-read-again-and-read-back/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/decisions/adr-006-read-again-and-read-back/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/architecture/decisions/adr-006-read-again-and-read-back/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/decisions/adr-007-name-secrets-by-variable/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/decisions/adr-007-name-secrets-by-variable/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/architecture/decisions/adr-007-name-secrets-by-variable/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/decisions/adr-008-one-adapter-per-family/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/decisions/adr-008-one-adapter-per-family/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/architecture/decisions/adr-008-one-adapter-per-family/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/decisions/adr-009-graphql-for-branch-rules/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/decisions/adr-009-graphql-for-branch-rules/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/architecture/decisions/adr-009-graphql-for-branch-rules/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/decisions/adr-010-removals-last-and-authorized/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/decisions/adr-010-removals-last-and-authorized/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/architecture/decisions/adr-010-removals-last-and-authorized/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/decisions/adr-011-no-rollback/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/decisions/adr-011-no-rollback/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/architecture/decisions/adr-011-no-rollback/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/decisions/adr-012-one-shape-for-the-policy/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/decisions/adr-012-one-shape-for-the-policy/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/architecture/decisions/adr-012-one-shape-for-the-policy/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/decisions/adr-013-prove-the-scope-first/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/decisions/adr-013-prove-the-scope-first/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/architecture/decisions/adr-013-prove-the-scope-first/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/decisions/adr-014-replace-tag-rules-under-a-lock/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/decisions/adr-014-replace-tag-rules-under-a-lock/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/architecture/decisions/adr-014-replace-tag-rules-under-a-lock/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/decisions/adr-015-compare-the-contract/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/decisions/adr-015-compare-the-contract/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/architecture/decisions/adr-015-compare-the-contract/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/decisions/adr-016-no-special-cases/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/decisions/adr-016-no-special-cases/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/architecture/decisions/adr-016-no-special-cases/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/delivery/release-pipeline/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/delivery/release-pipeline/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/architecture/delivery/release-pipeline/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/delivery/running-in-ci/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/delivery/running-in-ci/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/architecture/delivery/running-in-ci/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/requirements/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/requirements/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/architecture/requirements/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/requirements/actors-and-use-cases/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/requirements/actors-and-use-cases/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/architecture/requirements/actors-and-use-cases/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/requirements/glossary/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/requirements/glossary/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/architecture/requirements/glossary/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/requirements/operator-context/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/requirements/operator-context/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/architecture/requirements/operator-context/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/requirements/stakeholders/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/requirements/stakeholders/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/architecture/requirements/stakeholders/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/requirements/supplementary-specification/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/requirements/supplementary-specification/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/architecture/requirements/supplementary-specification/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/requirements/system-context/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/requirements/system-context/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/architecture/requirements/system-context/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/requirements/vision/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/requirements/vision/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/architecture/requirements/vision/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/requirements/use-cases/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/requirements/use-cases/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/architecture/requirements/use-cases/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/requirements/use-cases/apply-plan/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/requirements/use-cases/apply-plan/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/architecture/requirements/use-cases/apply-plan/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/requirements/use-cases/apply-saved-plan/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/requirements/use-cases/apply-saved-plan/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/architecture/requirements/use-cases/apply-saved-plan/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/requirements/use-cases/audit-projects/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/requirements/use-cases/audit-projects/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/architecture/requirements/use-cases/audit-projects/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/requirements/use-cases/init-configuration/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/requirements/use-cases/init-configuration/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/architecture/requirements/use-cases/init-configuration/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/requirements/use-cases/inspect-configuration/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/requirements/use-cases/inspect-configuration/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/architecture/requirements/use-cases/inspect-configuration/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/requirements/use-cases/inspect-instance/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/requirements/use-cases/inspect-instance/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/architecture/requirements/use-cases/inspect-instance/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/requirements/use-cases/plan-changes/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/requirements/use-cases/plan-changes/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/architecture/requirements/use-cases/plan-changes/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/requirements/use-cases/save-plan/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/requirements/use-cases/save-plan/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/architecture/requirements/use-cases/save-plan/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/requirements/use-cases/validate-configuration/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/requirements/use-cases/validate-configuration/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/architecture/requirements/use-cases/validate-configuration/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/software/container-view/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/software/container-view/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/architecture/software/container-view/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/software/deployment-view/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/software/deployment-view/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/architecture/software/deployment-view/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/software/domain-model/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/software/domain-model/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/architecture/software/domain-model/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/software/runtime-components/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/software/runtime-components/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/architecture/software/runtime-components/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/software/use-case-realizations/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/software/use-case-realizations/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/architecture/software/use-case-realizations/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/trust/trust-and-data-flow/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/trust/trust-and-data-flow/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/architecture/trust/trust-and-data-flow/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/verification/risks-and-limits/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/verification/risks-and-limits/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/architecture/verification/risks-and-limits/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/verification/traceability-matrix/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/architecture/verification/traceability-matrix/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/architecture/verification/traceability-matrix/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/examples/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/examples/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/examples/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/examples/approvals/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/examples/approvals/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/examples/approvals/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/examples/group-and-members/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/examples/group-and-members/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/examples/group-and-members/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/examples/minimal/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/examples/minimal/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/examples/minimal/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/examples/project-baseline/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/examples/project-baseline/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/examples/project-baseline/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/examples/protection/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/examples/protection/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/examples/protection/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/examples/secrets/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/examples/secrets/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/examples/secrets/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/examples/shared-presets/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/examples/shared-presets/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/examples/shared-presets/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/getting-started/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/getting-started/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/getting-started/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/getting-started/first-apply/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/getting-started/first-apply/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/getting-started/first-apply/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/getting-started/first-plan/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/getting-started/first-plan/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/getting-started/first-plan/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/getting-started/first-policy/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/getting-started/first-policy/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/getting-started/first-policy/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/getting-started/install/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/getting-started/install/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/getting-started/install/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/getting-started/token/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/getting-started/token/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/getting-started/token/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/guides/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/guides/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/guides/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/guides/adopt-a-group/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/guides/adopt-a-group/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/guides/adopt-a-group/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/guides/approvals-and-environments/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/guides/approvals-and-environments/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/guides/approvals-and-environments/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/guides/correct-drift/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/guides/correct-drift/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/guides/correct-drift/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/guides/groups-and-members/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/guides/groups-and-members/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/guides/groups-and-members/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/guides/private-certificate-authority/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/guides/private-certificate-authority/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/guides/private-certificate-authority/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/guides/review-a-plan/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/guides/review-a-plan/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/guides/review-a-plan/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/guides/run-in-ci/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/guides/run-in-ci/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/guides/run-in-ci/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/guides/secrets/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/guides/secrets/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/guides/secrets/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/guides/troubleshooting/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/guides/troubleshooting/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/guides/troubleshooting/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/reference/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/reference/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/reference/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/reference/apply-behavior/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/reference/apply-behavior/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/reference/apply-behavior/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/reference/approvals/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/reference/approvals/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/reference/approvals/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/reference/codes/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/reference/codes/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/reference/codes/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/reference/commands/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/reference/commands/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/reference/commands/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/reference/deploy-keys/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/reference/deploy-keys/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/reference/deploy-keys/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/reference/exit-codes/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/reference/exit-codes/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/reference/exit-codes/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/reference/group-settings/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/reference/group-settings/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/reference/group-settings/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/reference/json-output/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/reference/json-output/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/reference/json-output/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/reference/labels/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/reference/labels/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/reference/labels/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/reference/members-and-sharing/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/reference/members-and-sharing/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/reference/members-and-sharing/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/reference/policy-file/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/reference/policy-file/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/reference/policy-file/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/reference/project-settings/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/reference/project-settings/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/reference/project-settings/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/reference/protected-branches-and-tags/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/reference/protected-branches-and-tags/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/reference/protected-branches-and-tags/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/reference/protected-environments/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/reference/protected-environments/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/reference/protected-environments/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/reference/push-rules/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/reference/push-rules/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/reference/push-rules/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/reference/variables/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/reference/variables/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/reference/variables/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/reference/webhooks/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/reference/webhooks/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/reference/webhooks/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/releases/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/releases/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/releases/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/releases/compatibility/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/releases/compatibility/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/releases/compatibility/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/releases/upgrading/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/releases/upgrading/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/releases/upgrading/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/security/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/security/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/security/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/security/threat-model/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/security/threat-model/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/security/threat-model/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/security/tokens/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x/security/tokens/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.xes/security/tokens/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.x"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xarchitecture/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/behavior/configuration-loading/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/behavior/configuration-loading/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xarchitecture/behavior/configuration-loading/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/behavior/instance-detection/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/behavior/instance-detection/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xarchitecture/behavior/instance-detection/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/behavior/plan-and-apply/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/behavior/plan-and-apply/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xarchitecture/behavior/plan-and-apply/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/behavior/policy-resolution/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/behavior/policy-resolution/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xarchitecture/behavior/policy-resolution/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/behavior/secrets/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/behavior/secrets/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xarchitecture/behavior/secrets/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/behavior/state-models/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/behavior/state-models/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xarchitecture/behavior/state-models/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/behavior/target-selection/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/behavior/target-selection/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xarchitecture/behavior/target-selection/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/decisions/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/decisions/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xarchitecture/decisions/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/decisions/adr-001-omission-means-unmanaged/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/decisions/adr-001-omission-means-unmanaged/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xarchitecture/decisions/adr-001-omission-means-unmanaged/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/decisions/adr-002-no-local-state/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/decisions/adr-002-no-local-state/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xarchitecture/decisions/adr-002-no-local-state/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/decisions/adr-003-block-what-cannot-be-proven/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/decisions/adr-003-block-what-cannot-be-proven/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xarchitecture/decisions/adr-003-block-what-cannot-be-proven/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/decisions/adr-004-the-policy-never-chooses-the-host/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/decisions/adr-004-the-policy-never-chooses-the-host/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xarchitecture/decisions/adr-004-the-policy-never-chooses-the-host/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/decisions/adr-005-bind-a-saved-plan/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/decisions/adr-005-bind-a-saved-plan/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xarchitecture/decisions/adr-005-bind-a-saved-plan/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/decisions/adr-006-read-again-and-read-back/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/decisions/adr-006-read-again-and-read-back/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xarchitecture/decisions/adr-006-read-again-and-read-back/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/decisions/adr-007-name-secrets-by-variable/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/decisions/adr-007-name-secrets-by-variable/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xarchitecture/decisions/adr-007-name-secrets-by-variable/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/decisions/adr-008-one-adapter-per-family/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/decisions/adr-008-one-adapter-per-family/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xarchitecture/decisions/adr-008-one-adapter-per-family/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/decisions/adr-009-graphql-for-branch-rules/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/decisions/adr-009-graphql-for-branch-rules/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xarchitecture/decisions/adr-009-graphql-for-branch-rules/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/decisions/adr-010-removals-last-and-authorized/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/decisions/adr-010-removals-last-and-authorized/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xarchitecture/decisions/adr-010-removals-last-and-authorized/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/decisions/adr-011-no-rollback/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/decisions/adr-011-no-rollback/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xarchitecture/decisions/adr-011-no-rollback/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/decisions/adr-012-one-shape-for-the-policy/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/decisions/adr-012-one-shape-for-the-policy/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xarchitecture/decisions/adr-012-one-shape-for-the-policy/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/decisions/adr-013-prove-the-scope-first/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/decisions/adr-013-prove-the-scope-first/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xarchitecture/decisions/adr-013-prove-the-scope-first/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/decisions/adr-014-replace-tag-rules-under-a-lock/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/decisions/adr-014-replace-tag-rules-under-a-lock/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xarchitecture/decisions/adr-014-replace-tag-rules-under-a-lock/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/decisions/adr-015-compare-the-contract/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/decisions/adr-015-compare-the-contract/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xarchitecture/decisions/adr-015-compare-the-contract/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/decisions/adr-016-no-special-cases/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/decisions/adr-016-no-special-cases/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xarchitecture/decisions/adr-016-no-special-cases/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/delivery/release-pipeline/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/delivery/release-pipeline/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xarchitecture/delivery/release-pipeline/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/delivery/running-in-ci/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/delivery/running-in-ci/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xarchitecture/delivery/running-in-ci/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/requirements/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/requirements/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xarchitecture/requirements/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/requirements/actors-and-use-cases/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/requirements/actors-and-use-cases/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xarchitecture/requirements/actors-and-use-cases/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/requirements/glossary/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/requirements/glossary/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xarchitecture/requirements/glossary/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/requirements/operator-context/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/requirements/operator-context/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xarchitecture/requirements/operator-context/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/requirements/stakeholders/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/requirements/stakeholders/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xarchitecture/requirements/stakeholders/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/requirements/supplementary-specification/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/requirements/supplementary-specification/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xarchitecture/requirements/supplementary-specification/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/requirements/system-context/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/requirements/system-context/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xarchitecture/requirements/system-context/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/requirements/vision/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/requirements/vision/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xarchitecture/requirements/vision/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/requirements/use-cases/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/requirements/use-cases/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xarchitecture/requirements/use-cases/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/requirements/use-cases/apply-plan/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/requirements/use-cases/apply-plan/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xarchitecture/requirements/use-cases/apply-plan/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/requirements/use-cases/apply-saved-plan/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/requirements/use-cases/apply-saved-plan/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xarchitecture/requirements/use-cases/apply-saved-plan/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/requirements/use-cases/audit-projects/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/requirements/use-cases/audit-projects/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xarchitecture/requirements/use-cases/audit-projects/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/requirements/use-cases/init-configuration/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/requirements/use-cases/init-configuration/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xarchitecture/requirements/use-cases/init-configuration/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/requirements/use-cases/inspect-configuration/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/requirements/use-cases/inspect-configuration/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xarchitecture/requirements/use-cases/inspect-configuration/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/requirements/use-cases/inspect-instance/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/requirements/use-cases/inspect-instance/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xarchitecture/requirements/use-cases/inspect-instance/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/requirements/use-cases/plan-changes/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/requirements/use-cases/plan-changes/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xarchitecture/requirements/use-cases/plan-changes/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/requirements/use-cases/save-plan/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/requirements/use-cases/save-plan/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xarchitecture/requirements/use-cases/save-plan/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/requirements/use-cases/validate-configuration/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/requirements/use-cases/validate-configuration/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xarchitecture/requirements/use-cases/validate-configuration/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/software/container-view/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/software/container-view/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xarchitecture/software/container-view/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/software/deployment-view/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/software/deployment-view/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xarchitecture/software/deployment-view/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/software/domain-model/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/software/domain-model/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xarchitecture/software/domain-model/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/software/runtime-components/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/software/runtime-components/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xarchitecture/software/runtime-components/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/software/use-case-realizations/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/software/use-case-realizations/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xarchitecture/software/use-case-realizations/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/trust/trust-and-data-flow/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/trust/trust-and-data-flow/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xarchitecture/trust/trust-and-data-flow/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/verification/risks-and-limits/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/verification/risks-and-limits/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xarchitecture/verification/risks-and-limits/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/verification/traceability-matrix/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/architecture/verification/traceability-matrix/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xarchitecture/verification/traceability-matrix/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/examples/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/examples/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xexamples/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/examples/approvals/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/examples/approvals/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xexamples/approvals/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/examples/group-and-members/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/examples/group-and-members/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xexamples/group-and-members/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/examples/minimal/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/examples/minimal/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xexamples/minimal/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/examples/project-baseline/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/examples/project-baseline/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xexamples/project-baseline/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/examples/protection/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/examples/protection/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xexamples/protection/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/examples/secrets/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/examples/secrets/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xexamples/secrets/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/examples/shared-presets/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/examples/shared-presets/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xexamples/shared-presets/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/getting-started/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/getting-started/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xgetting-started/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/getting-started/first-apply/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/getting-started/first-apply/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xgetting-started/first-apply/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/getting-started/first-plan/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/getting-started/first-plan/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xgetting-started/first-plan/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/getting-started/first-policy/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/getting-started/first-policy/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xgetting-started/first-policy/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/getting-started/install/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/getting-started/install/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xgetting-started/install/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/getting-started/token/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/getting-started/token/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xgetting-started/token/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/guides/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/guides/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xguides/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/guides/adopt-a-group/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/guides/adopt-a-group/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xguides/adopt-a-group/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/guides/approvals-and-environments/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/guides/approvals-and-environments/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xguides/approvals-and-environments/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/guides/correct-drift/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/guides/correct-drift/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xguides/correct-drift/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/guides/groups-and-members/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/guides/groups-and-members/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xguides/groups-and-members/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/guides/private-certificate-authority/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/guides/private-certificate-authority/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xguides/private-certificate-authority/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/guides/review-a-plan/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/guides/review-a-plan/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xguides/review-a-plan/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/guides/run-in-ci/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/guides/run-in-ci/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xguides/run-in-ci/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/guides/secrets/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/guides/secrets/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xguides/secrets/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/guides/troubleshooting/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/guides/troubleshooting/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xguides/troubleshooting/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/reference/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/reference/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xreference/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/reference/apply-behavior/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/reference/apply-behavior/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xreference/apply-behavior/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/reference/approvals/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/reference/approvals/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xreference/approvals/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/reference/codes/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/reference/codes/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xreference/codes/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/reference/commands/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/reference/commands/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xreference/commands/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/reference/deploy-keys/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/reference/deploy-keys/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xreference/deploy-keys/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/reference/exit-codes/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/reference/exit-codes/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xreference/exit-codes/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/reference/group-settings/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/reference/group-settings/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xreference/group-settings/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/reference/json-output/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/reference/json-output/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xreference/json-output/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/reference/labels/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/reference/labels/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xreference/labels/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/reference/members-and-sharing/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/reference/members-and-sharing/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xreference/members-and-sharing/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/reference/policy-file/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/reference/policy-file/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xreference/policy-file/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/reference/project-settings/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/reference/project-settings/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xreference/project-settings/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/reference/protected-branches-and-tags/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/reference/protected-branches-and-tags/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xreference/protected-branches-and-tags/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/reference/protected-environments/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/reference/protected-environments/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xreference/protected-environments/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/reference/push-rules/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/reference/push-rules/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xreference/push-rules/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/reference/variables/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/reference/variables/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xreference/variables/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/reference/webhooks/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/reference/webhooks/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xreference/webhooks/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/releases/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/releases/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xreleases/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/releases/compatibility/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/releases/compatibility/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xreleases/compatibility/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/releases/upgrading/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/releases/upgrading/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xreleases/upgrading/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/security/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/security/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xsecurity/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/security/threat-model/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/security/threat-model/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xsecurity/threat-model/"/>
     </url>
     <url>
         <loc>https://hector-ae21.github.io/kitsuform-docs/1.x/es/security/tokens/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/security/tokens/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://hector-ae21.github.io/kitsuform-docs/1.xsecurity/tokens/"/>
