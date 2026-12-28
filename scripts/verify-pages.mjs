@@ -1,5 +1,6 @@
 import { setTimeout as delay } from 'node:timers/promises';
 import { pathToFileURL } from 'node:url';
+import { verifyErrorPage } from './error-page.mjs';
 
 /**
  * Verifies the public site after a deployment, waiting for it to appear.
@@ -38,6 +39,7 @@ export async function verifyPages({ baseUrl, version, title, request = fetch, at
   await contains('', 'latest/');
   const published = JSON.parse(await read('versions.json')).find((entry) => entry.version === version);
   if (published?.title !== title) throw new Error(`versions.json does not title ${version} as ${title}`);
+  await verifyErrorPage({ baseUrl, request, attempts });
 }
 
 async function main() {
