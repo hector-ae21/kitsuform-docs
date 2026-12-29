@@ -211,6 +211,33 @@ function unevenSiblings(page) {
 }
 
 /**
+ * Finds the active rows of the navigation tree that hold a link and a toggle and
+ * whose highlight does not cover both as one.
+ *
+ * @param {import('playwright').Page} page
+ * @returns {Promise<string[]>}
+ */
+function splitHighlights(page) {
+  return page.evaluate(() => {
+    const rows = [...document.querySelectorAll('.md-nav--primary .md-nav__container')]
+      .filter((row) => row.querySelector(':scope > a.md-nav__link--active') && row.checkVisibility());
+    if (!rows.length) return ['no section row is active'];
+    return rows.flatMap((row) => {
+      const painted = (element) => getComputedStyle(element).backgroundColor !== 'rgba(0, 0, 0, 0)';
+      const outer = row.getBoundingClientRect();
+      const arrow = row.querySelector(':scope > label .md-nav__icon')?.getBoundingClientRect();
+      const problems = [];
+      if (!painted(row)) problems.push('has no highlight');
+      if (arrow && (arrow.left < outer.left || arrow.right > outer.right
+        || arrow.top < outer.top || arrow.bottom > outer.bottom)) problems.push('leaves its arrow outside');
+      if ([...row.querySelectorAll(':scope > .md-nav__link')].some(painted)) problems.push('highlights a part on its own');
+      const name = row.querySelector('.md-ellipsis')?.textContent.trim() ?? '';
+      return problems.map((problem) => `the active row ${name} ${problem}`);
+    });
+  });
+}
+
+/**
  * Checks the two ways through the documentation on a desktop page that has a
  * navigation tree: the tree shows every top-level section with only the current
  * one open, the current page in view and sibling entries aligned, and the docs menu opens inside the
@@ -381,7 +408,8 @@ async function phonePageFailures(phone, origin, path, translated) {
  * tabs and no home page has a sidebar. On the deepest page of each language the
  * navigation tree and the docs menu are checked, and the version menu is checked
  * on the home page. On a phone, the search of every home page closes from a
- * button that shows a back arrow. A site with a Spanish edition
+ * button that shows a back arrow. The highlight of an active section covers its
+ * link and its toggle. A site with a Spanish edition
  * also names both languages on every page, searches only the language of the
  * page and says nothing in English in the search dialog of another language.
  *
@@ -414,6 +442,14 @@ export async function auditLayout(site) {
       const drawer = await browser.newPage({ viewport: { width: 390, height: 844 }, locale: LOCALE });
       await drawer.goto(`${server.origin}${deepest}`, { waitUntil: 'networkidle' });
       failures.push(...(await unevenSiblings(drawer)).map((list) => `${deepest}: uneven drawer entries: ${list}`));
+      const [section] = pages
+        .filter((path) => path !== home && path.startsWith('/es/') === (home === '/es/'))
+        .filter((path) => pages.some((other) => other !== path && other.startsWith(path)))
+        .sort((one, other) => other.split('/').length - one.split('/').length);
+      for (const page of section ? [reader, drawer] : []) {
+        await page.goto(`${server.origin}${section}`, { waitUntil: 'networkidle' });
+        failures.push(...(await splitHighlights(page)).map((problem) => `${section}: ${problem}`));
+      }
       await drawer.close();
     }
     const touch = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, locale: LOCALE });
