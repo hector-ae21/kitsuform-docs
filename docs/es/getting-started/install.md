@@ -13,7 +13,7 @@ Necesitas GitLab 18.0 o posterior. Consulta la
     Necesitas Node.js 24 o posterior.
 
     ```console
-    npm install --global @hector21/kitsuform@1.2.1
+    npm install --global @hector21/kitsuform@1.2.2
     kitsuform --version
     ```
 
@@ -66,7 +66,7 @@ Necesitas GitLab 18.0 o posterior. Consulta la
 
         ```console
         sha256sum --check --ignore-missing SHA256SUMS
-        tar -xzf kitsuform-1.2.1-linux-x64.tar.gz
+        tar -xzf kitsuform-1.2.2-linux-x64.tar.gz
         ./kitsuform --version
         ```
 
@@ -74,14 +74,14 @@ Necesitas GitLab 18.0 o posterior. Consulta la
 
         ```console
         shasum -a 256 --check --ignore-missing SHA256SUMS
-        tar -xzf kitsuform-1.2.1-macos-arm64.tar.gz
+        tar -xzf kitsuform-1.2.2-macos-arm64.tar.gz
         ./kitsuform --version
         ```
 
     === "Windows"
 
         ```powershell
-        $file = 'kitsuform-1.2.1-windows-x64.zip'
+        $file = 'kitsuform-1.2.2-windows-x64.zip'
         $expected = (Select-String -Path SHA256SUMS -SimpleMatch $file).Line.Split(' ')[0]
         (Get-FileHash $file -Algorithm SHA256).Hash -eq $expected
         Expand-Archive $file -DestinationPath kitsuform
@@ -105,14 +105,14 @@ Necesitas GitLab 18.0 o posterior. Consulta la
     Hub. Ejecútala en la carpeta de tu política:
 
     ```console
-    docker run --rm -v "$PWD:/work" -e KITSUFORM_TOKEN ghcr.io/hector-ae21/kitsuform:1.2.1 plan
+    docker run --rm -v "$PWD:/work" -e KITSUFORM_TOKEN ghcr.io/hector-ae21/kitsuform:1.2.2 plan
     ```
 
     La imagen se ejecuta como el usuario 1000. Para que `init --out` o `plan --out`
     puedan escribir un fichero en tu carpeta en Linux, añade `--user`:
 
     ```console
-    docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/work" -e KITSUFORM_TOKEN ghcr.io/hector-ae21/kitsuform:1.2.1 plan --out plan.json
+    docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/work" -e KITSUFORM_TOKEN ghcr.io/hector-ae21/kitsuform:1.2.2 plan --out plan.json
     ```
 
     En GitLab CI/CD el job necesita un punto de entrada vacío. Consulta

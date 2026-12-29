@@ -53,14 +53,22 @@ webhook, or used as the address of one. Protect the default branch and review it
 ## Plan in merge requests
 
 The component is
-[`templates/plan.yml`](https://github.com/hector-ae21/kitsuform/blob/v1.2.1/templates/plan.yml).
-It is not in the CI/CD catalog, so you copy it. It installs the package in a
-directory of its own, runs `plan --allow-missing-values`, prints the counts and the
-warnings, keeps the JSON as an artifact and fails when the exit code is 2 or higher.
-Pending changes, exit code 1, do not fail it.
+[`templates/plan.yml`](https://github.com/hector-ae21/kitsuform/blob/v1.2.2/templates/plan.yml).
+It installs the package in a directory of its own, runs
+`plan --allow-missing-values`, prints the counts and the warnings, keeps the JSON as
+an artifact and fails when the exit code is 2 or higher. Pending changes, exit code 1,
+do not fail it.
 
-GitLab includes a component from a project on the same instance, so copy the
-Kitsuform repository there first. Then:
+On GitLab.com, include it from the
+[CI/CD catalog](https://gitlab.com/explore/catalog/hectorlazaroarrechea/kitsuform):
+
+```yaml title=".gitlab-ci.yml"
+--8<-- "docs/en/examples/files/ci/plan-catalog.gitlab-ci.yml"
+```
+
+The catalog of GitLab.com works only there. GitLab includes a component from a
+project on the same instance, so on another instance copy the Kitsuform repository
+there first. Then:
 
 ```yaml title=".gitlab-ci.yml"
 --8<-- "docs/en/examples/files/ci/plan-include.gitlab-ci.yml"
@@ -72,7 +80,7 @@ You can also include the file itself with `include: remote`, or copy the job.
 | --- | --- | --- |
 | `stage` | `test` | Stage of the job. |
 | `config` | `kitsuform.yml` | Policy file. |
-| `version` | `1.2.1` | Version of the package. |
+| `version` | `1.2.2` | Version of the package. |
 | `image` | Node 24, pinned by digest | Image of the job. |
 | `args` | none | Further options of `plan`, separated by spaces. Quotes are not read. |
 
@@ -114,7 +122,7 @@ nothing. Clear the entry point of the image so that the job can run its script:
 ```yaml title=".gitlab-ci.yml"
 kitsuform-apply:
   image:
-    name: ghcr.io/hector-ae21/kitsuform:1.2.1
+    name: ghcr.io/hector-ae21/kitsuform:1.2.2
     entrypoint: [""]
   environment: governance
   resource_group: governance

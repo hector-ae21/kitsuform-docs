@@ -55,14 +55,22 @@ cambios.
 ## Plan en las merge requests {#plan-in-merge-requests}
 
 El componente es
-[`templates/plan.yml`](https://github.com/hector-ae21/kitsuform/blob/v1.2.1/templates/plan.yml).
-No está en el catálogo de CI/CD, así que lo copias. Instala el paquete en un
-directorio propio, ejecuta `plan --allow-missing-values`, imprime los recuentos y
-los avisos, guarda el JSON como artefacto y falla cuando el código de salida es 2 o mayor. Los
-cambios pendientes, código de salida 1, no lo hacen fallar.
+[`templates/plan.yml`](https://github.com/hector-ae21/kitsuform/blob/v1.2.2/templates/plan.yml).
+Instala el paquete en un directorio propio, ejecuta `plan --allow-missing-values`,
+imprime los recuentos y los avisos, guarda el JSON como artefacto y falla cuando el
+código de salida es 2 o mayor. Los cambios pendientes, código de salida 1, no lo hacen
+fallar.
 
-GitLab incluye un componente desde un proyecto de la misma instancia, así que copia
-primero allí el repositorio de Kitsuform. Después:
+En GitLab.com, inclúyelo desde el
+[catálogo de CI/CD](https://gitlab.com/explore/catalog/hectorlazaroarrechea/kitsuform):
+
+```yaml title=".gitlab-ci.yml"
+--8<-- "docs/en/examples/files/ci/plan-catalog.gitlab-ci.yml"
+```
+
+El catálogo de GitLab.com solo sirve allí. GitLab incluye un componente desde un
+proyecto de la misma instancia, así que en otra instancia copia primero allí el
+repositorio de Kitsuform. Después:
 
 ```yaml title=".gitlab-ci.yml"
 --8<-- "docs/en/examples/files/ci/plan-include.gitlab-ci.yml"
@@ -74,7 +82,7 @@ También puedes incluir el propio fichero con `include: remote`, o copiar el job
 | --- | --- | --- |
 | `stage` | `test` | Etapa del job. |
 | `config` | `kitsuform.yml` | Fichero de política. |
-| `version` | `1.2.1` | Versión del paquete. |
+| `version` | `1.2.2` | Versión del paquete. |
 | `image` | Node 24, fijada por digest | Imagen del job. |
 | `args` | ninguno | Otras opciones de `plan`, separadas por espacios. Las comillas no se interpretan. |
 
@@ -118,7 +126,7 @@ ejecutar su script:
 ```yaml title=".gitlab-ci.yml"
 kitsuform-apply:
   image:
-    name: ghcr.io/hector-ae21/kitsuform:1.2.1
+    name: ghcr.io/hector-ae21/kitsuform:1.2.2
     entrypoint: [""]
   environment: governance
   resource_group: governance
