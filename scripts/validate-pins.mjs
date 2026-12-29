@@ -9,6 +9,7 @@ const PINS = [
   { name: 'install command', pattern: /@hector21\/kitsuform@(\d+\.\d+\.\d+)/gu },
   { name: 'source link', pattern: /hector-ae21\/kitsuform\/blob\/v(\d+\.\d+\.\d+)\//gu },
   { name: 'report version', pattern: /"kitsuformVersion": "(\d+\.\d+\.\d+)"/gu },
+  { name: 'catalog component', pattern: /kitsuform\/plan@(\d+\.\d+\.\d+)/gu },
   { name: 'component input', pattern: /\| `version` \| `(\d+\.\d+\.\d+)` \|/gu },
   { name: 'image tag', pattern: /(?:ghcr\.io\/hector-ae21|hectorarrechea)\/kitsuform:(\d+\.\d+\.\d+)/gu },
   { name: 'archive name', pattern: /kitsuform-(\d+\.\d+\.\d+)-(?:linux|macos|windows)-/gu },

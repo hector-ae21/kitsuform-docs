@@ -5,5 +5,5 @@ kitsuform-enforce:
   rules:
     - if: $CI_PIPELINE_SOURCE == "schedule"
   script:
-    - npm install --global --ignore-scripts @hector21/kitsuform@1.2.1
+    - npm install --global --ignore-scripts @hector21/kitsuform@1.2.2
     - kitsuform apply --yes

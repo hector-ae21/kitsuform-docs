@@ -59,12 +59,12 @@ Un cambio que lo rompiera espera a la siguiente versión mayor.
 | Códigos de salida | Del `0` al `5` conservan su significado, y cada situación conserva su código. |
 | [Códigos de diagnóstico](../reference/codes.md), como `config.invalid` | Un código no se elimina ni se reutiliza para otra cosa. |
 | Salida JSON, `schemaVersion: 1` | Un campo conserva su nombre, tipo y significado, y una lista de valores permanece cerrada, salvo `code`. |
-| Plan guardado, `schemaVersion: 1` | Se mantienen los campos de [`plan.schema.json`](https://github.com/hector-ae21/kitsuform/blob/v1.2.1/schema/plan.schema.json). Un plan guardado de 1.0 se sigue leyendo y validando, y solo lo aplica la versión que lo escribió. |
+| Plan guardado, `schemaVersion: 1` | Se mantienen los campos de [`plan.schema.json`](https://github.com/hector-ae21/kitsuform/blob/v1.2.2/schema/plan.schema.json). Un plan guardado de 1.0 se sigue leyendo y validando, y solo lo aplica la versión que lo escribió. |
 | [Biblioteca](../reference/api.md) | Lo que exporta la raíz del paquete conserva su nombre, sus argumentos y lo que devuelve. De un `Config`, solo `version`, `path`, `hosts` y `sources` son para quien llama: devuelve el objeto tal cual. |
 | Componente de CI/CD | Sus entradas se mantienen, y una nueva es opcional. Se mantienen los valores por defecto de `stage`, `config` y `args`. |
 | Token | `read_api` basta para leer y `apply` necesita `api`. |
 
-Los contratos están registrados como ficheros en [`test/fixtures/contract/1.0`](https://github.com/hector-ae21/kitsuform/tree/v1.2.1/test/fixtures/contract/1.0),
+Los contratos están registrados como ficheros en [`test/fixtures/contract/1.0`](https://github.com/hector-ae21/kitsuform/tree/v1.2.2/test/fixtures/contract/1.0),
 y un test compara cada cambio con ellos.
 
 ### Qué se puede añadir { #what-can-be-added }
@@ -107,7 +107,7 @@ Pueden llegar tres cambios más sin una versión mayor:
 
 La `1.x` más reciente recibe funciones y correcciones, desde la rama `v1.x`. `0.x`
 ya no recibe correcciones: [actualiza a 1.0](upgrading.md). Una política escrita
-para `0.5` sigue funcionando. [SECURITY.md](https://github.com/hector-ae21/kitsuform/blob/v1.2.1/.github/SECURITY.md)
+para `0.5` sigue funcionando. [SECURITY.md](https://github.com/hector-ae21/kitsuform/blob/v1.2.2/.github/SECURITY.md)
 dice qué versiones están admitidas.
 
 ## GitLab Premium { #gitlab-premium }
@@ -120,8 +120,8 @@ Premium.
 
 El [componente de CI/CD](../guides/run-in-ci.md) y el
 [apply programado](../guides/correct-drift.md) se ejecutaron en pipelines reales en
-un GitLab 19.7 local, con Kitsuform 0.4.0. El componente no está en el catálogo de
-CI/CD.
+un GitLab 19.7 local, con Kitsuform 0.4.0. En GitLab.com, el componente está en el
+[catálogo de CI/CD](https://gitlab.com/explore/catalog/hectorlazaroarrechea/kitsuform).
 
 ## El rol del token { #the-role-of-the-token }
 

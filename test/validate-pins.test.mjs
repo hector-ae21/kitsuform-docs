@@ -20,6 +20,7 @@ test('rejects every kind of stale reference', () => {
     'ghcr.io/hector-ae21/kitsuform:0.3.0',
     'hectorarrechea/kitsuform:0.3.0',
     'kitsuform-0.3.0-linux-x64.tar.gz',
+    'gitlab.com/hectorlazaroarrechea/kitsuform/plan@0.3.0',
   ]) {
     const pages = new Map([['a.md', reference]]);
     assert.throws(() => validatePins({ pinned: '0.4.0', pages }), /names 0\.3\.0, not 0\.4\.0/u);
