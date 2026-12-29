@@ -1,4 +1,6 @@
 
+
+
 <!doctype html>
 <html lang="es" class="no-js">
   <head>
@@ -14,7 +16,9 @@
         <meta name="author" content="Hector Arrechea">
       
       
-        <link rel="canonical" href="https://hector-ae21.github.io/kitsuform-docs/1.x/es/reference/json-output/">
+        <link rel="canonical" href="https://hector-ae21.github.io/kitsuform-docs/es/reference/json-output/">
+      
+      
       
       
         <link rel="prev" href="../apply-behavior/">
@@ -24,15 +28,17 @@
       
       
         
-          <link rel="alternate " href="../../../reference/json-output/" hreflang="en">
-        
-          <link rel="alternate " href="./" hreflang="es">
-        
       
       
       <link rel="icon" href="../../../assets/brand/kitsuform-favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+      <meta name="generator" content="zensical-0.1.8">
     
+  
+  
+    <link rel="alternate " href="../../../reference/json-output/" hreflang="en">
+  
+    <link rel="alternate " href="./" hreflang="es">
+  
 
     
       
@@ -40,10 +46,16 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      <link rel="stylesheet" href="../../../assets/stylesheets/classic/main.87aac699.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/classic/palette.813d4b3f.min.css">
+      
       
       
 
@@ -64,7 +76,7 @@
     
       <link rel="stylesheet" href="../../../assets/stylesheets/home.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
@@ -88,14 +100,11 @@
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
-    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
     <div data-md-component="skip">
-      
-        
-        <a href="#salida-json-y-esquemas" class="md-skip">
-          Saltar a contenido
-        </a>
-      
+      <a href="#__skip" class="md-skip">
+        Saltar a contenido
+      </a>
     </div>
     <div data-md-component="announce">
       
@@ -123,9 +132,10 @@
 
 
 
+
 <header class="md-header md-header--shadow" data-md-component="header" data-enlarge-hint="Toca para ampliar" data-enlarge-name="Toca para ampliar el diagrama a tamaño completo">
   <nav class="md-header__inner md-grid site-head" aria-label="Cabecera">
-    <label class="md-header__button md-icon site-iconbtn site-drawer" for="__drawer">
+    <label class="md-header__button md-icon site-iconbtn site-drawer" for="__drawer" aria-label="Navegación">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
     </label>
     <a class="site-brand" href="../../" data-md-component="logo">
@@ -287,48 +297,15 @@
     </details>
     <div class="site-head__search">
       
-        <label class="md-header__button md-icon site-iconbtn site-search-open" for="__search">
+        <label class="md-header__button md-icon site-iconbtn site-search-open" for="__search" aria-label="Buscar">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
         </label>
-        <div class="md-search" data-md-component="search" role="dialog" aria-label="Buscar">
-  <label class="md-search__overlay" for="__search"></label>
-  <div class="md-search__inner" role="search">
-    <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
-      <kbd class="site-kbd" aria-hidden="true">Ctrl K</kbd>
-      <label class="md-search__icon md-icon" for="__search">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
-      </label>
-      <nav class="md-search__options" aria-label="Buscar">
-        
-          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Compartir" aria-label="Compartir" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
-            
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
-          </a>
-        
-        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
-          
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-        </button>
-      </nav>
-      
-        <div class="md-search__suggest" data-md-component="search-suggest"></div>
-      
-    </form>
-    <div class="md-search__output">
-      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
-        <div class="md-search-result" data-md-component="search-result">
-          <div class="md-search-result__meta">
-            Inicializando búsqueda
-          </div>
-          <ol class="md-search-result__list" role="none"></ol>
-        </div>
-      </div>
-    </div>
-  </div>
+        <div class="md-search" data-md-component="search">
+  <button type="button" class="md-search__button" aria-haspopup="dialog">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+    <span>Búsqueda</span>
+    <kbd class="site-kbd" aria-hidden="true">Ctrl K</kbd>
+  </button>
 </div>
       
     </div>
@@ -382,10 +359,10 @@
         </a>
       
       <a class="site-iconbtn site-wide" href="https://www.npmjs.com/package/@hector21/kitsuform" aria-label="Paquete npm" title="Paquete npm">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M288 288h-32v-64h32zm288-128v192H288v32H160v-32H0V160zm-416 32H32v128h64v-96h32v96h32zm160 0H192v160h64v-32h64zm224 0H352v128h64v-96h32v96h32v-96h32v96h32z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M288 288h-32v-64h32zm288-128v192H288v32H160v-32H0V160zm-416 32H32v128h64v-96h32v96h32zm160 0H192v160h64v-32h64zm224 0H352v128h64v-96h32v96h32v-96h32v96h32z"/></svg>
       </a>
       <a class="site-iconbtn site-wide" href="https://github.com/hector-ae21/kitsuform" aria-label="GitHub" title="GitHub">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
       </a>
     </div>
   </nav>
@@ -422,7 +399,7 @@
       <a href="https://github.com/hector-ae21/kitsuform-docs" title="Ir al repositorio" class="md-source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
   </div>
   <div class="md-source__repository">
     hector-ae21/kitsuform-docs
@@ -434,7 +411,6 @@
     
       
       
-  
   
   
   
@@ -467,7 +443,6 @@
     
       
       
-  
   
   
   
@@ -555,7 +530,6 @@
   
   
   
-  
     <li class="md-nav__item">
       <a href="../../getting-started/install/" class="md-nav__link">
         
@@ -581,7 +555,6 @@
             
               
                 
-  
   
   
   
@@ -615,7 +588,6 @@
   
   
   
-  
     <li class="md-nav__item">
       <a href="../../getting-started/first-policy/" class="md-nav__link">
         
@@ -645,7 +617,6 @@
   
   
   
-  
     <li class="md-nav__item">
       <a href="../../getting-started/first-plan/" class="md-nav__link">
         
@@ -671,7 +642,6 @@
             
               
                 
-  
   
   
   
@@ -708,7 +678,6 @@
     
       
       
-  
   
   
   
@@ -804,7 +773,6 @@
   
   
   
-  
     <li class="md-nav__item">
       <a href="../../guides/review-a-plan/" class="md-nav__link">
         
@@ -830,7 +798,6 @@
             
               
                 
-  
   
   
   
@@ -864,7 +831,6 @@
   
   
   
-  
     <li class="md-nav__item">
       <a href="../../guides/groups-and-members/" class="md-nav__link">
         
@@ -890,7 +856,6 @@
             
               
                 
-  
   
   
   
@@ -924,7 +889,6 @@
   
   
   
-  
     <li class="md-nav__item">
       <a href="../../guides/approvals-and-environments/" class="md-nav__link">
         
@@ -950,7 +914,6 @@
             
               
                 
-  
   
   
   
@@ -984,7 +947,6 @@
   
   
   
-  
     <li class="md-nav__item">
       <a href="../../guides/correct-drift/" class="md-nav__link">
         
@@ -1014,7 +976,6 @@
   
   
   
-  
     <li class="md-nav__item">
       <a href="../../guides/private-certificate-authority/" class="md-nav__link">
         
@@ -1040,7 +1001,6 @@
             
               
                 
-  
   
   
   
@@ -1080,7 +1040,6 @@
   
   
     
-  
   
   
   
@@ -1193,7 +1152,6 @@
   
   
   
-  
     <li class="md-nav__item">
       <a href="../commands/" class="md-nav__link">
         
@@ -1219,7 +1177,6 @@
             
               
                 
-  
   
   
   
@@ -1253,7 +1210,6 @@
   
   
   
-  
     <li class="md-nav__item">
       <a href="../policy-file/" class="md-nav__link">
         
@@ -1279,7 +1235,6 @@
             
               
                 
-  
   
   
   
@@ -1313,7 +1268,6 @@
   
   
   
-  
     <li class="md-nav__item">
       <a href="../group-settings/" class="md-nav__link">
         
@@ -1339,7 +1293,6 @@
             
               
                 
-  
   
   
   
@@ -1373,7 +1326,6 @@
   
   
   
-  
     <li class="md-nav__item">
       <a href="../labels/" class="md-nav__link">
         
@@ -1399,7 +1351,6 @@
             
               
                 
-  
   
   
   
@@ -1433,7 +1384,6 @@
   
   
   
-  
     <li class="md-nav__item">
       <a href="../variables/" class="md-nav__link">
         
@@ -1459,7 +1409,6 @@
             
               
                 
-  
   
   
   
@@ -1493,7 +1442,6 @@
   
   
   
-  
     <li class="md-nav__item">
       <a href="../deploy-keys/" class="md-nav__link">
         
@@ -1519,7 +1467,6 @@
             
               
                 
-  
   
   
   
@@ -1553,7 +1500,6 @@
   
   
   
-  
     <li class="md-nav__item">
       <a href="../approvals/" class="md-nav__link">
         
@@ -1583,7 +1529,6 @@
   
   
   
-  
     <li class="md-nav__item">
       <a href="../protected-environments/" class="md-nav__link">
         
@@ -1609,7 +1554,6 @@
             
               
                 
-  
   
   
   
@@ -1645,7 +1589,6 @@
   
   
   
-  
     <li class="md-nav__item md-nav__item--active">
       
       <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
@@ -1673,7 +1616,7 @@
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="./" class="md-nav__link md-nav__link--active">
+      <a href="././" class="md-nav__link md-nav__link--active">
         
   
   
@@ -1693,12 +1636,11 @@
       
         
 
+
+
+  
+
 <nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
-  
-  
-  
-    
-  
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
@@ -1709,9 +1651,9 @@
         <li class="md-nav__item">
   <a href="#schemas" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Esquemas
-      
+      </span>
     </span>
   </a>
   
@@ -1728,7 +1670,6 @@
             
               
                 
-  
   
   
   
@@ -1758,7 +1699,6 @@
             
               
                 
-  
   
   
   
@@ -1795,7 +1735,6 @@
     
       
       
-  
   
   
   
@@ -1887,7 +1826,6 @@
   
   
   
-  
     <li class="md-nav__item">
       <a href="../../examples/minimal/" class="md-nav__link">
         
@@ -1913,7 +1851,6 @@
             
               
                 
-  
   
   
   
@@ -1947,7 +1884,6 @@
   
   
   
-  
     <li class="md-nav__item">
       <a href="../../examples/protection/" class="md-nav__link">
         
@@ -1973,7 +1909,6 @@
             
               
                 
-  
   
   
   
@@ -2007,7 +1942,6 @@
   
   
   
-  
     <li class="md-nav__item">
       <a href="../../examples/secrets/" class="md-nav__link">
         
@@ -2037,7 +1971,6 @@
   
   
   
-  
     <li class="md-nav__item">
       <a href="../../examples/shared-presets/" class="md-nav__link">
         
@@ -2063,7 +1996,6 @@
             
               
                 
-  
   
   
   
@@ -2100,7 +2032,6 @@
     
       
       
-  
   
   
   
@@ -2188,7 +2119,6 @@
   
   
   
-  
     
     
     
@@ -2262,7 +2192,6 @@
   
   
   
-  
     
     
     
@@ -2325,7 +2254,6 @@
   
   
   
-  
     <li class="md-nav__item">
       <a href="../../architecture/requirements/vision/" class="md-nav__link">
         
@@ -2351,7 +2279,6 @@
             
               
                 
-  
   
   
   
@@ -2385,7 +2312,6 @@
   
   
   
-  
     <li class="md-nav__item">
       <a href="../../architecture/requirements/glossary/" class="md-nav__link">
         
@@ -2415,7 +2341,6 @@
   
   
   
-  
     <li class="md-nav__item">
       <a href="../../architecture/requirements/operator-context/" class="md-nav__link">
         
@@ -2441,7 +2366,6 @@
             
               
                 
-  
   
   
   
@@ -2483,7 +2407,6 @@
   
   
   
-  
     <li class="md-nav__item">
       <a href="../../architecture/requirements/actors-and-use-cases/" class="md-nav__link">
         
@@ -2509,7 +2432,6 @@
             
               
                 
-  
   
   
   
@@ -2597,7 +2519,6 @@
   
   
   
-  
     <li class="md-nav__item">
       <a href="../../architecture/requirements/use-cases/validate-configuration/" class="md-nav__link">
         
@@ -2623,7 +2544,6 @@
             
               
                 
-  
   
   
   
@@ -2657,7 +2577,6 @@
   
   
   
-  
     <li class="md-nav__item">
       <a href="../../architecture/requirements/use-cases/inspect-instance/" class="md-nav__link">
         
@@ -2683,7 +2602,6 @@
             
               
                 
-  
   
   
   
@@ -2717,7 +2635,6 @@
   
   
   
-  
     <li class="md-nav__item">
       <a href="../../architecture/requirements/use-cases/audit-projects/" class="md-nav__link">
         
@@ -2743,7 +2660,6 @@
             
               
                 
-  
   
   
   
@@ -2777,7 +2693,6 @@
   
   
   
-  
     <li class="md-nav__item">
       <a href="../../architecture/requirements/use-cases/save-plan/" class="md-nav__link">
         
@@ -2807,7 +2722,6 @@
   
   
   
-  
     <li class="md-nav__item">
       <a href="../../architecture/requirements/use-cases/apply-plan/" class="md-nav__link">
         
@@ -2833,7 +2747,6 @@
             
               
                 
-  
   
   
   
@@ -2875,7 +2788,6 @@
   
   
   
-  
     <li class="md-nav__item">
       <a href="../../architecture/requirements/supplementary-specification/" class="md-nav__link">
         
@@ -2909,7 +2821,6 @@
             
               
                 
-  
   
   
   
@@ -2976,7 +2887,6 @@
   
   
   
-  
     <li class="md-nav__item">
       <a href="../../architecture/software/container-view/" class="md-nav__link">
         
@@ -3002,7 +2912,6 @@
             
               
                 
-  
   
   
   
@@ -3036,7 +2945,6 @@
   
   
   
-  
     <li class="md-nav__item">
       <a href="../../architecture/software/domain-model/" class="md-nav__link">
         
@@ -3066,7 +2974,6 @@
   
   
   
-  
     <li class="md-nav__item">
       <a href="../../architecture/software/deployment-view/" class="md-nav__link">
         
@@ -3092,7 +2999,6 @@
             
               
                 
-  
   
   
   
@@ -3130,7 +3036,6 @@
             
               
                 
-  
   
   
   
@@ -3201,7 +3106,6 @@
   
   
   
-  
     <li class="md-nav__item">
       <a href="../../architecture/behavior/configuration-loading/" class="md-nav__link">
         
@@ -3227,7 +3131,6 @@
             
               
                 
-  
   
   
   
@@ -3261,7 +3164,6 @@
   
   
   
-  
     <li class="md-nav__item">
       <a href="../../architecture/behavior/target-selection/" class="md-nav__link">
         
@@ -3287,7 +3189,6 @@
             
               
                 
-  
   
   
   
@@ -3321,7 +3222,6 @@
   
   
   
-  
     <li class="md-nav__item">
       <a href="../../architecture/behavior/secrets/" class="md-nav__link">
         
@@ -3351,7 +3251,6 @@
   
   
   
-  
     <li class="md-nav__item">
       <a href="../../architecture/behavior/instance-detection/" class="md-nav__link">
         
@@ -3377,7 +3276,6 @@
             
               
                 
-  
   
   
   
@@ -3415,7 +3313,6 @@
             
               
                 
-  
   
   
   
@@ -3478,7 +3375,6 @@
   
   
   
-  
     <li class="md-nav__item">
       <a href="../../architecture/trust/trust-and-data-flow/" class="md-nav__link">
         
@@ -3508,7 +3404,6 @@
   
   
   
-  
     <li class="md-nav__item">
       <a href="../../architecture/delivery/running-in-ci/" class="md-nav__link">
         
@@ -3534,7 +3429,6 @@
             
               
                 
-  
   
   
   
@@ -3572,7 +3466,6 @@
             
               
                 
-  
   
   
   
@@ -3631,7 +3524,6 @@
             
               
                 
-  
   
   
   
@@ -3733,7 +3625,6 @@
   
   
   
-  
     <li class="md-nav__item">
       <a href="../../architecture/decisions/adr-001-omission-means-unmanaged/" class="md-nav__link">
         
@@ -3759,7 +3650,6 @@
             
               
                 
-  
   
   
   
@@ -3793,7 +3683,6 @@
   
   
   
-  
     <li class="md-nav__item">
       <a href="../../architecture/decisions/adr-003-block-what-cannot-be-proven/" class="md-nav__link">
         
@@ -3819,7 +3708,6 @@
             
               
                 
-  
   
   
   
@@ -3853,7 +3741,6 @@
   
   
   
-  
     <li class="md-nav__item">
       <a href="../../architecture/decisions/adr-005-bind-a-saved-plan/" class="md-nav__link">
         
@@ -3879,7 +3766,6 @@
             
               
                 
-  
   
   
   
@@ -3913,7 +3799,6 @@
   
   
   
-  
     <li class="md-nav__item">
       <a href="../../architecture/decisions/adr-007-name-secrets-by-variable/" class="md-nav__link">
         
@@ -3939,7 +3824,6 @@
             
               
                 
-  
   
   
   
@@ -3973,7 +3857,6 @@
   
   
   
-  
     <li class="md-nav__item">
       <a href="../../architecture/decisions/adr-009-graphql-for-branch-rules/" class="md-nav__link">
         
@@ -3999,7 +3882,6 @@
             
               
                 
-  
   
   
   
@@ -4033,7 +3915,6 @@
   
   
   
-  
     <li class="md-nav__item">
       <a href="../../architecture/decisions/adr-011-no-rollback/" class="md-nav__link">
         
@@ -4059,7 +3940,6 @@
             
               
                 
-  
   
   
   
@@ -4093,7 +3973,6 @@
   
   
   
-  
     <li class="md-nav__item">
       <a href="../../architecture/decisions/adr-013-prove-the-scope-first/" class="md-nav__link">
         
@@ -4119,7 +3998,6 @@
             
               
                 
-  
   
   
   
@@ -4153,7 +4031,6 @@
   
   
   
-  
     <li class="md-nav__item">
       <a href="../../architecture/decisions/adr-015-compare-the-contract/" class="md-nav__link">
         
@@ -4179,7 +4056,6 @@
             
               
                 
-  
   
   
   
@@ -4221,7 +4097,6 @@
   
   
   
-  
     <li class="md-nav__item">
       <a href="../../architecture/verification/traceability-matrix/" class="md-nav__link">
         
@@ -4247,7 +4122,6 @@
             
               
                 
-  
   
   
   
@@ -4292,7 +4166,6 @@
     
       
       
-  
   
   
   
@@ -4374,7 +4247,6 @@
   
   
   
-  
     <li class="md-nav__item">
       <a href="../../security/threat-model/" class="md-nav__link">
         
@@ -4400,7 +4272,6 @@
             
               
                 
-  
   
   
   
@@ -4437,7 +4308,6 @@
     
       
       
-  
   
   
   
@@ -4519,7 +4389,6 @@
   
   
   
-  
     <li class="md-nav__item">
       <a href="../../releases/upgrading/" class="md-nav__link">
         
@@ -4545,7 +4414,6 @@
             
               
                 
-  
   
   
   
@@ -4590,15 +4458,15 @@
               
               <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
                 <div class="md-sidebar__scrollwrap">
+                  
                   <div class="md-sidebar__inner">
                     
 
+
+
+  
+
 <nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
-  
-  
-  
-    
-  
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
@@ -4609,9 +4477,9 @@
         <li class="md-nav__item">
   <a href="#schemas" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Esquemas
-      
+      </span>
     </span>
   </a>
   
@@ -4629,12 +4497,10 @@
             <div class="md-content" data-md-component="content">
               
               <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
                 
   
-  
-    
                   
-
 
   
   
@@ -4744,6 +4610,8 @@ y grupos y las huellas de las claves de despliegue que nombra una protección.</
 
 
 
+
+
   
   
 
@@ -4753,7 +4621,6 @@ y grupos y las huellas de las claves de despliegue que nombra una protección.</
 
 
                 
-  
   
 
   <nav class="md-footer__inner site-pager" aria-label="Página anterior y siguiente">
@@ -4790,6 +4657,7 @@ y grupos y las huellas de las claves de despliegue que nombra una protección.</
       </main>
       
         
+
 
 
 <footer class="md-footer">
@@ -4850,7 +4718,7 @@ y grupos y las huellas de las claves de despliegue que nombra una protección.</
         <a class="site-support" href="https://ko-fi.com/hectorae21" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12 21.35-1.45-1.32C5.4 15.36 2 12.27 2 8.5 2 5.41 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.08C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.41 22 8.5c0 3.77-3.4 6.86-8.55 11.53z"/></svg> Apoya este proyecto</a>
       
       
-        <span>Creado con <a href="https://squidfunk.github.io/mkdocs-material/" rel="noopener">Material for MkDocs</a></span>
+        <span>Creado con <a href="https://zensical.org/" rel="noopener">Zensical</a></span>
       
       <span class="site-foot__marks">GitLab y GitHub son marcas de sus respectivos propietarios.</span>
     </div>
@@ -4858,7 +4726,7 @@ y grupos y las huellas de las claves de despliegue que nombra una protección.</
 </footer>
       
     </div>
-    <div class="md-dialog" data-md-component="dialog">
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
@@ -4866,10 +4734,15 @@ y grupos y las huellas de las claves de despliegue que nombra una protección.</
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["content.code.annotate", "content.code.copy", "content.tabs.link", "navigation.footer", "navigation.indexes", "navigation.top", "navigation.tracking", "search.highlight", "search.share", "search.suggest", "toc.follow"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": {"default": "latest", "provider": "mike"}}</script>
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../../..","features":["content.code.annotate","content.code.copy","content.tabs.link","navigation.footer","navigation.indexes","navigation.top","navigation.tracking","search.highlight","toc.follow"],"redirect":null,"search":"../../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copiado al portapapeles","clipboard.copy":"Copiar al portapapeles","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 más en esta página","search.result.more.other":"# más en esta página","search.result.none":"No se encontraron documentos","search.result.one":"1 documento encontrado","search.result.other":"# documentos encontrados","search.result.placeholder":"Teclee para comenzar búsqueda","search.result.term.missing":"Falta","select.version":"Seleccionar versión"},"version":{"default":"latest","provider":"mike"}}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.3509a7a6.min.js"></script>
+      
       
         <script src="../../../assets/javascripts/navigation.js"></script>
       

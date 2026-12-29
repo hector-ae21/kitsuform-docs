@@ -90,6 +90,12 @@
   border-radius: 0 0 0.7rem 0.7rem;
 }
 
+/* The line anchors of a code block are targets of links only. */
+.highlight code a[id] {
+  position: absolute;
+  visibility: hidden;
+}
+
 .md-typeset .md-clipboard {
   color: var(--site-muted);
 }
@@ -178,15 +184,6 @@
 .md-typeset .go,
 .md-typeset .nv {
   color: var(--site-code-comment);
-}
-
-.site-fallback {
-  background: var(--site-accent-soft);
-  border: 1px solid var(--site-line);
-  border-radius: 0.6rem;
-  font-size: 0.75rem;
-  margin-bottom: 1rem;
-  padding: 0.6rem 0.9rem;
 }
 
 .site-grid,
@@ -422,7 +419,7 @@
   }
 }
 
-/* A diagram and its source (hooks/diagram_switch.py). Both share one box, sized
+/* A diagram and its source (scripts/diagram-switch.mjs). Both share one box, sized
    by the drawing, so switching moves nothing. */
 .site-switch {
   margin: 1.5rem 0 0.7rem;
