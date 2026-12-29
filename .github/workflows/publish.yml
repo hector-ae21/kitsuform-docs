@@ -14,9 +14,6 @@ concurrency:
   group: documentation-release
   cancel-in-progress: false
 
-env:
-  NO_MKDOCS_2_WARNING: "true"
-
 jobs:
   build:
     name: Build immutable documentation
@@ -112,9 +109,7 @@ jobs:
           EDITION: ${{ steps.release.outputs.edition }}
           EDITION_TITLE: ${{ steps.release.outputs.edition_title }}
         run: |
-          mike deploy --branch gh-pages --alias-type redirect --update-aliases \
-            --title "$EDITION_TITLE" "$EDITION" latest
-          mike set-default --branch gh-pages latest
+          node scripts/publish.mjs site "$EDITION" "$EDITION_TITLE"
           git push origin gh-pages:gh-pages
 
       - name: Export the pushed Pages tree

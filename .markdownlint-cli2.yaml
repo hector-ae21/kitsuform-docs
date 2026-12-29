@@ -16,5 +16,6 @@ globs:
   - "**/*.md"
 ignores:
   - "node_modules/**"
+  - ".cache/**"
   - ".venv/**"
   - "site/**"

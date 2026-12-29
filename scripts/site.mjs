@@ -55,13 +55,15 @@ export function sitePages(directory) {
 
 /**
  * Serves a directory on a free local port. Given a version, it also serves the
- * directory under that version and lists it in `versions.json`, as published.
+ * directory under that version and lists it in `versions.json`, as published. A
+ * directory asked for without its final slash redirects to it.
  *
  * @param {string} directory
  * @param {string} [version]
+ * @param {number} [port] A free one by default.
  * @returns {Promise<{origin: string, close: () => Promise<void>}>}
  */
-export async function serveSite(directory, version) {
+export async function serveSite(directory, version, port = 0) {
   const server = createServer((request, response) => {
     let path = decodeURIComponent(new URL(request.url ?? '/', 'http://localhost').pathname);
     if (version && path === '/versions.json') {
@@ -71,7 +73,14 @@ export async function serveSite(directory, version) {
     }
     if (version) path = path.replace(`/${version}/`, '/');
     let file = join(directory, normalize(path).replace(/^(\.\.[/\\])+/u, ''));
-    if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html');
+    if (existsSync(file) && statSync(file).isDirectory()) {
+      if (!path.endsWith('/')) {
+        response.writeHead(301, { Location: `${new URL(request.url ?? '/', 'http://localhost').pathname}/` });
+        response.end();
+        return;
+      }
+      file = join(file, 'index.html');
+    }
     if (!file.startsWith(join(directory)) || !existsSync(file) || !statSync(file).isFile()) {
       response.writeHead(404);
       response.end('Not found');
@@ -80,7 +89,7 @@ export async function serveSite(directory, version) {
     response.writeHead(200, { 'Content-Type': TYPES[extname(file)] ?? 'application/octet-stream' });
     createReadStream(file).pipe(response);
   });
-  await new Promise((done) => server.listen(0, '127.0.0.1', done));
+  await new Promise((done) => server.listen(port, '127.0.0.1', done));
   return {
     origin: `http://127.0.0.1:${server.address().port}`,
     close: () => new Promise((done, fail) => server.close((error) => (error ? fail(error) : done()))),

@@ -1,4 +1,5 @@
 {% from "partials/sections.html" import section_icon with context %}
+{% from "partials/translation.html" import home_path with context %}
 {% macro render_status(nav_item, type) %}
   {% set class = "md-status md-status--" ~ type %}
   {% if config.extra.status and config.extra.status[type] %}
@@ -19,7 +20,7 @@
 {% endmacro %}
 {% macro render_content(nav_item, ref) %}
   {% set ref = ref or nav_item %}
-  {% if nav_item is sameas nav.homepage %}
+  {% if not nav_item.children and nav_item.url == home_path() | string %}
     {% include ".icons/material/home-outline.svg" %}
   {% endif %}
   {% if nav_item.meta and nav_item.meta.icon %}
@@ -58,12 +59,7 @@
   {% if nav_item.active %}
     {% set class = class ~ " md-nav__item--active" %}
   {% endif %}
-  {% if nav_item.pages %}
-    {% if page in nav_item.pages %}
-      {% set nav_item = page %}
-    {% endif %}
-  {% endif %}
-  {% if level == 1 and nav_item is sameas nav.homepage %}
+  {% if level == 1 and not nav_item.children and nav_item.url == home_path() | string %}
     {% set class = class ~ " site-nav__home" %}
   {% endif %}
   {% if nav_item.children %}
@@ -119,7 +115,7 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         {% else %}
-          {% set class = "md-nav__link--active" if index == page %}
+          {% set class = "md-nav__link--active" if index.active %}
           <div class="md-nav__link md-nav__container">
             <a href="{{ index.url | url }}" class="md-nav__link {{ class }}">
               {% if level == 1 %}
@@ -152,7 +148,7 @@
         {{ render_pruned(nav_item) }}
       {% endif %}
     </li>
-  {% elif nav_item == page %}
+  {% elif nav_item.active %}
     <li class="{{ class }}">
       {% set toc = page.toc %}
       <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">

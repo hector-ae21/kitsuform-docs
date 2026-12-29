@@ -8,7 +8,7 @@
   {%- endif -%}
 {%- endmacro %}
 {% macro section_icon(item) %}
-  {% set parts = landing(item).split("/") | reject("equalto", "") | reject("equalto", config.theme.language) | list %}
+  {% set parts = (landing(item) | split("/")) | reject("equalto", "") | reject("equalto", config.theme.language) | list %}
   {% set icons = config.extra.section_icons or {} %}
-  {% include ".icons/" ~ icons.get(parts[0] if parts else "", "material/file-document-outline") ~ ".svg" %}
+  {% include ".icons/" ~ (icons[parts[0] if parts else ""] or "material/file-document-outline") ~ ".svg" %}
 {% endmacro %}

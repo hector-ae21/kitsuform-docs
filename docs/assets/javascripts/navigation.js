@@ -96,18 +96,6 @@ const linkDiagrams = () => {
   }
 };
 
-/* Ctrl K or Cmd K opens the search; "/" and "s" are bound by the theme. */
-document.addEventListener('keydown', (event) => {
-  if (!(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== 'k') return;
-  const toggle = document.querySelector('#__search');
-  const input = document.querySelector('.md-search__input');
-  if (!toggle || !input) return;
-  event.preventDefault();
-  toggle.checked = true;
-  toggle.dispatchEvent(new Event('change'));
-  input.focus();
-});
-
 /* The version list opens from its button, which Enter and Space click. */
 document.addEventListener('click', (event) => {
   const button = event.target.closest?.('.site-version .md-version__current');

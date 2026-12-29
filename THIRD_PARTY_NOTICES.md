@@ -1,11 +1,12 @@
 # Third-party notices
 
-Material for MkDocs, Mike, mkdocs-static-i18n (MIT) and the development tools
-listed in the dependency lock files retain their respective licenses. They are
-build-time dependencies and are not represented as Kitsuform project code. The
-files `nav-item.html` and `search.html` under `overrides/partials/`, and parts of
-`header.html` and `footer.html`, are adapted from Material for MkDocs, MIT
-licensed: <https://github.com/squidfunk/mkdocs-material>.
+Zensical (MIT) and the development tools listed in the dependency lock files
+retain their respective licenses. Zensical builds the site and provides the
+theme the site distributes; they are not represented as Kitsuform project code:
+<https://github.com/zensical/zensical>. The files `nav-item.html` and `toc.html`
+under `overrides/partials/`, and parts of `header.html` and `footer.html`, are
+adapted from Material for MkDocs, MIT licensed:
+<https://github.com/squidfunk/mkdocs-material>.
 
 ## Fonts
 

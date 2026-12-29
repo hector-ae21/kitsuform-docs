@@ -15,6 +15,10 @@
   --site-display: "Space Grotesk", "IBM Plex Sans", system-ui, sans-serif;
 }
 
+html {
+  scrollbar-gutter: auto;
+}
+
 .md-main {
   overflow-x: clip;
 }
@@ -302,37 +306,41 @@
   }
 
   .site-head__search .md-search {
+    display: flex;
+    justify-content: flex-end;
     padding: 0;
     width: 100%;
   }
 
-  .site-head__search .md-search__inner {
-    width: min(100%, 22rem);
-  }
-
-  [data-md-toggle="search"]:checked ~ .md-header .site-head__search .md-search__inner {
-    width: min(100%, 30rem);
-  }
-
-  .md-search__form {
+  .site-head__search .md-search__button {
     background: var(--site-surface-2);
     border: 1px solid var(--site-line);
     border-radius: 0.6rem;
-    height: 2rem;
-  }
-
-  .md-search__input::placeholder,
-  .md-search__input ~ .md-search__icon {
     color: var(--site-muted);
+    font-size: 0.8rem;
+    height: 2rem;
+    padding: 0 2.2rem;
+    text-align: left;
+    width: min(100%, 22rem);
   }
 
-  [data-md-toggle="search"]:checked ~ .md-header .site-kbd {
-    display: none;
+  .site-head__search .md-search__button::before,
+  .site-head__search .md-search__button::after {
+    content: none;
+  }
+
+  .md-search__button svg {
+    fill: currentcolor;
+    height: 1.2rem;
+    left: 0.5rem;
+    position: absolute;
+    top: 0.35rem;
+    width: 1.2rem;
   }
 }
 
 @media screen and (max-width: 59.9844em) {
-  .site-kbd {
+  .site-head__search .md-search {
     display: none;
   }
 
@@ -347,8 +355,11 @@
   }
 }
 
-.md-search__output {
-  background: var(--site-surface);
+/* The search dialog is rendered in the shadow root of the one element of the body
+   that the theme does not name; its highlights take the accent of the site. */
+body > div:not([data-md-component], .md-container, .md-dialog) {
+  --md-accent-fg-color: var(--site-accent);
+  --md-accent-fg-color--transparent: var(--site-accent-soft);
 }
 
 /* Docs menu */
