@@ -13,7 +13,7 @@ warn of. Warnings and other notes also go to standard error. `init` has no
 ```json
 {
   "schemaVersion": 1,
-  "kitsuformVersion": "1.2.2",
+  "kitsuformVersion": "1.3.0",
   "command": "plan",
   "host": "https://gitlab.com",
   "exitCode": 1,
@@ -86,8 +86,8 @@ groups and the fingerprints of the deploy keys that a protection names.
 
 | Schema | Describes |
 | --- | --- |
-| [`config.schema.json`](https://github.com/hector-ae21/kitsuform/blob/v1.2.2/schema/config.schema.json) | The policy file. |
-| [`output.schema.json`](https://github.com/hector-ae21/kitsuform/blob/v1.2.2/schema/output.schema.json) | The JSON document of a run. |
-| [`plan.schema.json`](https://github.com/hector-ae21/kitsuform/blob/v1.2.2/schema/plan.schema.json) | A saved plan. Since 0.2.0. |
+| [`config.schema.json`](https://github.com/hector-ae21/kitsuform/blob/v1.3.0/schema/config.schema.json) | The policy file. |
+| [`output.schema.json`](https://github.com/hector-ae21/kitsuform/blob/v1.3.0/schema/output.schema.json) | The JSON document of a run. |
+| [`plan.schema.json`](https://github.com/hector-ae21/kitsuform/blob/v1.3.0/schema/plan.schema.json) | A saved plan. Since 0.2.0. |
 
 The three are also in the npm package, under `schema/`.

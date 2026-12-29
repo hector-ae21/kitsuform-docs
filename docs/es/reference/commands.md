@@ -17,8 +17,9 @@ Solo `apply` cambia algo en GitLab.
 | `kitsuform init` | Escribe una política a partir de lo que un grupo tiene ahora. | 0.3.0 |
 | `kitsuform inspect instance` | Muestra la versión y la edición de GitLab y los datos del token. | 0.1.0 |
 
-`--help` (`-h`) y `--version` (`-v`) funcionan en todas partes. Una opción que un comando no usa
-es un error.
+`--help` (`-h`) y `--version` (`-v`) funcionan en todas partes. *Desde 1.3.0*, sin ningún
+argumento, `kitsuform` muestra la misma ayuda que `--help` y sale con 0. Una opción que un
+comando no usa es un error.
 
 ## Opciones { #options }
 

@@ -9,7 +9,7 @@ The package `@hector21/kitsuform` is also a library. It loads a policy and plans
 It exports no function that changes GitLab.
 
 ```console
-npm install @hector21/kitsuform@1.2.2
+npm install @hector21/kitsuform@1.3.0
 ```
 
 It needs Node.js 24 or newer and is an ES module: use `import`. `require()`
@@ -476,4 +476,4 @@ that Kitsuform returns, so ignore what you do not know. Of a `Config`, use only
 text of messages and notes is not covered. See
 [what stays the same in 1.x](../releases/compatibility.md#what-stays-the-same-in-1x).
 
-The entry point is [`src/index.ts`](https://github.com/hector-ae21/kitsuform/blob/v1.2.2/src/index.ts).
+The entry point is [`src/index.ts`](https://github.com/hector-ae21/kitsuform/blob/v1.3.0/src/index.ts).
