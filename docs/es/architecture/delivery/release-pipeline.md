@@ -9,7 +9,7 @@ description: Cómo va una versión de Kitsuform desde una pull request hasta npm
 
 <div class="site-diagram" role="region" aria-label="Diagrama de componentes UML desplazable del proceso de publicación" tabindex="0" markdown>
 
-![Diagrama de componentes desde la pull request, por las comprobaciones, la etiqueta de versión y el workflow de publicación, hasta npm y la GitHub Release](../../../assets/diagrams/release-pipeline.svg){ width="662" height="688" }
+![Diagrama de componentes desde la pull request, por las comprobaciones, la etiqueta de versión y el workflow de publicación, hasta npm, la GitHub Release y los registros de contenedores](../../../assets/diagrams/release-pipeline.svg){ width="833" height="925" }
 
 </div>
 
@@ -21,8 +21,10 @@ description: Cómo va una versión de Kitsuform desde una pull request hasta npm
 | Fusión en `v1.x` | Comprueba los metadatos de la versión, crea la etiqueta de Git de la versión si es nueva e inicia la publicación |
 | Validación | La etiqueta, la versión y la rama coinciden, la versión no se publicó desde otro commit y los ficheros generados están al día |
 | Compilación | Compila el paquete en un trabajo que no puede publicar |
+| Ejecutables | Compila y prueba el ejecutable de cada sistema y procesador en un runner propio; todos tienen que salir bien antes de publicar nada |
 | Publicación | Comprueba que el paquete está completo y lo publica en npm con una identidad de corta duración en lugar de un token almacenado |
-| GitHub Release | Notas tomadas del changelog, los esquemas de la política y de la salida, y sus sumas de comprobación |
+| GitHub Release | Notas tomadas del changelog, los esquemas JSON, los ejecutables y las sumas de comprobación de estos ficheros |
+| Imagen de contenedor | Después de npm, compila la imagen para `linux/amd64` y `linux/arm64` y la sube a GitHub Container Registry y después a Docker Hub |
 
 Una fusión que no cambia la versión encuentra su etiqueta de Git y su GitHub
 Release, y no publica nada. Una etiqueta sin su GitHub Release vuelve a iniciar la

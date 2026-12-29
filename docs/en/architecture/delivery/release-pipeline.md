@@ -9,7 +9,7 @@ description: How a version of Kitsuform goes from a pull request to npm, and how
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML component diagram of the release pipeline" tabindex="0" markdown>
 
-![Component diagram from a pull request through the checks, the version tag and the release workflow to npm and the GitHub Release](../../../assets/diagrams/release-pipeline.svg){ width="662" height="688" }
+![Component diagram from a pull request through the checks, the version tag and the release workflow to npm, the GitHub Release and the container registries](../../../assets/diagrams/release-pipeline.svg){ width="833" height="925" }
 
 </div>
 
@@ -21,8 +21,10 @@ description: How a version of Kitsuform goes from a pull request to npm, and how
 | Merge into `v1.x` | Checks the release metadata, creates the tag of the version if it is new, and starts the release |
 | Validate | The tag, the version and the branch agree, the version was not published from another commit, and the generated files are current |
 | Build | Compiles the package in a job that cannot publish |
+| Executables | Builds and tries the executable of each system and processor on a runner of its own; all of them have to succeed before anything is published |
 | Publish | Checks that the package is complete, and publishes to npm with a short-lived identity instead of a stored token |
-| GitHub Release | Notes from the changelog, the schemas of the policy and of the output, and their checksums |
+| GitHub Release | Notes from the changelog, the JSON schemas, the executables and the checksums of these files |
+| Container image | After npm, builds the image for `linux/amd64` and `linux/arm64` and pushes it to GitHub Container Registry and then to Docker Hub |
 
 A merge that does not change the version finds its tag and its GitHub Release, and
 publishes nothing. A tag without its GitHub Release starts the release again.

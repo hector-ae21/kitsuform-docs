@@ -55,7 +55,7 @@ cambios.
 ## Plan en las merge requests {#plan-in-merge-requests}
 
 El componente es
-[`templates/plan.yml`](https://github.com/hector-ae21/kitsuform/blob/v1.1.2/templates/plan.yml).
+[`templates/plan.yml`](https://github.com/hector-ae21/kitsuform/blob/v1.2.1/templates/plan.yml).
 No está en el catálogo de CI/CD, así que lo copias. Instala el paquete en un
 directorio propio, ejecuta `plan --allow-missing-values`, imprime los recuentos y
 los avisos, guarda el JSON como artefacto y falla cuando el código de salida es 2 o mayor. Los
@@ -74,7 +74,7 @@ También puedes incluir el propio fichero con `include: remote`, o copiar el job
 | --- | --- | --- |
 | `stage` | `test` | Etapa del job. |
 | `config` | `kitsuform.yml` | Fichero de política. |
-| `version` | `1.1.2` | Versión del paquete. |
+| `version` | `1.2.1` | Versión del paquete. |
 | `image` | Node 24, fijada por digest | Imagen del job. |
 | `args` | ninguno | Otras opciones de `plan`, separadas por espacios. Las comillas no se interpretan. |
 
@@ -108,3 +108,25 @@ el proyecto.
 
 Protege el entorno `governance`, para que solo puedan lanzar el job quienes puedan
 cambiar los grupos, y limita a él la variable `KITSUFORM_TOKEN` de ámbito `api`.
+
+### Apply con la imagen de contenedor { #apply-with-the-container-image }
+
+*Disponible desde 1.2.0.* El job puede ejecutarse en la imagen de Kitsuform, así que
+no instala nada. Vacía el punto de entrada de la imagen para que el job pueda
+ejecutar su script:
+
+```yaml title=".gitlab-ci.yml"
+kitsuform-apply:
+  image:
+    name: ghcr.io/hector-ae21/kitsuform:1.2.1
+    entrypoint: [""]
+  environment: governance
+  resource_group: governance
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE == "push"
+      when: manual
+  script:
+    - kitsuform apply --yes
+```
+
+El entorno y el token se protegen como en el job anterior.

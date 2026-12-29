@@ -59,7 +59,7 @@ La lista es la de [`src/resources/registry.ts`](https://github.com/hector-ae21/k
 
 | Restricción | Origen |
 | --- | --- |
-| Node.js 24 o posterior | [`package.json`](https://github.com/hector-ae21/kitsuform/blob/v1.x/package.json), [`bin/kitsuform.js`](https://github.com/hector-ae21/kitsuform/blob/v1.x/bin/kitsuform.js) |
+| Node.js 24 o posterior para el paquete de npm; los ejecutables y la imagen lo incluyen | [`package.json`](https://github.com/hector-ae21/kitsuform/blob/v1.x/package.json), [`bin/kitsuform.js`](https://github.com/hector-ae21/kitsuform/blob/v1.x/bin/kitsuform.js) |
 | GitLab 18.0.0 o posterior; una anterior produce un aviso | [`src/gitlab/minimum-version.ts`](https://github.com/hector-ae21/kitsuform/blob/v1.x/src/gitlab/minimum-version.ts) |
 | HTTPS, o HTTP solo en la máquina local | [`src/gitlab/address.ts`](https://github.com/hector-ae21/kitsuform/blob/v1.x/src/gitlab/address.ts) |
 | Un token con `read_api` para leer y `api` para aplicar | [`src/plan/session.ts`](https://github.com/hector-ae21/kitsuform/blob/v1.x/src/plan/session.ts) |

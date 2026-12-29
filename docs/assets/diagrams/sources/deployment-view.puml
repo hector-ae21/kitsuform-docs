@@ -2,15 +2,17 @@
 !include _theme.iuml
 top to bottom direction
 
-cloud "npm registry" as Registry {
-  component "@hector21/kitsuform" as Package
+cloud "Distribution" as Registry {
+  component "npm registry\n@hector21/kitsuform" as Package
+  component "GitHub releases\nexecutables" as Executables
+  component "Container registries\nimage" as Image
 }
 node "Workstation" as Workstation {
-  component "Kitsuform\nNode.js 24 or newer" as Local
+  component "Kitsuform\nnpm package, executable\nor container" as Local
   file "Policy and saved plan" as LocalFiles
 }
 node "CI/CD runner                                             " as Runner {
-  component "Kitsuform in a job\nNode.js 24 image" as Hosted
+  component "Kitsuform in a job\nNode.js 24 image\nor Kitsuform image" as Hosted
   file "Checked-out policy\nand plan artifact" as Artifact
 }
 node "                                                  GitLab instance" as Instance {
@@ -21,7 +23,10 @@ node "                                                  GitLab instance" as Inst
 LocalFiles -right-> Local
 Artifact -right-> Hosted
 Package --> Local : npm install
+Executables --> Local : download
+Image --> Local : pull
 Package --> Hosted : npm install
+Image --> Hosted : pull
 Local --> API : HTTPS, token
 Hosted --> API : HTTPS, token
 API -right-> State

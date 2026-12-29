@@ -7,7 +7,7 @@ description: Where Kitsuform runs, what has to be on that machine and which conn
 
 <div class="site-diagram" role="region" aria-label="Scrollable UML deployment diagram" tabindex="0" markdown>
 
-![Deployment diagram with a workstation and a CI/CD runner that install the package from the npm registry and reach one GitLab instance over HTTPS](../../../assets/diagrams/deployment-view.svg){ width="860" height="446" }
+![Deployment diagram with a workstation and a CI/CD runner that get Kitsuform from the npm registry, the GitHub releases or a container registry and reach one GitLab instance over HTTPS](../../../assets/diagrams/deployment-view.svg){ width="901" height="491" }
 
 </div>
 
@@ -17,10 +17,12 @@ description: Where Kitsuform runs, what has to be on that machine and which conn
 
 | Node | What it holds | For how long |
 | --- | --- | --- |
-| Workstation | Node.js 24 or newer, the policy, a saved plan and the token in the environment | As long as its owner keeps them |
-| CI/CD runner | An image with Node.js 24, the checked-out policy, masked variables and an artifact | The job. The artifact of the component lasts a week. |
+| Workstation | Kitsuform as the npm package on Node.js 24 or newer, as an executable or as the container image; the policy, a saved plan and the token in the environment | As long as its owner keeps them |
+| CI/CD runner | An image with Node.js 24 or the image of Kitsuform, the checked-out policy, masked variables and an artifact | The job. The artifact of the component lasts a week. |
 | GitLab instance | The groups and projects | Always |
 | npm registry | The published package | Contacted only to install it |
+| GitHub releases | The executables and their checksums | Contacted only to install them |
+| GitHub Container Registry and Docker Hub | The container image | Contacted only to pull it |
 
 There is nothing to deploy as a service, and no port is opened.
 
@@ -30,6 +32,8 @@ There is nothing to deploy as a service, and no port is opened.
 | --- | --- | --- |
 | Machine to GitLab | Outgoing | HTTPS. HTTP is accepted only for the local machine. |
 | Machine to npm | Outgoing, on install | That of npm. The package is published with provenance. |
+| Machine to GitHub releases | Outgoing, on install | HTTPS. `SHA256SUMS` checks each archive. |
+| Machine to a container registry | Outgoing, on pull | That of the registry |
 
 A run needs one address and its path prefix. Redirects are not followed, so a proxy
 that answers with one ends the run. For a private certificate authority, see the
