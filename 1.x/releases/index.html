@@ -4593,7 +4593,7 @@
 
 
 <h1 id="releases">Releases<a class="headerlink" href="#releases" title="Permanent link">&para;</a></h1>
-<p>This documentation covers every Kitsuform <code>1.x</code>, validated with <code>1.1.2</code>.</p>
+<p>This documentation covers every Kitsuform <code>1.x</code>, validated with <code>1.2.1</code>.</p>
 <div class="admonition danger">
 <p class="admonition-title">Security: scoped group variables created by 0.4.0 and 0.5.0</p>
 <p>On GitLab Enterprise Edition without a Premium license, which includes the
@@ -4612,6 +4612,16 @@ reported it as failed, and the variable stayed.
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><code>1.2.1</code></td>
+<td>2026-12-29</td>
+<td>A fix for the <a href="../getting-started/install/#linux-executables">Linux executables</a>: those of 1.2.0 needed <code>libatomic</code>, which many systems do not have, and did not start there. Every executable is now built with Node.js 24.24.0.</td>
+</tr>
+<tr>
+<td><code>1.2.0</code></td>
+<td>2026-12-29</td>
+<td><a href="../getting-started/install/">Single executables</a> for Linux, macOS and Windows, on x64 and arm64, attached to the GitHub release and listed in its <code>SHA256SUMS</code>, and a container image for <code>linux/amd64</code> and <code>linux/arm64</code>. Its Linux executables needed <code>libatomic</code>.</td>
+</tr>
 <tr>
 <td><code>1.1.2</code></td>
 <td>2026-12-28</td>
@@ -4645,7 +4655,7 @@ first. <code>apply</code>, saved plans, protected branches, tags and labels arri
 groups, members, sharing and <code>init</code> in <code>0.3.0</code>; variables, webhooks, deploy keys
 and the CI/CD component in <code>0.4.0</code>; and the GitLab Premium families in <code>0.5.0</code>.
 All of it is in <code>1.x</code>. The pages of <code>0.x</code> are in the version selector.</p>
-<p>The <a href="https://github.com/hector-ae21/kitsuform/blob/v1.1.2/CHANGELOG.md">changelog</a> has every change.</p>
+<p>The <a href="https://github.com/hector-ae21/kitsuform/blob/v1.2.1/CHANGELOG.md">changelog</a> has every change.</p>
 <p>Run <code>kitsuform --version</code> to see which one you have.</p>
 
 

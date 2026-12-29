@@ -4695,7 +4695,7 @@
 </div>
 <div class="site-switch__views">
 <div aria-label="Scrollable UML component diagram of the release pipeline" class="site-diagram" role="region" tabindex="0">
-<p><img alt="Component diagram from a pull request through the checks, the version tag and the release workflow to npm and the GitHub Release" height="688" src="../../../assets/diagrams/release-pipeline.svg" width="662" /></p>
+<p><img alt="Component diagram from a pull request through the checks, the version tag and the release workflow to npm, the GitHub Release and the container registries" height="925" src="../../../assets/diagrams/release-pipeline.svg" width="833" /></p>
 </div>
 <div class="site-switch__source">
 <div aria-label="UML code" class="site-switch__scroll" role="group" tabindex="0">
@@ -4708,18 +4708,24 @@
 </span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>component &quot;ci.yml on push\nchecks metadata, creates the tag&quot; as Tag
 </span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>component &quot;release.yml: validate\ntag, version, references&quot; as Validate
 </span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>component &quot;release.yml: build\ndist without publish rights&quot; as Build
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>component &quot;release.yml: publish\nOIDC, no stored token&quot; as Publish
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>cloud &quot;npm\nwith provenance&quot; as Npm
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>cloud &quot;GitHub Release\nnotes and schemas&quot; as Release
-</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
-</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>PR --&gt; CI
-</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>CI --&gt; Tag : merged
-</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>Tag -right-&gt; Validate : dispatches
-</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>Validate --&gt; Build
-</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>Build --&gt; Publish
-</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>Publish --&gt; Npm
-</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>Publish --&gt; Release
-</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>@enduml
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>component &quot;release.yml: executables\nbuilt and tried on each platform&quot; as Executables
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>component &quot;release.yml: publish\nOIDC, no stored token&quot; as Publish
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>component &quot;release.yml: image\namd64 and arm64&quot; as Image
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>cloud &quot;npm\nwith provenance&quot; as Npm
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>cloud &quot;GitHub Release\nnotes, schemas, executables&quot; as Release
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>cloud &quot;GHCR and\nDocker Hub&quot; as Images
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>PR --&gt; CI
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>CI --&gt; Tag : merged
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>Tag -right-&gt; Validate : dispatches
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>Validate --&gt; Build
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>Build --&gt; Executables
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>Executables --&gt; Publish
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>Publish --&gt; Npm
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>Publish --&gt; Release
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>Publish --&gt; Image
+</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>Image --&gt; Images
+</span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>@enduml
 </span></code></pre></div>
 </div>
 <p><a href="../../../assets/diagrams/sources/release-pipeline.puml">Open the PlantUML source</a></p>
@@ -4751,12 +4757,20 @@
 <td>Compiles the package in a job that cannot publish</td>
 </tr>
 <tr>
+<td>Executables</td>
+<td>Builds and tries the executable of each system and processor on a runner of its own; all of them have to succeed before anything is published</td>
+</tr>
+<tr>
 <td>Publish</td>
 <td>Checks that the package is complete, and publishes to npm with a short-lived identity instead of a stored token</td>
 </tr>
 <tr>
 <td>GitHub Release</td>
-<td>Notes from the changelog, the schemas of the policy and of the output, and their checksums</td>
+<td>Notes from the changelog, the JSON schemas, the executables and the checksums of these files</td>
+</tr>
+<tr>
+<td>Container image</td>
+<td>After npm, builds the image for <code>linux/amd64</code> and <code>linux/arm64</code> and pushes it to GitHub Container Registry and then to Docker Hub</td>
 </tr>
 </tbody>
 </table>

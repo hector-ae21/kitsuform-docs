@@ -4815,7 +4815,7 @@
 <tbody>
 <tr>
 <td>Node.js</td>
-<td>24 or newer</td>
+<td>24 or newer, for the npm package</td>
 </tr>
 <tr>
 <td>GitLab</td>
@@ -4823,6 +4823,11 @@
 </tr>
 </tbody>
 </table>
+<p>Since 1.2.0 the <a href="../../getting-started/install/">executables and the container image</a> run
+without an installed Node.js. The executables are for Linux, macOS and Windows on x64 and
+arm64; the Linux ones need
+<a href="../../getting-started/install/#linux-executables">glibc 2.28 or newer and <code>libstdc++</code></a>. The image
+is for <code>linux/amd64</code> and <code>linux/arm64</code>.</p>
 <p>An instance older than that is not stopped: every run warns with
 <code>instance.unsupported-version</code>. A setting that an instance does not return is reported as blocked
 (<code>unavailable.setting</code>), not guessed. So is what an instance would accept and then ignore:</p>
@@ -4900,7 +4905,7 @@ break it waits for the next major version.</p>
 </tr>
 <tr>
 <td>Saved plan, <code>schemaVersion: 1</code></td>
-<td>The fields of <a href="https://github.com/hector-ae21/kitsuform/blob/v1.1.2/schema/plan.schema.json"><code>plan.schema.json</code></a> stay. A saved plan of 1.0 is still read and validated, and applied only by the version that wrote it.</td>
+<td>The fields of <a href="https://github.com/hector-ae21/kitsuform/blob/v1.2.1/schema/plan.schema.json"><code>plan.schema.json</code></a> stay. A saved plan of 1.0 is still read and validated, and applied only by the version that wrote it.</td>
 </tr>
 <tr>
 <td><a href="../../reference/api/">Library</a></td>
@@ -4916,7 +4921,7 @@ break it waits for the next major version.</p>
 </tr>
 </tbody>
 </table>
-<p>The contracts are recorded as files in <a href="https://github.com/hector-ae21/kitsuform/tree/v1.1.2/test/fixtures/contract/1.0"><code>test/fixtures/contract/1.0</code></a>,
+<p>The contracts are recorded as files in <a href="https://github.com/hector-ae21/kitsuform/tree/v1.2.1/test/fixtures/contract/1.0"><code>test/fixtures/contract/1.0</code></a>,
 and a test compares every change with them.</p>
 <h3 id="what-can-be-added">What can be added<a class="headerlink" href="#what-can-be-added" title="Permanent link">&para;</a></h3>
 <p>A minor version can add keys, commands, options, output fields, codes, component inputs,
@@ -4950,7 +4955,7 @@ it.</p>
 </ol>
 <h2 id="support-of-versions">Support of versions<a class="headerlink" href="#support-of-versions" title="Permanent link">&para;</a></h2>
 <p>The newest <code>1.x</code> gets features and fixes, from the branch <code>v1.x</code>. <code>0.x</code> gets no more fixes:
-<a href="../upgrading/">upgrade to 1.0</a>. A policy written for <code>0.5</code> keeps working. <a href="https://github.com/hector-ae21/kitsuform/blob/v1.1.2/.github/SECURITY.md">SECURITY.md</a>
+<a href="../upgrading/">upgrade to 1.0</a>. A policy written for <code>0.5</code> keeps working. <a href="https://github.com/hector-ae21/kitsuform/blob/v1.2.1/.github/SECURITY.md">SECURITY.md</a>
 says which versions are supported.</p>
 <h2 id="gitlab-premium">GitLab Premium<a class="headerlink" href="#gitlab-premium" title="Permanent link">&para;</a></h2>
 <p><a href="../../guides/approvals-and-environments/">Push rules, approvals and protected environments</a>, and users or

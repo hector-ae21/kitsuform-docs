@@ -1078,6 +1078,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Apply en la rama por defecto">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#apply-with-the-container-image" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Apply con la imagen de contenedor
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -4715,6 +4732,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Apply en la rama por defecto">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#apply-with-the-container-image" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Apply con la imagen de contenedor
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -4807,7 +4841,7 @@ dirección como token de un webhook, o que se use como dirección de uno. Proteg
 cambios.</p>
 <h2 id="plan-in-merge-requests">Plan en las merge requests<a class="headerlink" href="#plan-in-merge-requests" title="Permanent link">&para;</a></h2>
 <p>El componente es
-<a href="https://github.com/hector-ae21/kitsuform/blob/v1.1.2/templates/plan.yml"><code>templates/plan.yml</code></a>.
+<a href="https://github.com/hector-ae21/kitsuform/blob/v1.2.1/templates/plan.yml"><code>templates/plan.yml</code></a>.
 No está en el catálogo de CI/CD, así que lo copias. Instala el paquete en un
 directorio propio, ejecuta <code>plan --allow-missing-values</code>, imprime los recuentos y
 los avisos, guarda el JSON como artefacto y falla cuando el código de salida es 2 o mayor. Los
@@ -4841,7 +4875,7 @@ primero allí el repositorio de Kitsuform. Después:</p>
 </tr>
 <tr>
 <td><code>version</code></td>
-<td><code>1.1.2</code></td>
+<td><code>1.2.1</code></td>
 <td>Versión del paquete.</td>
 </tr>
 <tr>
@@ -4882,11 +4916,28 @@ el proyecto.</p>
 </span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">if</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH &amp;&amp; $CI_PIPELINE_SOURCE == &quot;push&quot;</span>
 </span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">      </span><span class="nt">when</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">manual</span>
 </span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">  </span><span class="nt">script</span><span class="p">:</span>
-</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">npm install --global --ignore-scripts @hector21/kitsuform@1.1.2</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">npm install --global --ignore-scripts @hector21/kitsuform@1.2.1</span>
 </span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">kitsuform apply --yes</span>
 </span></code></pre></div>
 <p>Protege el entorno <code>governance</code>, para que solo puedan lanzar el job quienes puedan
 cambiar los grupos, y limita a él la variable <code>KITSUFORM_TOKEN</code> de ámbito <code>api</code>.</p>
+<h3 id="apply-with-the-container-image">Apply con la imagen de contenedor<a class="headerlink" href="#apply-with-the-container-image" title="Permanent link">&para;</a></h3>
+<p><em>Disponible desde 1.2.0.</em> El job puede ejecutarse en la imagen de Kitsuform, así que
+no instala nada. Vacía el punto de entrada de la imagen para que el job pueda
+ejecutar su script:</p>
+<div class="highlight"><span class="filename">.gitlab-ci.yml</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">kitsuform-apply</span><span class="p">:</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nt">image</span><span class="p">:</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ghcr.io/hector-ae21/kitsuform:1.2.1</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="nt">entrypoint</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">&quot;&quot;</span><span class="p p-Indicator">]</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">  </span><span class="nt">environment</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">governance</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">  </span><span class="nt">resource_group</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">governance</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">  </span><span class="nt">rules</span><span class="p">:</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">if</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH &amp;&amp; $CI_PIPELINE_SOURCE == &quot;push&quot;</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">      </span><span class="nt">when</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">manual</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">  </span><span class="nt">script</span><span class="p">:</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">kitsuform apply --yes</span>
+</span></code></pre></div>
+<p>El entorno y el token se protegen como en el job anterior.</p>
 
 
 

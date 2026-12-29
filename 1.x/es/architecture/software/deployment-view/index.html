@@ -4694,7 +4694,7 @@
 </div>
 <div class="site-switch__views">
 <div aria-label="Diagrama de despliegue UML desplazable" class="site-diagram" role="region" tabindex="0">
-<p><img alt="Diagrama de despliegue: una estación de trabajo y un runner de CI/CD instalan el paquete desde npm y llegan a una instancia de GitLab por HTTPS" height="446" src="../../../../assets/diagrams/deployment-view.svg" width="860" /></p>
+<p><img alt="Diagrama de despliegue: una estación de trabajo y un runner de CI/CD obtienen Kitsuform del registro de npm, las releases de GitHub o un registro de contenedores y llegan a una instancia de GitLab por HTTPS" height="491" src="../../../../assets/diagrams/deployment-view.svg" width="901" /></p>
 </div>
 <div class="site-switch__source">
 <div aria-label="Código UML" class="site-switch__scroll" role="group" tabindex="0">
@@ -4702,30 +4702,35 @@
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>!include _theme.iuml
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>top to bottom direction
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>cloud &quot;npm registry&quot; as Registry {
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>  component &quot;@hector21/kitsuform&quot; as Package
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>}
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>node &quot;Workstation&quot; as Workstation {
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>  component &quot;Kitsuform\nNode.js 24 or newer&quot; as Local
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>  file &quot;Policy and saved plan&quot; as LocalFiles
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>}
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>node &quot;CI/CD runner                                             &quot; as Runner {
-</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>  component &quot;Kitsuform in a job\nNode.js 24 image&quot; as Hosted
-</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>  file &quot;Checked-out policy\nand plan artifact&quot; as Artifact
-</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>}
-</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>node &quot;                                                  GitLab instance&quot; as Instance {
-</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>  component &quot;REST and GraphQL&quot; as API
-</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>  database &quot;Groups, projects\nand their settings&quot; as State
-</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>}
-</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>
-</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>LocalFiles -right-&gt; Local
-</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>Artifact -right-&gt; Hosted
-</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>Package --&gt; Local : npm install
-</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>Package --&gt; Hosted : npm install
-</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>Local --&gt; API : HTTPS, token
-</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>Hosted --&gt; API : HTTPS, token
-</span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>API -right-&gt; State
-</span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>@enduml
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>cloud &quot;Distribution&quot; as Registry {
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>  component &quot;npm registry\n@hector21/kitsuform&quot; as Package
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>  component &quot;GitHub releases\nexecutables&quot; as Executables
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>  component &quot;Container registries\nimage&quot; as Image
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>}
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>node &quot;Workstation&quot; as Workstation {
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>  component &quot;Kitsuform\nnpm package, executable\nor container&quot; as Local
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>  file &quot;Policy and saved plan&quot; as LocalFiles
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>}
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>node &quot;CI/CD runner                                             &quot; as Runner {
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>  component &quot;Kitsuform in a job\nNode.js 24 image\nor Kitsuform image&quot; as Hosted
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>  file &quot;Checked-out policy\nand plan artifact&quot; as Artifact
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>}
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>node &quot;                                                  GitLab instance&quot; as Instance {
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>  component &quot;REST and GraphQL&quot; as API
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>  database &quot;Groups, projects\nand their settings&quot; as State
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>}
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>LocalFiles -right-&gt; Local
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>Artifact -right-&gt; Hosted
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>Package --&gt; Local : npm install
+</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>Executables --&gt; Local : download
+</span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>Image --&gt; Local : pull
+</span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>Package --&gt; Hosted : npm install
+</span><span id="__span-0-29"><a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>Image --&gt; Hosted : pull
+</span><span id="__span-0-30"><a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>Local --&gt; API : HTTPS, token
+</span><span id="__span-0-31"><a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>Hosted --&gt; API : HTTPS, token
+</span><span id="__span-0-32"><a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>API -right-&gt; State
+</span><span id="__span-0-33"><a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>@enduml
 </span></code></pre></div>
 </div>
 <p><a href="../../../../assets/diagrams/sources/deployment-view.puml">Abrir el código PlantUML</a></p>
@@ -4744,12 +4749,12 @@
 <tbody>
 <tr>
 <td>Estación de trabajo</td>
-<td>Node.js 24 o posterior, la política, un plan guardado y el token en el entorno</td>
+<td>Kitsuform como paquete de npm sobre Node.js 24 o posterior, como ejecutable o como imagen de contenedor; la política, un plan guardado y el token en el entorno</td>
 <td>Mientras su propietario los conserve</td>
 </tr>
 <tr>
 <td>Runner de CI/CD</td>
-<td>Una imagen con Node.js 24, la política extraída del repositorio, variables enmascaradas y un artefacto</td>
+<td>Una imagen con Node.js 24 o la imagen de Kitsuform, la política extraída del repositorio, variables enmascaradas y un artefacto</td>
 <td>El trabajo. El artefacto del componente dura una semana.</td>
 </tr>
 <tr>
@@ -4761,6 +4766,16 @@
 <td>Registro de npm</td>
 <td>El paquete publicado</td>
 <td>Se contacta solo para instalarlo</td>
+</tr>
+<tr>
+<td>Releases de GitHub</td>
+<td>Los ejecutables y sus sumas de comprobación</td>
+<td>Se contactan solo para instalarlos</td>
+</tr>
+<tr>
+<td>GitHub Container Registry y Docker Hub</td>
+<td>La imagen de contenedor</td>
+<td>Se contactan solo para descargarla</td>
 </tr>
 </tbody>
 </table>
@@ -4784,6 +4799,16 @@
 <td>De la máquina a npm</td>
 <td>Saliente, al instalar</td>
 <td>La de npm. El paquete se publica con procedencia.</td>
+</tr>
+<tr>
+<td>De la máquina a las releases de GitHub</td>
+<td>Saliente, al instalar</td>
+<td>HTTPS. <code>SHA256SUMS</code> comprueba cada archivo.</td>
+</tr>
+<tr>
+<td>De la máquina a un registro de contenedores</td>
+<td>Saliente, al descargar</td>
+<td>La del registro</td>
 </tr>
 </tbody>
 </table>

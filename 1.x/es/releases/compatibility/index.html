@@ -4815,7 +4815,7 @@
 <tbody>
 <tr>
 <td>Node.js</td>
-<td>24 o posterior</td>
+<td>24 o posterior, para el paquete de npm</td>
 </tr>
 <tr>
 <td>GitLab</td>
@@ -4823,6 +4823,11 @@
 </tr>
 </tbody>
 </table>
+<p>Desde 1.2.0, los <a href="../../getting-started/install/">ejecutables y la imagen de contenedor</a>
+funcionan sin Node.js instalado. Los ejecutables son para Linux, macOS y Windows en x64 y
+arm64; los de Linux necesitan
+<a href="../../getting-started/install/#linux-executables">glibc 2.28 o posterior y <code>libstdc++</code></a>. La imagen es
+para <code>linux/amd64</code> y <code>linux/arm64</code>.</p>
 <p>No se detiene una instancia anterior: cada ejecución avisa con
 <code>instance.unsupported-version</code>. Un ajuste que una instancia no devuelve se informa
 como bloqueado (<code>unavailable.setting</code>), no se supone. Lo mismo ocurre con lo que
@@ -4903,7 +4908,7 @@ Un cambio que lo rompiera espera a la siguiente versión mayor.</p>
 </tr>
 <tr>
 <td>Plan guardado, <code>schemaVersion: 1</code></td>
-<td>Se mantienen los campos de <a href="https://github.com/hector-ae21/kitsuform/blob/v1.1.2/schema/plan.schema.json"><code>plan.schema.json</code></a>. Un plan guardado de 1.0 se sigue leyendo y validando, y solo lo aplica la versión que lo escribió.</td>
+<td>Se mantienen los campos de <a href="https://github.com/hector-ae21/kitsuform/blob/v1.2.1/schema/plan.schema.json"><code>plan.schema.json</code></a>. Un plan guardado de 1.0 se sigue leyendo y validando, y solo lo aplica la versión que lo escribió.</td>
 </tr>
 <tr>
 <td><a href="../../reference/api/">Biblioteca</a></td>
@@ -4919,7 +4924,7 @@ Un cambio que lo rompiera espera a la siguiente versión mayor.</p>
 </tr>
 </tbody>
 </table>
-<p>Los contratos están registrados como ficheros en <a href="https://github.com/hector-ae21/kitsuform/tree/v1.1.2/test/fixtures/contract/1.0"><code>test/fixtures/contract/1.0</code></a>,
+<p>Los contratos están registrados como ficheros en <a href="https://github.com/hector-ae21/kitsuform/tree/v1.2.1/test/fixtures/contract/1.0"><code>test/fixtures/contract/1.0</code></a>,
 y un test compara cada cambio con ellos.</p>
 <h3 id="what-can-be-added">Qué se puede añadir<a class="headerlink" href="#what-can-be-added" title="Permanent link">&para;</a></h3>
 <p>Una versión menor puede añadir claves, comandos, opciones, campos de salida,
@@ -4958,7 +4963,7 @@ versión que lo escribió.</p>
 <h2 id="support-of-versions">Soporte de versiones<a class="headerlink" href="#support-of-versions" title="Permanent link">&para;</a></h2>
 <p>La <code>1.x</code> más reciente recibe funciones y correcciones, desde la rama <code>v1.x</code>. <code>0.x</code>
 ya no recibe correcciones: <a href="../upgrading/">actualiza a 1.0</a>. Una política escrita
-para <code>0.5</code> sigue funcionando. <a href="https://github.com/hector-ae21/kitsuform/blob/v1.1.2/.github/SECURITY.md">SECURITY.md</a>
+para <code>0.5</code> sigue funcionando. <a href="https://github.com/hector-ae21/kitsuform/blob/v1.2.1/.github/SECURITY.md">SECURITY.md</a>
 dice qué versiones están admitidas.</p>
 <h2 id="gitlab-premium">GitLab Premium<a class="headerlink" href="#gitlab-premium" title="Permanent link">&para;</a></h2>
 <p>Las <a href="../../guides/approvals-and-environments/">reglas de push, aprobaciones y entornos protegidos</a>,
