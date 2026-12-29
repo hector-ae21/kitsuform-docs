@@ -4731,10 +4731,46 @@
 
 
 <h1 id="ejecucion-en-ci">Ejecución en CI<a class="headerlink" href="#ejecucion-en-ci" title="Permanent link">&para;</a></h1>
+<div class="site-switch">
+<div aria-label="Vista del diagrama" class="site-switch__bar" role="radiogroup">
+<label><input type="radio" name="site-switch-1" value="drawing" checked><span>Diagrama</span></label>
+<label><input type="radio" name="site-switch-1" value="source"><span>Código UML</span></label>
+</div>
+<div class="site-switch__views">
 <div aria-label="Diagrama de componentes UML desplazable de los trabajos de CI/CD" class="site-diagram" role="region" tabindex="0">
 <p><img alt="Diagrama de componentes con un plan en la merge request que solo lee, una aplicación en la rama por defecto y una desatendida programada" height="256" src="../../../../assets/diagrams/ci-pipelines.svg" width="804" /></p>
 </div>
+<div class="site-switch__source">
+<div aria-label="Código UML" class="site-switch__scroll" role="group" tabindex="0">
+<div class="highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>@startuml ci-pipelines
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>!include _theme.iuml
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>top to bottom direction
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>package &quot;Merge request&quot; {
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>  component &quot;kitsuform-plan\nread_api token&quot; as Plan
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>  file &quot;kitsuform-plan.json\nartifact&quot; as Artifact
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>  rectangle &quot;One comment,\noptional&quot; as Comment
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>}
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>package &quot;Default branch&quot; {
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>  component &quot;apply, started by hand\napi token&quot; as Apply
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>}
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>package &quot;Schedule&quot; {
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>  component &quot;apply, unattended\napi token&quot; as Enforce
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>}
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>component &quot;GitLab groups\nand projects&quot; as GitLab
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>Plan --&gt; Artifact
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>Plan --&gt; Comment
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>Plan --&gt; GitLab : GET only
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>Apply --&gt; GitLab : writes
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>Enforce --&gt; GitLab : writes
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>@enduml
+</span></code></pre></div>
+</div>
 <p><a href="../../../../assets/diagrams/sources/ci-pipelines.puml">Abrir el código PlantUML</a></p>
+</div>
+</div>
+</div>
 <p>El primer trabajo viene con Kitsuform. Los otros dos son ejemplos de la
 <a href="../../../guides/run-in-ci/">guía</a>, y cada proyecto escribe los suyos.</p>
 <h2 id="three-jobs-two-tokens">Tres trabajos, dos tokens<a class="headerlink" href="#three-jobs-two-tokens" title="Permanent link">&para;</a></h2>

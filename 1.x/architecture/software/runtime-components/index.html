@@ -4709,10 +4709,51 @@
 
 
 <h1 id="runtime-components">Runtime components<a class="headerlink" href="#runtime-components" title="Permanent link">&para;</a></h1>
+<div class="site-switch">
+<div aria-label="Diagram view" class="site-switch__bar" role="radiogroup">
+<label><input type="radio" name="site-switch-1" value="drawing" checked><span>Diagram</span></label>
+<label><input type="radio" name="site-switch-1" value="source"><span>UML code</span></label>
+</div>
+<div class="site-switch__views">
 <div aria-label="Scrollable UML component diagram" class="site-diagram" role="region" tabindex="0">
 <p><img alt="Component diagram: command line and library on top of the commands, then configuration, planning, applying, resource adapters, GitLab client and reports" height="523" src="../../../assets/diagrams/runtime-components.svg" width="666" /></p>
 </div>
+<div class="site-switch__source">
+<div aria-label="UML code" class="site-switch__scroll" role="group" tabindex="0">
+<div class="highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>@startuml runtime-components
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>!include _theme.iuml
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>top to bottom direction
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>component &quot;cli.ts, cli/\narguments, terminal, gate&quot; as CLI
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>component &quot;index.ts\nlibrary entry&quot; as Library
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>component &quot;commands/\none module a command&quot; as Commands
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>component &quot;config/\nload, check, resolve&quot; as Config
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>component &quot;plan/\nsession, walk, build, saved&quot; as Plan
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>component &quot;apply/\nthe only holder of a writer&quot; as Apply
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>component &quot;resources/\none adapter a family&quot; as Resources
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>component &quot;gitlab/\nclient, address, facts&quot; as GitLab
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>component &quot;report/\ntext, schema, concealment&quot; as Report
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>CLI --&gt; Commands
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>CLI -right-&gt; Report
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>Commands --&gt; Config
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>Commands --&gt; Plan
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>Commands --&gt; Apply
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>Library --&gt; Plan
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>Library --&gt; Config
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>Plan -left-&gt; Config
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>Plan --&gt; Resources
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>Plan --&gt; GitLab
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>Apply --&gt; GitLab
+</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>Resources --&gt; GitLab
+</span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>Resources -[hidden]right- Apply
+</span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>@enduml
+</span></code></pre></div>
+</div>
 <p><a href="../../../assets/diagrams/sources/runtime-components.puml">Open the PlantUML source</a></p>
+</div>
+</div>
+</div>
 <h2 id="responsibilities">Responsibilities<a class="headerlink" href="#responsibilities" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
