@@ -4839,7 +4839,7 @@ job sent to GitLab as the value of a variable, to any address as the token of a
 webhook, or used as the address of one. Protect the default branch and review its changes.</p>
 <h2 id="plan-in-merge-requests">Plan in merge requests<a class="headerlink" href="#plan-in-merge-requests" title="Permanent link">&para;</a></h2>
 <p>The component is
-<a href="https://github.com/hector-ae21/kitsuform/blob/v1.2.2/templates/plan.yml"><code>templates/plan.yml</code></a>.
+<a href="https://github.com/hector-ae21/kitsuform/blob/v1.3.0/templates/plan.yml"><code>templates/plan.yml</code></a>.
 It installs the package in a directory of its own, runs
 <code>plan --allow-missing-values</code>, prints the counts and the warnings, keeps the JSON as
 an artifact and fails when the exit code is 2 or higher. Pending changes, exit code 1,
@@ -4847,7 +4847,7 @@ do not fail it.</p>
 <p>On GitLab.com, include it from the
 <a href="https://gitlab.com/explore/catalog/hectorlazaroarrechea/kitsuform">CI/CD catalog</a>:</p>
 <div class="highlight"><span class="filename">.gitlab-ci.yml</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">include</span><span class="p">:</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">component</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gitlab.com/hectorlazaroarrechea/kitsuform/plan@1.2.2</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">component</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gitlab.com/hectorlazaroarrechea/kitsuform/plan@1.3.0</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="nt">inputs</span><span class="p">:</span>
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">      </span><span class="nt">config</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">kitsuform.yml</span>
 </span></code></pre></div>
@@ -4881,7 +4881,7 @@ there first. Then:</p>
 </tr>
 <tr>
 <td><code>version</code></td>
-<td><code>1.2.2</code></td>
+<td><code>1.3.0</code></td>
 <td>Version of the package.</td>
 </tr>
 <tr>
@@ -4921,7 +4921,7 @@ private groups: job logs and the comment are read by whoever reads the project.<
 </span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">if</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH &amp;&amp; $CI_PIPELINE_SOURCE == &quot;push&quot;</span>
 </span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">      </span><span class="nt">when</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">manual</span>
 </span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">  </span><span class="nt">script</span><span class="p">:</span>
-</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">npm install --global --ignore-scripts @hector21/kitsuform@1.2.2</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">npm install --global --ignore-scripts @hector21/kitsuform@1.3.0</span>
 </span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">kitsuform apply --yes</span>
 </span></code></pre></div>
 <p>Protect the environment <code>governance</code>, so that only those who may change the groups
@@ -4931,7 +4931,7 @@ can run the job, and limit the variable <code>KITSUFORM_TOKEN</code> of <code>ap
 nothing. Clear the entry point of the image so that the job can run its script:</p>
 <div class="highlight"><span class="filename">.gitlab-ci.yml</span><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">kitsuform-apply</span><span class="p">:</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span><span class="nt">image</span><span class="p">:</span>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ghcr.io/hector-ae21/kitsuform:1.2.2</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ghcr.io/hector-ae21/kitsuform:1.3.0</span>
 </span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span><span class="nt">entrypoint</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">&quot;&quot;</span><span class="p p-Indicator">]</span>
 </span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">  </span><span class="nt">environment</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">governance</span>
 </span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">  </span><span class="nt">resource_group</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">governance</span>

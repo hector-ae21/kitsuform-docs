@@ -4905,7 +4905,7 @@ break it waits for the next major version.</p>
 </tr>
 <tr>
 <td>Saved plan, <code>schemaVersion: 1</code></td>
-<td>The fields of <a href="https://github.com/hector-ae21/kitsuform/blob/v1.2.2/schema/plan.schema.json"><code>plan.schema.json</code></a> stay. A saved plan of 1.0 is still read and validated, and applied only by the version that wrote it.</td>
+<td>The fields of <a href="https://github.com/hector-ae21/kitsuform/blob/v1.3.0/schema/plan.schema.json"><code>plan.schema.json</code></a> stay. A saved plan of 1.0 is still read and validated, and applied only by the version that wrote it.</td>
 </tr>
 <tr>
 <td><a href="../../reference/api/">Library</a></td>
@@ -4921,8 +4921,10 @@ break it waits for the next major version.</p>
 </tr>
 </tbody>
 </table>
-<p>The contracts are recorded as files in <a href="https://github.com/hector-ae21/kitsuform/tree/v1.2.2/test/fixtures/contract/1.0"><code>test/fixtures/contract/1.0</code></a>,
+<p>The contracts are recorded as files in <a href="https://github.com/hector-ae21/kitsuform/tree/v1.3.0/test/fixtures/contract/1.0"><code>test/fixtures/contract/1.0</code></a>,
 and a test compares every change with them.</p>
+<p>Since 1.3.0, running with no arguments shows the help with exit code <code>0</code>; before it was a usage
+error, <code>2</code>.</p>
 <h3 id="what-can-be-added">What can be added<a class="headerlink" href="#what-can-be-added" title="Permanent link">&para;</a></h3>
 <p>A minor version can add keys, commands, options, output fields, codes, component inputs,
 exports and members of a type that Kitsuform returns. A program that reads the output should
@@ -4955,7 +4957,7 @@ it.</p>
 </ol>
 <h2 id="support-of-versions">Support of versions<a class="headerlink" href="#support-of-versions" title="Permanent link">&para;</a></h2>
 <p>The newest <code>1.x</code> gets features and fixes, from the branch <code>v1.x</code>. <code>0.x</code> gets no more fixes:
-<a href="../upgrading/">upgrade to 1.0</a>. A policy written for <code>0.5</code> keeps working. <a href="https://github.com/hector-ae21/kitsuform/blob/v1.2.2/.github/SECURITY.md">SECURITY.md</a>
+<a href="../upgrading/">upgrade to 1.0</a>. A policy written for <code>0.5</code> keeps working. <a href="https://github.com/hector-ae21/kitsuform/blob/v1.3.0/.github/SECURITY.md">SECURITY.md</a>
 says which versions are supported.</p>
 <h2 id="gitlab-premium">GitLab Premium<a class="headerlink" href="#gitlab-premium" title="Permanent link">&para;</a></h2>
 <p><a href="../../guides/approvals-and-environments/">Push rules, approvals and protected environments</a>, and users or
