@@ -1,19 +1,40 @@
 /*
- * Every language has its own search index under its folder. The theme asks for
- * the one of the default language, so another language redirects that request.
- * The search dialog of the theme speaks only English, so its interface texts are
- * translated as it renders them; the results are left as they are.
+ * Adapts the search of the theme. Every language has its own search index under
+ * its folder, and the theme asks for the one of the default language, so another
+ * language redirects that request. The dialog speaks only English, so its
+ * interface texts are translated as it renders them; the results are left as they
+ * are. Where the dialog fills the screen, the button that closes it shows a back
+ * arrow instead of a magnifier.
  */
 (() => {
   const language = document.documentElement.lang;
-  if (language === 'en') return;
-  const Request = window.XMLHttpRequest;
 
-  window.XMLHttpRequest = class extends Request {
-    open(method, url, ...rest) {
-      super.open(method, String(url).replace(/\/search\.json$/, `/${language}/search.json`), ...rest);
+  if (language !== 'en') {
+    const Request = window.XMLHttpRequest;
+
+    window.XMLHttpRequest = class extends Request {
+      open(method, url, ...rest) {
+        super.open(method, String(url).replace(/\/search\.json$/, `/${language}/search.json`), ...rest);
+      }
+    };
+  }
+
+  /* The close button is the one before the box of the search input. */
+  const fullScreenStyle = `
+    @media (max-width: 740px) {
+      dialog button:has(+ * > input) > svg {
+        display: none;
+      }
+
+      dialog button:has(+ * > input)::after {
+        width: 24px;
+        height: 24px;
+        background-color: rgb(var(--color-foreground));
+        content: "";
+        mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>') center / contain no-repeat;
+      }
     }
-  };
+  `;
 
   const translations = {
     es: {
@@ -37,7 +58,6 @@
       ]),
     },
   }[language];
-  if (!translations) return;
 
   const translate = (value) => {
     const found = /^([\d,]+) results?$/.exec(value);
@@ -67,6 +87,10 @@
   const watch = (host) => {
     const root = host.shadowRoot;
     if (!root) return;
+    const sheet = new CSSStyleSheet();
+    sheet.replaceSync(fullScreenStyle);
+    root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
+    if (!translations) return;
     new MutationObserver(() => apply(root)).observe(root, {
       subtree: true,
       childList: true,

@@ -91,6 +91,38 @@ async function searchTexts(page, url) {
 }
 
 /**
+ * Checks, on a phone, that the button that closes the search dialog shows a back
+ * arrow instead of the magnifier and that tapping it closes the dialog.
+ *
+ * @param {import('playwright').Page} phone A page with touch.
+ * @param {string} url Address of a home page.
+ * @returns {Promise<string[]>}
+ */
+async function searchCloseFailures(phone, url) {
+  await phone.goto(url, { waitUntil: 'networkidle' });
+  const opener = phone.locator('.site-search-open');
+  if (!(await opener.count())) return [];
+  const failures = [];
+  const fail = (problem) => failures.push(`${new URL(url).pathname}: ${problem}`);
+  await opener.tap();
+  const close = phone.locator('dialog button:has(+ * > input)');
+  await close.waitFor();
+  const icons = await close.evaluate((button) => {
+    const arrow = getComputedStyle(button, '::after');
+    return {
+      magnifier: button.querySelector('svg')?.checkVisibility() ?? false,
+      arrow: arrow.content !== 'none' && arrow.display !== 'none' && arrow.maskImage !== 'none',
+    };
+  });
+  if (icons.magnifier) fail('the button that closes the search shows a magnifier');
+  if (!icons.arrow) fail('the button that closes the search shows no arrow');
+  await close.tap();
+  await phone.locator('dialog').waitFor({ state: 'hidden', timeout: 3000 })
+    .catch(() => fail('the search does not close from its button'));
+  return failures;
+}
+
+/**
  * Records the page errors, the failed requests and the requests to other origins
  * of a page until the returned function is called.
  *
@@ -348,7 +380,8 @@ async function phonePageFailures(phone, origin, path, translated) {
  * enough to touch, every footer points to Octoform, no page renders navigation
  * tabs and no home page has a sidebar. On the deepest page of each language the
  * navigation tree and the docs menu are checked, and the version menu is checked
- * on the home page. A site with a Spanish edition
+ * on the home page. On a phone, the search of every home page closes from a
+ * button that shows a back arrow. A site with a Spanish edition
  * also names both languages on every page, searches only the language of the
  * page and says nothing in English in the search dialog of another language.
  *
@@ -383,6 +416,9 @@ export async function auditLayout(site) {
       failures.push(...(await unevenSiblings(drawer)).map((list) => `${deepest}: uneven drawer entries: ${list}`));
       await drawer.close();
     }
+    const touch = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, locale: LOCALE });
+    for (const home of homes) failures.push(...await searchCloseFailures(touch, `${server.origin}${home}`));
+    await touch.close();
     const chooser = await browser.newPage({ locale: LOCALE });
     failures.push(...await versionMenuFailures(chooser, `${server.origin}/${VERSION}/`));
     await chooser.close();
