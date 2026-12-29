@@ -4669,7 +4669,7 @@
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>Necesitas Node.js 24 o posterior.</p>
-<div class="highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="go">npm install --global @hector21/kitsuform@1.2.1</span>
+<div class="highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="go">npm install --global @hector21/kitsuform@1.2.2</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="go">kitsuform --version</span>
 </span></code></pre></div>
 <p>Para actualizar, ejecuta el mismo comando con la versión nueva.</p>
@@ -4707,18 +4707,18 @@ del sistema y el procesador que hayas descargado.</p>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="go">sha256sum --check --ignore-missing SHA256SUMS</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="go">tar -xzf kitsuform-1.2.1-linux-x64.tar.gz</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="go">tar -xzf kitsuform-1.2.2-linux-x64.tar.gz</span>
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="go">./kitsuform --version</span>
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="go">shasum -a 256 --check --ignore-missing SHA256SUMS</span>
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="go">tar -xzf kitsuform-1.2.1-macos-arm64.tar.gz</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="go">tar -xzf kitsuform-1.2.2-macos-arm64.tar.gz</span>
 </span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="go">./kitsuform --version</span>
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nv">$file</span> <span class="p">=</span> <span class="s1">&#39;kitsuform-1.2.1-windows-x64.zip&#39;</span>
+<div class="highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nv">$file</span> <span class="p">=</span> <span class="s1">&#39;kitsuform-1.2.2-windows-x64.zip&#39;</span>
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="nv">$expected</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Select-String</span> <span class="n">-Path</span> <span class="n">SHA256SUMS</span> <span class="n">-SimpleMatch</span> <span class="nv">$file</span><span class="p">).</span><span class="n">Line</span><span class="p">.</span><span class="n">Split</span><span class="p">(</span><span class="s1">&#39; &#39;</span><span class="p">)[</span><span class="n">0</span><span class="p">]</span>
 </span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="p">(</span><span class="nb">Get-FileHash</span> <span class="nv">$file</span> <span class="n">-Algorithm</span> <span class="n">SHA256</span><span class="p">).</span><span class="n">Hash</span> <span class="o">-eq</span> <span class="nv">$expected</span>
 </span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="nb">Expand-Archive</span> <span class="nv">$file</span> <span class="n">-DestinationPath</span> <span class="n">kitsuform</span>
@@ -4739,11 +4739,11 @@ paquete de npm.</p>
 <p><em>Disponible desde 1.2.0.</em> La imagen es para <code>linux/amd64</code> y <code>linux/arm64</code>. Se publica
 como <code>ghcr.io/hector-ae21/kitsuform</code>, y como <code>hectorarrechea/kitsuform</code> en Docker
 Hub. Ejecútala en la carpeta de tu política:</p>
-<div class="highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="go">docker run --rm -v &quot;$PWD:/work&quot; -e KITSUFORM_TOKEN ghcr.io/hector-ae21/kitsuform:1.2.1 plan</span>
+<div class="highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="go">docker run --rm -v &quot;$PWD:/work&quot; -e KITSUFORM_TOKEN ghcr.io/hector-ae21/kitsuform:1.2.2 plan</span>
 </span></code></pre></div>
 <p>La imagen se ejecuta como el usuario 1000. Para que <code>init --out</code> o <code>plan --out</code>
 puedan escribir un fichero en tu carpeta en Linux, añade <code>--user</code>:</p>
-<div class="highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="go">docker run --rm --user &quot;$(id -u):$(id -g)&quot; -v &quot;$PWD:/work&quot; -e KITSUFORM_TOKEN ghcr.io/hector-ae21/kitsuform:1.2.1 plan --out plan.json</span>
+<div class="highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="go">docker run --rm --user &quot;$(id -u):$(id -g)&quot; -v &quot;$PWD:/work&quot; -e KITSUFORM_TOKEN ghcr.io/hector-ae21/kitsuform:1.2.2 plan --out plan.json</span>
 </span></code></pre></div>
 <p>En GitLab CI/CD el job necesita un punto de entrada vacío. Consulta
 <a href="../../guides/run-in-ci/#apply-with-the-container-image">ejecutar en GitLab CI/CD</a>.</p>

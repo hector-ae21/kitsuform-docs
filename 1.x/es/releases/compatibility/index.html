@@ -4908,7 +4908,7 @@ Un cambio que lo rompiera espera a la siguiente versión mayor.</p>
 </tr>
 <tr>
 <td>Plan guardado, <code>schemaVersion: 1</code></td>
-<td>Se mantienen los campos de <a href="https://github.com/hector-ae21/kitsuform/blob/v1.2.1/schema/plan.schema.json"><code>plan.schema.json</code></a>. Un plan guardado de 1.0 se sigue leyendo y validando, y solo lo aplica la versión que lo escribió.</td>
+<td>Se mantienen los campos de <a href="https://github.com/hector-ae21/kitsuform/blob/v1.2.2/schema/plan.schema.json"><code>plan.schema.json</code></a>. Un plan guardado de 1.0 se sigue leyendo y validando, y solo lo aplica la versión que lo escribió.</td>
 </tr>
 <tr>
 <td><a href="../../reference/api/">Biblioteca</a></td>
@@ -4924,7 +4924,7 @@ Un cambio que lo rompiera espera a la siguiente versión mayor.</p>
 </tr>
 </tbody>
 </table>
-<p>Los contratos están registrados como ficheros en <a href="https://github.com/hector-ae21/kitsuform/tree/v1.2.1/test/fixtures/contract/1.0"><code>test/fixtures/contract/1.0</code></a>,
+<p>Los contratos están registrados como ficheros en <a href="https://github.com/hector-ae21/kitsuform/tree/v1.2.2/test/fixtures/contract/1.0"><code>test/fixtures/contract/1.0</code></a>,
 y un test compara cada cambio con ellos.</p>
 <h3 id="what-can-be-added">Qué se puede añadir<a class="headerlink" href="#what-can-be-added" title="Permanent link">&para;</a></h3>
 <p>Una versión menor puede añadir claves, comandos, opciones, campos de salida,
@@ -4963,7 +4963,7 @@ versión que lo escribió.</p>
 <h2 id="support-of-versions">Soporte de versiones<a class="headerlink" href="#support-of-versions" title="Permanent link">&para;</a></h2>
 <p>La <code>1.x</code> más reciente recibe funciones y correcciones, desde la rama <code>v1.x</code>. <code>0.x</code>
 ya no recibe correcciones: <a href="../upgrading/">actualiza a 1.0</a>. Una política escrita
-para <code>0.5</code> sigue funcionando. <a href="https://github.com/hector-ae21/kitsuform/blob/v1.2.1/.github/SECURITY.md">SECURITY.md</a>
+para <code>0.5</code> sigue funcionando. <a href="https://github.com/hector-ae21/kitsuform/blob/v1.2.2/.github/SECURITY.md">SECURITY.md</a>
 dice qué versiones están admitidas.</p>
 <h2 id="gitlab-premium">GitLab Premium<a class="headerlink" href="#gitlab-premium" title="Permanent link">&para;</a></h2>
 <p>Las <a href="../../guides/approvals-and-environments/">reglas de push, aprobaciones y entornos protegidos</a>,
@@ -4973,8 +4973,8 @@ EE 19.7 sin licencia y contra un sustituto local de los endpoints Premium, no en
 Premium.</p>
 <p>El <a href="../../guides/run-in-ci/">componente de CI/CD</a> y el
 <a href="../../guides/correct-drift/">apply programado</a> se ejecutaron en pipelines reales en
-un GitLab 19.7 local, con Kitsuform 0.4.0. El componente no está en el catálogo de
-CI/CD.</p>
+un GitLab 19.7 local, con Kitsuform 0.4.0. En GitLab.com, el componente está en el
+<a href="https://gitlab.com/explore/catalog/hectorlazaroarrechea/kitsuform">catálogo de CI/CD</a>.</p>
 <h2 id="the-role-of-the-token">El rol del token<a class="headerlink" href="#the-role-of-the-token" title="Permanent link">&para;</a></h2>
 <p>Usa un token de acceso de grupo con el rol <code>Maintainer</code>. El scope <code>read_api</code> basta
 para leer; <code>apply</code> necesita <code>api</code>. Medido con tokens de grupo del scope <code>read_api</code>:

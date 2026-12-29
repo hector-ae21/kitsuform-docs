@@ -4860,7 +4860,7 @@ is not saved. The values and
 messages come from the policy and from GitLab, and Kitsuform cannot know whether somebody wrote
 another secret in them, such as in a description. On Linux and macOS only its owner can read the
 file; Windows ignores that, so keep it in a folder only you can read. It follows
-<a href="https://github.com/hector-ae21/kitsuform/blob/v1.2.1/schema/plan.schema.json"><code>schema/plan.schema.json</code></a>. It is valid for 60 minutes unless
+<a href="https://github.com/hector-ae21/kitsuform/blob/v1.2.2/schema/plan.schema.json"><code>schema/plan.schema.json</code></a>. It is valid for 60 minutes unless
 <code>--expires-in</code> says otherwise. A plan that could not read every project is not saved.</p>
 <p><code>apply --plan</code> checks all of that, reads GitLab again and plans again. If a change or a blocked
 difference differs, nothing is applied and the exit code is 2. It still asks before writing. A
