@@ -48,10 +48,46 @@ function smallTargets(page) {
  * @returns {Promise<string[]>}
  */
 async function searchResults(page) {
-  await page.locator('.md-search__input').click();
-  await page.locator('.md-search__input').pressSequentially('token');
-  await page.locator('.md-search-result__link').first().waitFor();
-  return page.locator('.md-search-result__link').evaluateAll((links) => links.map((link) => new URL(link.href).pathname));
+  await page.locator('.md-search__button').click();
+  await page.keyboard.type('token');
+  await page.locator('[role="option"]').first().waitFor();
+  return page.locator('[role="option"]').evaluateAll((links) => links.map((link) => new URL(link.href).pathname));
+}
+
+/**
+ * Lists what the search dialog says besides its results: its texts and the
+ * labels a screen reader gets, with every number replaced by `#`.
+ *
+ * @param {import('playwright').Page} page
+ * @returns {Promise<string[]>}
+ */
+function dialogTexts(page) {
+  return page.locator('dialog').evaluate((dialog) => {
+    const own = (element) => !element.closest('[role="option"], [role="toolbar"], style');
+    const elements = [dialog, ...dialog.querySelectorAll('*')].filter(own);
+    return elements.flatMap((element) => [
+      ...['aria-label', 'placeholder', 'title'].map((name) => element.getAttribute(name)),
+      ...[...element.childNodes].filter((node) => node.nodeType === 3).map((node) => node.data),
+    ]).map((text) => text?.trim().replace(/\d+/gu, '#')).filter((text) => text && /\p{L}/u.test(text));
+  });
+}
+
+/**
+ * Searches from a home page for something that is found and for something that
+ * is not, and returns what the dialog says in both cases.
+ *
+ * @param {import('playwright').Page} page
+ * @param {string} url Address of the home page.
+ * @returns {Promise<string[]>}
+ */
+async function searchTexts(page, url) {
+  await page.goto(url, { waitUntil: 'networkidle' });
+  await searchResults(page);
+  const found = await dialogTexts(page);
+  await page.locator('dialog input').fill('000000000000');
+  await page.locator('[role="option"]').first().waitFor({ state: 'detached' });
+  await page.locator('dialog [role="status"]').filter({ hasText: /\p{L}/u }).waitFor();
+  return [...found, ...await dialogTexts(page)];
 }
 
 /**
@@ -313,8 +349,8 @@ async function phonePageFailures(phone, origin, path, translated) {
  * tabs and no home page has a sidebar. On the deepest page of each language the
  * navigation tree and the docs menu are checked, and the version menu is checked
  * on the home page. A site with a Spanish edition
- * also names both languages on every page and searches only the language of the
- * page.
+ * also names both languages on every page, searches only the language of the
+ * page and says nothing in English in the search dialog of another language.
  *
  * @param {string} site Built site directory.
  * @returns {Promise<{pages: number, failures: string[]}>}
@@ -356,9 +392,14 @@ export async function auditLayout(site) {
       if (await desktop.locator('.md-sidebar:visible').count()) {
         failures.push(`${home}: the home page renders a sidebar`);
       }
-      if (!translated || !(await desktop.locator('.md-search__input').count())) continue;
+      if (!translated || !(await desktop.locator('.md-search__button').count())) continue;
       const foreign = (await searchResults(desktop)).filter((result) => result.startsWith('/es/') !== (home === '/es/'));
       failures.push(...foreign.map((result) => `${home}: search offers ${result}, of another language`));
+      if (home === '/') continue;
+      const english = new Set(await searchTexts(desktop, `${server.origin}/`));
+      const untranslated = (await searchTexts(desktop, `${server.origin}${home}`))
+        .filter((text) => english.has(text) || /\b(?:results?|search)\b/iu.test(text));
+      failures.push(...[...new Set(untranslated)].map((text) => `${home}: the search dialog says "${text}"`));
     }
   } finally {
     await browser.close();

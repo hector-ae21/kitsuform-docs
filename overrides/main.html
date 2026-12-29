@@ -1,12 +1,12 @@
 {% extends "base.html" %}
 
 {% block site_meta %}
-  {% if not page or (nav.homepage and page.url == nav.homepage.url) %}
-    {% for alt in config.extra.alternate %}
-      {% set _ = alt.update({"link": "./" if alt.lang == "en" else alt.lang ~ "/"}) %}
-    {% endfor %}
-  {% endif %}
-  {{ super() | string | replace('rel="alternate" href=', 'rel="alternate " href=') | safe }}
+  {% from "partials/translation.html" import translation with context %}
+  {{ super() }}
+  {# The space keeps the theme from handling these links as its own language switcher. #}
+  {% for language in config.extra.languages %}
+    <link rel="alternate " href="{{ translation(language.locale) }}" hreflang="{{ language.locale }}">
+  {% endfor %}
 {% endblock %}
 
 {% block extrahead %}
@@ -23,12 +23,6 @@
 {% endblock %}
 
 {% block content %}
-  {% from "partials/strings.html" import t with context %}
-  {% if i18n_page_locale and i18n_file_locale and i18n_page_locale != i18n_file_locale %}
-    <div class="site-fallback" lang="{{ i18n_page_locale }}">{{ t.fallback }}</div>
-    <div lang="{{ i18n_file_locale }}">{{ super() }}</div>
-  {% else %}
-    {{ super() }}
-  {% endif %}
+  {{ super() }}
   {% include "partials/pager.html" %}
 {% endblock %}

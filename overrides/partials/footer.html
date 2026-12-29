@@ -1,11 +1,12 @@
 {% from "partials/strings.html" import t with context %}
+{% from "partials/translation.html" import home_path with context %}
 {% set product = config.extra.product %}
 {% set author = config.extra.author %}
 <footer class="md-footer">
   <div class="site-foot">
     <div class="md-grid site-foot__in">
       <div class="site-foot__about">
-        <a class="site-brand" href="{{ nav.homepage.url | url }}">
+        <a class="site-brand" href="{{ home_path() | url }}">
           <span class="site-tile"><img src="{{ config.theme.logo | url }}" alt="" width="160" height="160"></span>
           <span class="site-wordmark"><b>{{ config.site_name }}</b></span>
         </a>
@@ -53,7 +54,7 @@
         <a class="site-support" href="{{ config.extra.funding.url }}" rel="noopener">{% include ".icons/material/heart.svg" %} {{ t.support_link }}</a>
       {% endif %}
       {% if not config.extra.generator == false %}
-        <span>{{ t.built_with }} <a href="https://squidfunk.github.io/mkdocs-material/" rel="noopener">Material for MkDocs</a></span>
+        <span>{{ t.built_with }} <a href="https://zensical.org/" rel="noopener">Zensical</a></span>
       {% endif %}
       <span class="site-foot__marks">{{ t.trademarks }}</span>
     </div>

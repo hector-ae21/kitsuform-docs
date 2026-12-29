@@ -1,0 +1,14 @@
+{# The path of the home page of the current language. #}
+{% macro home_path() -%}
+  {%- if config.theme.language != config.extra.languages[0].locale -%}{{- config.theme.language ~ "/" -}}{%- endif -%}
+{%- endmacro %}
+{# The address of this page in another language. The first language is published at the root, each other one under its folder. #}
+{% macro translation(locale) -%}
+  {%- set current = config.theme.language -%}
+  {%- set main = config.extra.languages[0].locale -%}
+  {%- set path = page.url if page and page.url else "" -%}
+  {%- if page and page.url and current != main -%}
+    {%- set path = path[(current | length) + 1:] -%}
+  {%- endif -%}
+  {{- ((locale ~ "/" if locale != main else "") ~ path) | url | replace("././", "./") or "./" -}}
+{%- endmacro %}

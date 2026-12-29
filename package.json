@@ -9,10 +9,10 @@
     "node": ">=24.8.0"
   },
   "scripts": {
-    "build": "node scripts/mkdocs.mjs build --strict",
-    "serve": "node scripts/mkdocs.mjs serve",
+    "build": "node scripts/build.mjs build --strict",
+    "serve": "node scripts/build.mjs serve",
     "render:diagrams": "node scripts/render-diagrams.mjs",
-    "lint:markdown": "markdownlint-cli2 \"**/*.md\" \"#node_modules\" \"#.venv\" \"#site\"",
+    "lint:markdown": "markdownlint-cli2 \"**/*.md\" \"#node_modules\" \"#.venv\" \"#.cache\" \"#site\"",
     "lint:spelling": "cspell --no-progress --show-suggestions \"**/*.{md,yml,yaml,json,toml,mjs,js,css,html,puml,iuml}\"",
     "test": "node --test test/*.test.mjs",
     "validate:examples": "node scripts/validate-examples.mjs",
